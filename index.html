@@ -1,187 +1,386 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Academic portfolio of Anany Pratap Gupta, a graduate researcher working on reinforcement learning, multi-agent systems, energy systems, smart buildings, and adaptive physical control.">
+  <meta name="author" content="Anany Pratap Gupta">
+  <meta name="theme-color" content="#10243e">
 
-    <title>Anany Pratap Gupta</title>
+  <title>Anany Pratap Gupta | AI & Multi-Agent Systems Researcher</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, Helvetica, sans-serif;
-            line-height: 1.6;
-            color: #24292f;
-            background: #ffffff;
-        }
-
-        header {
-            background: #0d1117;
-            color: white;
-            padding: 70px 20px;
-            text-align: center;
-        }
-
-        header h1 {
-            margin: 0;
-            font-size: 42px;
-        }
-
-        header p {
-            margin: 12px 0 0;
-            font-size: 19px;
-            color: #c9d1d9;
-        }
-
-        nav {
-            background: #161b22;
-            padding: 14px;
-            text-align: center;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 0 15px;
-        }
-
-        nav a:hover {
-            text-decoration: underline;
-        }
-
-        main {
-            max-width: 900px;
-            margin: auto;
-            padding: 35px 20px;
-        }
-
-        section {
-            margin-bottom: 45px;
-        }
-
-        h2 {
-            border-bottom: 2px solid #eaecef;
-            padding-bottom: 8px;
-        }
-
-        .publication {
-            background: #f6f8fa;
-            border-radius: 8px;
-            padding: 18px;
-            margin-bottom: 15px;
-        }
-
-        .button {
-            display: inline-block;
-            background: #0969da;
-            color: white;
-            padding: 10px 18px;
-            border-radius: 6px;
-            text-decoration: none;
-            margin-right: 8px;
-        }
-
-        .button:hover {
-            background: #0550ae;
-        }
-
-        footer {
-            background: #f6f8fa;
-            text-align: center;
-            padding: 25px;
-            color: #57606a;
-        }
-    </style>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
-
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-<header>
-    <h1>Anany Pratap Gupta</h1>
-    <p>Graduate Student | Artificial Intelligence and Multi-Agent Systems</p>
-</header>
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a class="brand" href="#top" aria-label="Anany Pratap Gupta — home">
+        <span class="brand-mark" aria-hidden="true">AG</span>
+        <span class="brand-name">Anany Pratap Gupta</span>
+      </a>
 
-<nav>
-    <a href="#about">About</a>
-    <a href="#research">Research</a>
-    <a href="#publications">Publications</a>
-    <a href="#contact">Contact</a>
-</nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">Toggle navigation</span>
+        <span></span><span></span><span></span>
+      </button>
 
-<main>
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-    <section id="about">
-        <h2>About Me</h2>
-        <p>
-            Welcome to my website. I am a graduate student interested in
-            artificial intelligence, reinforcement learning, multi-agent
-            systems, and intelligent control.
-        </p>
-    </section>
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Graduate Researcher · University of Oklahoma</p>
+          <h1 id="hero-title">Artificial intelligence for reliable physical and energy systems.</h1>
+          <p class="hero-intro">
+            I am Anany Pratap Gupta, an M.S. student in Computer Science researching reinforcement learning,
+            multi-agent systems, smart buildings, energy systems, generative modeling, and deployment-time
+            adaptation for physical control.
+          </p>
 
-    <section id="research">
-        <h2>Research Interests</h2>
-        <p>
-            My research focuses on reinforcement learning, decentralized
-            coordination, adaptive control, energy systems, and reliable
-            decision-making under changing environments.
-        </p>
-    </section>
+          <div class="hero-actions" aria-label="Primary links">
+            <a class="button button-primary" href="#publications">View publications</a>
+            <a class="button button-secondary" href="assets/Anany_Pratap_Gupta_Resume.pdf" target="_blank" rel="noopener">View résumé</a>
+          </div>
 
-    <section id="publications">
-        <h2>Selected Publications</h2>
-
-        <div class="publication">
-            <strong>AsyncTrader</strong>
-            <p>
-                Asynchronous multi-agent reinforcement learning for
-                peer-to-peer energy trading.
-            </p>
+          <div class="hero-meta">
+            <span>Norman, Oklahoma</span>
+            <span aria-hidden="true">·</span>
+            <a href="mailto:ananypratap007@gmail.com">ananypratap007@gmail.com</a>
+          </div>
         </div>
 
-        <div class="publication">
-            <strong>SolarSys</strong>
-            <p>
-                Scalable hierarchical multi-agent reinforcement learning
-                for virtual power plants.
-            </p>
-        </div>
-
-        <div class="publication">
-            <strong>DARPAN</strong>
-            <p>
-                Controllability-aware residual filtering for pretrained
-                physical control.
-            </p>
-        </div>
+        <aside class="profile-panel" aria-label="Research profile summary">
+          <p class="profile-label">Current focus</p>
+          <h2>Adaptive learning under changing, delayed, and partially observed conditions.</h2>
+          <dl class="profile-facts">
+            <div>
+              <dt>Degree</dt>
+              <dd>M.S. Computer Science</dd>
+            </div>
+            <div>
+              <dt>Expected</dt>
+              <dd>December 2026</dd>
+            </div>
+            <div>
+              <dt>Advisor</dt>
+              <dd>Dr. Qi Li</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
     </section>
 
-    <section id="contact">
-        <h2>Contact</h2>
-
-        <p>
-            You can add your university email, Google Scholar, LinkedIn,
-            and other professional links here.
-        </p>
-
-        <a class="button" href="https://github.com/ananypratapgupta">
-            GitHub
-        </a>
-
-        <a class="button" href="mailto:ananypratap007@gmail.com">
-            Email
-        </a>
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container split-layout">
+        <div>
+          <p class="section-kicker">About</p>
+          <h2 id="about-title">Research at the intersection of learning, control, and cyber-physical systems.</h2>
+        </div>
+        <div class="prose">
+          <p>
+            My work develops learning-based methods for systems that must continue operating when observations are
+            delayed, environments change, actuators degrade, or coordination becomes difficult. I am particularly
+            interested in methods that are scalable, decentralized, and practical to deploy.
+          </p>
+          <p>
+            At the University of Oklahoma, I have worked on peer-to-peer energy trading, virtual power plants,
+            long-horizon energy data generation, smart-building control, autonomous vehicles, and online adaptation
+            for pretrained physical controllers.
+          </p>
+        </div>
+      </div>
     </section>
 
-</main>
+    <section class="section section-muted" id="research" aria-labelledby="research-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Research interests</p>
+            <h2 id="research-title">Areas I work in</h2>
+          </div>
+          <p>Methods for intelligent systems that must coordinate, adapt, and remain reliable in the physical world.</p>
+        </div>
 
-<footer>
-    <p>© 2026 Anany Pratap Gupta. Hosted with GitHub Pages.</p>
-</footer>
+        <div class="research-grid">
+          <article class="research-card">
+            <span class="card-number">01</span>
+            <h3>Reinforcement Learning</h3>
+            <p>Online learning, pretrained policies, decision transformers, and deployment-time adaptation.</p>
+          </article>
+          <article class="research-card">
+            <span class="card-number">02</span>
+            <h3>Multi-Agent Systems</h3>
+            <p>Decentralized coordination, asynchronous communication, open systems, and scalable MARL.</p>
+          </article>
+          <article class="research-card">
+            <span class="card-number">03</span>
+            <h3>Energy & Smart Buildings</h3>
+            <p>Peer-to-peer energy markets, virtual power plants, HVAC control, and residential energy systems.</p>
+          </article>
+          <article class="research-card">
+            <span class="card-number">04</span>
+            <h3>Generative & Physical AI</h3>
+            <p>Long-horizon energy data generation and reliable learning for cyber-physical control.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
+    <section class="section" id="publications" aria-labelledby="publications-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Research output</p>
+            <h2 id="publications-title">Publications & manuscripts</h2>
+          </div>
+          <p>Selected work spanning energy systems, multi-agent reinforcement learning, generative modeling, and adaptive control.</p>
+        </div>
+
+        <div class="publication-list">
+          <article class="publication-item">
+            <div class="publication-year">2026</div>
+            <div class="publication-content">
+              <div class="publication-topline">
+                <h3>SolarSys: Scalable Peer-to-Peer Energy Trading for Residential Virtual Power Plants</h3>
+                <span class="status status-published">BuildSys 2026</span>
+              </div>
+              <p class="authors"><strong>Anany Pratap Gupta</strong>, Xiangyu Li, Keyang Yu, Qi Li</p>
+              <p>Scalable hierarchical multi-agent reinforcement learning for residential virtual power plants and peer-to-peer energy trading.</p>
+            </div>
+          </article>
+
+          <article class="publication-item">
+            <div class="publication-year">2026</div>
+            <div class="publication-content">
+              <div class="publication-topline">
+                <h3>HiDiff-Energy: A Hierarchical Diffusion Model for Multi-Scale Long-Term Energy Data Generation</h3>
+                <span class="status status-published">ICASSP 2026</span>
+              </div>
+              <p class="authors"><strong>Anany Pratap Gupta</strong>, Chao Lan, Qi Li</p>
+              <p>A two-stage diffusion framework for generating realistic residential energy time series across multiple temporal scales.</p>
+            </div>
+          </article>
+
+          <article class="publication-item">
+            <div class="publication-year">2026</div>
+            <div class="publication-content">
+              <div class="publication-topline">
+                <h3>AsyncTrader: Asynchronous Multi-Agent Reinforcement Learning for P2P Energy Trading</h3>
+                <span class="status status-published">ICCCN 2026</span>
+              </div>
+              <p class="authors"><strong>Anany Pratap Gupta</strong>, Ye Zhou, Qi Li</p>
+              <p>Asynchronous coordination for energy trading under stale, missing, and delayed information.</p>
+            </div>
+          </article>
+
+          <article class="publication-item">
+            <div class="publication-year">2026</div>
+            <div class="publication-content">
+              <div class="publication-topline">
+                <h3>Inferring Device-Level Activity from VPN-Encrypted Smart-Home Traffic</h3>
+                <span class="status status-published">ICCCN 2026</span>
+              </div>
+              <p class="authors">Ye Zhou, <strong>Anany Pratap Gupta</strong>, Keyang Yu, Qi Li</p>
+              <p>Inference of smart-home device activity from network traffic protected by VPN encryption.</p>
+            </div>
+          </article>
+
+          <article class="publication-item">
+            <div class="publication-year">2026</div>
+            <div class="publication-content">
+              <div class="publication-topline">
+                <h3>DARPAN: Controllability-Aware Residual Filtering for Pretrained Physical Control</h3>
+                <span class="status status-review">Under review</span>
+              </div>
+              <p class="authors"><strong>Anany Pratap Gupta</strong>, Ye Zhou, Qi Li</p>
+              <p>Deployment-time adaptation that filters prediction residuals to isolate action-sensitive changes before updating compact online adapters.</p>
+            </div>
+          </article>
+
+          <article class="publication-item">
+            <div class="publication-year">2027</div>
+            <div class="publication-content">
+              <div class="publication-topline">
+                <h3>BISKY: Dynamic Bipartite Coordination for Open Multi-Agent Energy Systems</h3>
+                <span class="status status-review">Under review</span>
+              </div>
+              <p class="authors"><strong>Anany Pratap Gupta</strong>, Qi Li</p>
+              <p>Dynamic decentralized coordination for open multi-agent systems through evolving bipartite belief channels.</p>
+            </div>
+          </article>
+
+          <article class="publication-item">
+            <div class="publication-year">2027</div>
+            <div class="publication-content">
+              <div class="publication-topline">
+                <h3>One for All: LLM-Guided Zero-Shot HVAC Control</h3>
+                <span class="status status-review">Under review</span>
+              </div>
+              <p class="authors"><strong>Anany Pratap Gupta</strong>, Ye Zhou, Qi Li</p>
+              <p>A Decision Transformer-based HVAC controller designed to transfer across buildings and climates without retraining.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Background</p>
+            <h2 id="experience-title">Research & engineering experience</h2>
+          </div>
+          <p>Experience ranging from academic research and autonomous systems to software engineering and technical leadership.</p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="timeline-date">Dec 2024 — Present</div>
+            <div class="timeline-body">
+              <h3>Graduate Research Assistant</h3>
+              <p class="timeline-org">University of Oklahoma · Department of Computer Science</p>
+              <ul>
+                <li>Developed multi-agent reinforcement learning systems for peer-to-peer energy trading at scales exceeding 1,000 households.</li>
+                <li>Designed asynchronous coordination methods for stale, missing, and delayed information.</li>
+                <li>Built generative models and adaptive control methods for long-horizon energy data and smart-building control.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-date">Jan 2024 — Dec 2024</div>
+            <div class="timeline-body">
+              <h3>Undergraduate Research Assistant</h3>
+              <p class="timeline-org">University of Oklahoma · AIR Lab</p>
+              <ul>
+                <li>Deployed reinforcement-learning navigation policies on NVIDIA Jetson Nano for MuSHR autonomous vehicles.</li>
+                <li>Improved C++ and ROS perception-to-control pipelines and supported multi-robot coordination experiments.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-date">Jan 2025 — May 2025</div>
+            <div class="timeline-body">
+              <h3>Software Engineering Intern — Team Lead</h3>
+              <p class="timeline-org">University of Oklahoma · ICCEW</p>
+              <ul>
+                <li>Led nine interns building a Flutter-based community responder safety application.</li>
+                <li>Designed the architecture and delivered an MVP with panic-button tracking, geolocation, and secure communication.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-date">Aug 2024 — Dec 2024</div>
+            <div class="timeline-body">
+              <h3>Software Engineering Intern</h3>
+              <p class="timeline-org">University of Oklahoma · ICCEW</p>
+              <ul>
+                <li>Built an AI platform that turns research papers into short video summaries.</li>
+                <li>Developed six FastAPI microservices with Docker, PyTest, and CI/CD.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="education" aria-labelledby="education-title">
+      <div class="container education-grid">
+        <div>
+          <p class="section-kicker">Education</p>
+          <h2 id="education-title">University of Oklahoma</h2>
+        </div>
+
+        <div class="education-list">
+          <article class="education-item">
+            <div>
+              <h3>M.S. in Computer Science</h3>
+              <p>GPA: 3.67 / 4.0 · Research Advisor: Dr. Qi Li</p>
+            </div>
+            <span>2025 — 2026 expected</span>
+          </article>
+          <article class="education-item">
+            <div>
+              <h3>B.S. in Computer Science</h3>
+              <p>Major GPA: 3.54 / 4.0 · Minor in Astrophysics and Mathematics</p>
+            </div>
+            <span>2021 — 2024</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Selected projects</p>
+            <h2 id="projects-title">Applied systems</h2>
+          </div>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card">
+            <h3>Smart Vent for Automatic Climate Control</h3>
+            <p>A Flask-based sensing and weather-aware system that automatically controls window flaps to reduce HVAC load.</p>
+            <p class="tech-line">Flask · Sensors · Weather API · Automation</p>
+          </article>
+          <article class="project-card">
+            <h3>RoboClinician</h3>
+            <p>A Django application for differential-diagnosis queries using a locally hosted 7B-parameter language model on an OU GPU.</p>
+            <p class="tech-line">Django · Local LLM · GPU Inference · Python</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div>
+          <p class="section-kicker">Contact</p>
+          <h2 id="contact-title">Let’s connect.</h2>
+          <p>For research discussions, collaborations, or professional inquiries, email is the best way to reach me.</p>
+        </div>
+
+        <div class="contact-links">
+          <a href="mailto:ananypratap007@gmail.com">
+            <span>Email</span>
+            <strong>ananypratap007@gmail.com</strong>
+          </a>
+          <a href="https://www.linkedin.com/in/anany-pratap-gupta" target="_blank" rel="noopener">
+            <span>LinkedIn</span>
+            <strong>anany-pratap-gupta</strong>
+          </a>
+          <a href="https://github.com/Ananypratap007" target="_blank" rel="noopener">
+            <span>GitHub</span>
+            <strong>Ananypratap007</strong>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="current-year">2026</span> Anany Pratap Gupta</p>
+      <p>Designed for GitHub Pages.</p>
+    </div>
+  </footer>
 </body>
 </html>
