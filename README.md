@@ -1,25 +1,31 @@
-# Anany Pratap Gupta — Portfolio Website
+# Anany Pratap Gupta — personal website
 
-A responsive, dependency-free academic portfolio designed for GitHub Pages.
+Live at https://ananypratapgupta.github.io — plain HTML/CSS/JS, no build step, hosted on GitHub Pages.
 
-## Publish on GitHub Pages
+## Files
 
-1. Open the repository you created for your website.
-2. Upload every file and folder from this package to the repository root:
-   - `index.html`
-   - `styles.css`
-   - `script.js`
-   - `assets/`
-3. Commit the files.
-4. In the repository, open **Settings → Pages**.
-5. Under **Build and deployment**, choose **Deploy from a branch**.
-6. Select the `main` branch and `/ (root)`, then click **Save**.
+```
+index.html        all the text and structure
+styles.css        colors (top of file, :root), layout, motion
+script.js         nav, scroll reveals, figure tabs + zoom, hero swarm demo
+assets/
+  Anany_Pratap_Gupta_Resume.pdf
+  profile.webp / profile.jpg      hero photo
+  favicon.svg
+  figures/*.webp                  paper figures (from the camera-ready Overleaf projects)
+```
 
-Your website should be available after GitHub finishes deploying it.
+## Updating
 
-## Customize
+- **Résumé:** replace `assets/Anany_Pratap_Gupta_Resume.pdf` with the new PDF (keep the same file name).
+- **New paper:** copy one `<article class="paper">` block in `index.html`, change the text, links and figures.
+  Put figures in `assets/figures/` (WebP or PNG, about 1500px wide).
+- **Hide the "In the pipeline" (under review) card:** delete the block marked
+  `<!-- PIPELINE: delete this whole ... -->` in `index.html`.
+- **News:** add an `<li>` at the top of the `news-list`.
+- **Colors:** change the variables at the top of `styles.css`.
 
-- Edit text in `index.html`.
-- Edit colors and spacing in `styles.css` under the `:root` variables.
-- Replace `assets/Anany_Pratap_Gupta_Resume.pdf` whenever your résumé changes.
-- Add paper, project, Google Scholar, or code links inside the relevant publication cards.
+## Motion
+
+All animation turns off automatically for visitors whose system has "reduce motion" enabled.
+The hero demo pauses when it is off-screen or the tab is hidden.

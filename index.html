@@ -3,384 +3,441 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Academic portfolio of Anany Pratap Gupta, a graduate researcher working on reinforcement learning, multi-agent systems, energy systems, smart buildings, and adaptive physical control.">
+  <title>Anany Pratap Gupta | Physical AI, RL &amp; Multi-Agent Systems</title>
+  <meta name="description" content="Anany Pratap Gupta builds learning-based controllers that keep working when the physical world changes: sequence models, reinforcement learning and multi-agent systems for robots, buildings and energy systems. NeurIPS 2026, BuildSys, ICASSP, ICCCN.">
   <meta name="author" content="Anany Pratap Gupta">
-  <meta name="theme-color" content="#10243e">
+  <meta name="theme-color" content="#fff8ee">
 
-  <title>Anany Pratap Gupta | AI & Multi-Agent Systems Researcher</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Anany Pratap Gupta | Physical AI, RL & Multi-Agent Systems">
+  <meta property="og:description" content="Controllers that adapt after deployment, coordinate thousands of agents, and generalize across machines.">
+  <meta property="og:url" content="https://ananypratapgupta.github.io/">
+  <meta property="og:image" content="https://ananypratapgupta.github.io/assets/figures/darpan-overview.webp">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
   <script src="script.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <a class="skip-link" href="#main">Skip to content</a>
 
+  <!-- ============ NAV ============ -->
   <header class="site-header" id="top">
-    <div class="container nav-wrap">
-      <a class="brand" href="#top" aria-label="Anany Pratap Gupta — home">
+    <div class="wrap nav-wrap">
+      <a class="brand" href="#top" aria-label="Anany Pratap Gupta, home">
         <span class="brand-mark" aria-hidden="true">AG</span>
         <span class="brand-name">Anany Pratap Gupta</span>
       </a>
-
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-        <span class="sr-only">Toggle navigation</span>
-        <span></span><span></span><span></span>
+        <span class="sr-only">Menu</span><span></span><span></span><span></span>
       </button>
-
-      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
-        <a href="#about">About</a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
         <a href="#research">Research</a>
-        <a href="#publications">Publications</a>
-        <a href="#experience">Experience</a>
+        <a href="#papers">Papers</a>
+        <a href="#news">News</a>
+        <a href="#journey">Journey</a>
         <a href="#contact">Contact</a>
+        <a class="nav-cta" href="assets/Anany_Pratap_Gupta_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
       </nav>
     </div>
   </header>
 
-  <main id="main-content">
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero-grid">
+      <div class="blob blob-a" aria-hidden="true"></div>
+      <div class="blob blob-b" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Graduate Researcher · University of Oklahoma</p>
-          <h1 id="hero-title">Artificial intelligence for reliable physical and energy systems.</h1>
-          <p class="hero-intro">
-            I am Anany Pratap Gupta, an M.S. student in Computer Science researching reinforcement learning,
-            multi-agent systems, smart buildings, energy systems, generative modeling, and deployment-time
-            adaptation for physical control.
+          <div class="hello">
+            <picture>
+              <source srcset="assets/profile.webp" type="image/webp">
+              <img class="avatar" src="assets/profile.jpg" alt="Anany hiking with a fluffy husky" width="76" height="76">
+            </picture>
+            <p><span class="wave" aria-hidden="true">👋</span> Hi, I'm <strong>Anany</strong></p>
+          </div>
+
+          <h1 id="hero-title">I build AI that <span class="hl">keeps working</span> when the physical world changes.</h1>
+
+          <p class="lede">
+            I'm an M.S. Computer Science researcher in the CPS Lab at the University of Oklahoma, advised by Dr. Qi Li.
+            I work on <b>sequence models</b>, <b>reinforcement learning</b> and <b>multi-agent systems</b> for physical control:
+            controllers that adapt after deployment, coordinate thousands of agents, and carry over to new machines.
+            Next up: <b>world models for robotics</b>.
           </p>
 
-          <div class="hero-actions" aria-label="Primary links">
-            <a class="button button-primary" href="#publications">View publications</a>
-            <a class="button button-secondary" href="assets/Anany_Pratap_Gupta_Resume.pdf" target="_blank" rel="noopener">View résumé</a>
+          <ul class="venue-row" aria-label="First-author publications">
+            <li class="chip chip-grape">NeurIPS 2026</li>
+            <li class="chip chip-mint">BuildSys 2026</li>
+            <li class="chip chip-sky">ICASSP 2026</li>
+            <li class="chip chip-coral">ICCCN 2026</li>
+          </ul>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#papers">See my papers <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="assets/Anany_Pratap_Gupta_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+            <a class="btn btn-ghost" href="mailto:ananypratap007@gmail.com">Email me</a>
           </div>
 
-          <div class="hero-meta">
-            <span>Norman, Oklahoma</span>
-            <span aria-hidden="true">·</span>
-            <a href="mailto:ananypratap007@gmail.com">ananypratap007@gmail.com</a>
-          </div>
-        </div>
-
-        <aside class="profile-panel" aria-label="Research profile summary">
-          <p class="profile-label">Current focus</p>
-          <h2>Adaptive learning under changing, delayed, and partially observed conditions.</h2>
-          <dl class="profile-facts">
-            <div>
-              <dt>Degree</dt>
-              <dd>M.S. Computer Science</dd>
-            </div>
-            <div>
-              <dt>Expected</dt>
-              <dd>December 2026</dd>
-            </div>
-            <div>
-              <dt>Advisor</dt>
-              <dd>Dr. Qi Li</dd>
-            </div>
-          </dl>
-        </aside>
-      </div>
-    </section>
-
-    <section class="section" id="about" aria-labelledby="about-title">
-      <div class="container split-layout">
-        <div>
-          <p class="section-kicker">About</p>
-          <h2 id="about-title">Research at the intersection of learning, control, and cyber-physical systems.</h2>
-        </div>
-        <div class="prose">
-          <p>
-            My work develops learning-based methods for systems that must continue operating when observations are
-            delayed, environments change, actuators degrade, or coordination becomes difficult. I am particularly
-            interested in methods that are scalable, decentralized, and practical to deploy.
-          </p>
-          <p>
-            At the University of Oklahoma, I have worked on peer-to-peer energy trading, virtual power plants,
-            long-horizon energy data generation, smart-building control, autonomous vehicles, and online adaptation
-            for pretrained physical controllers.
+          <p class="open-to"><span class="dot" aria-hidden="true"></span>
+            Applying to PhD programs for Fall 2027 · open to research assistant / visiting researcher roles from January 2027
           </p>
         </div>
+
+        <!-- live demo -->
+        <figure class="sim-card" aria-labelledby="sim-title">
+          <div class="sim-top">
+            <span class="sim-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span id="sim-title" class="mono">live demo · adaptive swarm</span>
+          </div>
+          <div class="sim-stage">
+            <canvas id="swarm" aria-label="Animated swarm of agents holding a formation. Pushing them or injecting a fault shows how a controller adapts." role="img"></canvas>
+            <span class="sim-hint mono" aria-hidden="true">move your cursor to push them</span>
+          </div>
+          <div class="sim-bar">
+            <p class="sim-status mono" id="sim-status" aria-live="polite">formation: lattice · status: nominal</p>
+            <div class="sim-buttons">
+              <button type="button" class="mini-btn" id="btn-drift">⚡ Inject fault</button>
+              <button type="button" class="mini-btn" id="btn-shape">↻ New shape</button>
+            </div>
+          </div>
+          <figcaption>
+            A tiny version of the <a href="#darpan">DARPAN</a> idea: the base controller is frozen. When a fault hits,
+            the residual (coral lines) reveals it, a small adapter is matched, and the formation recovers.
+          </figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="section section-muted" id="research" aria-labelledby="research-title">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <p class="section-kicker">Research interests</p>
-            <h2 id="research-title">Areas I work in</h2>
-          </div>
-          <p>Methods for intelligent systems that must coordinate, adapt, and remain reliable in the physical world.</p>
-        </div>
+    <!-- ============ RESEARCH ============ -->
+    <section class="section" id="research" aria-labelledby="research-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="kicker">What I work on</p>
+          <h2 id="research-title">Three questions I keep coming back to</h2>
+        </header>
 
-        <div class="research-grid">
-          <article class="research-card">
-            <span class="card-number">01</span>
-            <h3>Reinforcement Learning</h3>
-            <p>Online learning, pretrained policies, decision transformers, and deployment-time adaptation.</p>
-          </article>
-          <article class="research-card">
-            <span class="card-number">02</span>
-            <h3>Multi-Agent Systems</h3>
-            <p>Decentralized coordination, asynchronous communication, open systems, and scalable MARL.</p>
-          </article>
-          <article class="research-card">
-            <span class="card-number">03</span>
-            <h3>Energy & Smart Buildings</h3>
-            <p>Peer-to-peer energy markets, virtual power plants, HVAC control, and residential energy systems.</p>
-          </article>
-          <article class="research-card">
-            <span class="card-number">04</span>
-            <h3>Generative & Physical AI</h3>
-            <p>Long-horizon energy data generation and reliable learning for cyber-physical control.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="publications" aria-labelledby="publications-title">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <p class="section-kicker">Research output</p>
-            <h2 id="publications-title">Publications & manuscripts</h2>
-          </div>
-          <p>Selected work spanning energy systems, multi-agent reinforcement learning, generative modeling, and adaptive control.</p>
-        </div>
-
-        <div class="publication-list">
-          <article class="publication-item">
-            <div class="publication-year">2026</div>
-            <div class="publication-content">
-              <div class="publication-topline">
-                <h3>SolarSys: Scalable Peer-to-Peer Energy Trading for Residential Virtual Power Plants</h3>
-                <span class="status status-published">BuildSys 2026</span>
-              </div>
-              <p class="authors"><strong>Anany Pratap Gupta</strong>, Xiangyu Li, Keyang Yu, Qi Li</p>
-              <p>Scalable hierarchical multi-agent reinforcement learning for residential virtual power plants and peer-to-peer energy trading.</p>
+        <div class="theme-grid">
+          <article class="theme-card reveal" style="--accent: var(--grape)">
+            <div class="theme-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="M6 30c6 0 8-14 14-14s8 18 14 18 6-10 8-10" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><circle cx="42" cy="24" r="4" fill="currentColor"/></svg>
             </div>
+            <h3>What happens after deployment?</h3>
+            <p>Real machines drift: actuators weaken, sensors pick up bias, delays creep in. I build ways for a frozen, pretrained
+              controller to notice what it can actually fix and adapt with a few hundred parameters instead of retraining.</p>
+            <p class="theme-papers">DARPAN · GON</p>
           </article>
 
-          <article class="publication-item">
-            <div class="publication-year">2026</div>
-            <div class="publication-content">
-              <div class="publication-topline">
-                <h3>HiDiff-Energy: A Hierarchical Diffusion Model for Multi-Scale Long-Term Energy Data Generation</h3>
-                <span class="status status-published">ICASSP 2026</span>
-              </div>
-              <p class="authors"><strong>Anany Pratap Gupta</strong>, Chao Lan, Qi Li</p>
-              <p>A two-stage diffusion framework for generating realistic residential energy time series across multiple temporal scales.</p>
+          <article class="theme-card reveal" style="--accent: var(--mint)">
+            <div class="theme-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><circle cx="10" cy="12" r="5" fill="currentColor"/><circle cx="38" cy="12" r="5" fill="currentColor"/><circle cx="24" cy="38" r="5" fill="currentColor"/><path d="M14 14l8 20M34 14l-8 20M15 12h18" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6"/></svg>
             </div>
+            <h3>How do thousands of agents cooperate?</h3>
+            <p>Multi-agent RL that scales: hierarchical coordination for 1,000+ homes, agents that act asynchronously on stale
+              information, and open populations where agents join and leave mid-episode.</p>
+            <p class="theme-papers">SolarSys · AsyncTrader · BISKY</p>
           </article>
 
-          <article class="publication-item">
-            <div class="publication-year">2026</div>
-            <div class="publication-content">
-              <div class="publication-topline">
-                <h3>AsyncTrader: Asynchronous Multi-Agent Reinforcement Learning for P2P Energy Trading</h3>
-                <span class="status status-published">ICCCN 2026</span>
-              </div>
-              <p class="authors"><strong>Anany Pratap Gupta</strong>, Ye Zhou, Qi Li</p>
-              <p>Asynchronous coordination for energy trading under stale, missing, and delayed information.</p>
+          <article class="theme-card reveal" style="--accent: var(--coral)">
+            <div class="theme-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><rect x="12" y="14" width="24" height="20" rx="6" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="20" cy="24" r="2.8" fill="currentColor"/><circle cx="28" cy="24" r="2.8" fill="currentColor"/><path d="M24 6v8M6 24h6M36 24h6M18 40h12" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
             </div>
-          </article>
-
-          <article class="publication-item">
-            <div class="publication-year">2026</div>
-            <div class="publication-content">
-              <div class="publication-topline">
-                <h3>Inferring Device-Level Activity from VPN-Encrypted Smart-Home Traffic</h3>
-                <span class="status status-published">ICCCN 2026</span>
-              </div>
-              <p class="authors">Ye Zhou, <strong>Anany Pratap Gupta</strong>, Keyang Yu, Qi Li</p>
-              <p>Inference of smart-home device activity from network traffic protected by VPN encryption.</p>
-            </div>
-          </article>
-
-          <article class="publication-item">
-            <div class="publication-year">2026</div>
-            <div class="publication-content">
-              <div class="publication-topline">
-                <h3>DARPAN: Controllability-Aware Residual Filtering for Pretrained Physical Control</h3>
-                <span class="status status-review">Under review</span>
-              </div>
-              <p class="authors"><strong>Anany Pratap Gupta</strong>, Ye Zhou, Qi Li</p>
-              <p>Deployment-time adaptation that filters prediction residuals to isolate action-sensitive changes before updating compact online adapters.</p>
-            </div>
-          </article>
-
-          <article class="publication-item">
-            <div class="publication-year">2027</div>
-            <div class="publication-content">
-              <div class="publication-topline">
-                <h3>BISKY: Dynamic Bipartite Coordination for Open Multi-Agent Energy Systems</h3>
-                <span class="status status-review">Under review</span>
-              </div>
-              <p class="authors"><strong>Anany Pratap Gupta</strong>, Qi Li</p>
-              <p>Dynamic decentralized coordination for open multi-agent systems through evolving bipartite belief channels.</p>
-            </div>
-          </article>
-
-          <article class="publication-item">
-            <div class="publication-year">2027</div>
-            <div class="publication-content">
-              <div class="publication-topline">
-                <h3>One for All: LLM-Guided Zero-Shot HVAC Control</h3>
-                <span class="status status-review">Under review</span>
-              </div>
-              <p class="authors"><strong>Anany Pratap Gupta</strong>, Ye Zhou, Qi Li</p>
-              <p>A Decision Transformer-based HVAC controller designed to transfer across buildings and climates without retraining.</p>
-            </div>
+            <h3>Can one model control many machines?</h3>
+            <p>Generalist controllers and generative models of physical systems: one sequence model across buildings and
+              climates, diffusion models that synthesize realistic long-horizon data, and, next, world models for robots.</p>
+            <p class="theme-papers">Gen-HVAC · HiDiff-Energy</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section section-muted" id="experience" aria-labelledby="experience-title">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <p class="section-kicker">Background</p>
-            <h2 id="experience-title">Research & engineering experience</h2>
-          </div>
-          <p>Experience ranging from academic research and autonomous systems to software engineering and technical leadership.</p>
-        </div>
+    <!-- ============ PAPERS ============ -->
+    <section class="section section-tint" id="papers" aria-labelledby="papers-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="kicker">First-author papers</p>
+          <h2 id="papers-title">Published work, in pictures</h2>
+          <p class="section-sub">Click any figure to zoom in. Use the tabs to flip between the overview, method and results.</p>
+        </header>
 
-        <div class="timeline">
-          <article class="timeline-item">
-            <div class="timeline-date">Dec 2024 — Present</div>
-            <div class="timeline-body">
+        <!-- DARPAN -->
+        <article class="paper reveal" id="darpan" style="--accent: var(--grape)">
+          <div class="paper-media">
+            <div class="fig-stage">
+              <button type="button" class="fig-open" aria-label="Enlarge figure">
+                <img src="assets/figures/darpan-overview.webp" alt="DARPAN overview loop: drift causes a dynamic mismatch, a residual pattern is matched to a small adapter from a library, and the adapter corrects the deployed action." width="1568" height="418" loading="lazy">
+              </button>
+              <p class="fig-caption">The DARPAN loop: drift → residual → matched adapter → action correction.</p>
+            </div>
+            <div class="fig-tabs" role="tablist" aria-label="DARPAN figures">
+              <button type="button" role="tab" aria-selected="true" data-src="assets/figures/darpan-overview.webp" data-w="1568" data-h="418" data-alt="DARPAN overview loop" data-caption="The DARPAN loop: drift → residual → matched adapter → action correction.">Overview</button>
+              <button type="button" role="tab" aria-selected="false" data-src="assets/figures/darpan-main-diagram.webp" data-w="1566" data-h="516" data-alt="DARPAN method diagram: controllability filter, temporal drift signatures and a library of MLP adapters" data-caption="Method: a controllability filter masks exogenous error, drift signatures are matched against a library of small adapters.">Method</button>
+              <button type="button" role="tab" aria-selected="false" data-src="assets/figures/darpan-timeline.webp" data-w="1322" data-h="617" data-alt="Timeline over 60 days showing comfort penalty reduction and the active adapter index as faults change" data-caption="Results: over a 60-day deployment with changing faults, DARPAN switches adapters and keeps reducing the comfort penalty.">Results</button>
+            </div>
+          </div>
+          <div class="paper-body">
+            <div class="paper-main">
+            <div class="paper-meta"><span class="venue">NeurIPS 2026</span><span class="mono small">Adaptation · Control</span></div>
+            <h3>DARPAN: Controllability-Aware Residual Filtering for Pretrained Physical Control</h3>
+            <p class="authors"><b>Anany Pratap Gupta</b>, Ye Zhou, Qi Li</p>
+            <p class="tldr"><span>TL;DR</span> When a deployed controller's world changes, DARPAN keeps only the part of the prediction
+              error the controller can actually influence, matches it to a small adapter, and corrects the action. The pretrained
+              base policy is never retrained.</p>
+            </div>
+            <div class="paper-side">
+            <ul class="stats">
+              <li><strong data-count="142">142</strong><span>parameters adapted online in the building task (full online fine-tuning: 387,503)</span></li>
+              <li><strong data-count="60">60</strong><span>simulated days of deployment with shifting faults</span></li>
+            </ul>
+            <div class="paper-links">
+              <a class="pill" href="https://neurips.cc/virtual/2026/poster/152813" target="_blank" rel="noopener">Paper &amp; poster</a>
+              <a class="pill" href="https://sites.google.com/view/darpan-neurips2026" target="_blank" rel="noopener">Project page</a>
+              <a class="pill" href="https://huggingface.co/ananypratap007/DARPAN2026" target="_blank" rel="noopener">Code 🤗</a>
+            </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SolarSys -->
+        <article class="paper reveal" id="solarsys" style="--accent: var(--mint)">
+          <div class="paper-media">
+            <div class="fig-stage">
+              <button type="button" class="fig-open" aria-label="Enlarge figure">
+                <img src="assets/figures/solarsys-architecture.webp" alt="SolarSys architecture: houses grouped into clusters running MAPPO, local coordinators, an inter-cluster coordinator and a mean-field agent" width="1568" height="568" loading="lazy">
+              </button>
+              <p class="fig-caption">Houses → clusters → a mean-field agent for the global energy strategy.</p>
+            </div>
+            <div class="fig-tabs" role="tablist" aria-label="SolarSys figures">
+              <button type="button" role="tab" aria-selected="true" data-src="assets/figures/solarsys-architecture.webp" data-w="1568" data-h="568" data-alt="SolarSys hierarchical architecture" data-caption="Houses → clusters → a mean-field agent for the global energy strategy.">Architecture</button>
+              <button type="button" role="tab" aria-selected="false" data-src="assets/figures/solarsys-scaling.webp" data-w="1301" data-h="585" data-alt="Bar charts of cost savings and grid savings from 5 to 1,000 agents for MADDPG, MAPPO, Meanfield, HC-MAPPO and the proposed method" data-caption="Scaling: cost and grid savings from 5 to 1,000 agents. The proposed method holds up while flat baselines fall off.">Scaling</button>
+            </div>
+          </div>
+          <div class="paper-body">
+            <div class="paper-main">
+            <div class="paper-meta"><span class="venue">ACM BuildSys 2026</span><span class="mono small">Multi-agent RL</span></div>
+            <h3>SolarSys: Scalable Peer-to-Peer Energy Trading for Residential Virtual Power Plants</h3>
+            <p class="authors"><b>Anany Pratap Gupta</b>, Xiangyu Li, Keyang Yu, Qi Li</p>
+            <p class="tldr"><span>TL;DR</span> Homes with solar and batteries learn to trade energy with each other. A three-level hierarchy
+              (houses, cluster coordinators, a mean-field global agent) keeps multi-agent RL working at the scale of a whole neighborhood.</p>
+            </div>
+            <div class="paper-side">
+            <ul class="stats">
+              <li><strong data-count="1000">1,000</strong><span>homes trading at once in the largest experiments</span></li>
+              <li><strong data-count="3">3</strong><span>levels of coordination: house, cluster, global</span></li>
+            </ul>
+            <div class="paper-links">
+              <a class="pill" href="https://doi.org/10.1145/3744256.3812551" target="_blank" rel="noopener">Paper (ACM)</a>
+            </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- HiDiff-Energy -->
+        <article class="paper reveal" id="hidiff" style="--accent: var(--sky)">
+          <div class="paper-media">
+            <div class="fig-stage">
+              <button type="button" class="fig-open" aria-label="Enlarge figure">
+                <img src="assets/figures/hidiff-temporal.webp" alt="Two weeks of generated grid and solar power curves plotted over the 5th–95th and 25th–75th percentile bands of real data" width="1568" height="529" loading="lazy">
+              </button>
+              <p class="fig-caption">Generated grid and solar power curves sitting inside the real-data percentile bands.</p>
+            </div>
+            <div class="fig-tabs" role="tablist" aria-label="HiDiff-Energy figures">
+              <button type="button" role="tab" aria-selected="true" data-src="assets/figures/hidiff-temporal.webp" data-w="1568" data-h="529" data-alt="Generated versus real energy time series" data-caption="Generated grid and solar power curves sitting inside the real-data percentile bands.">Samples</button>
+              <button type="button" role="tab" aria-selected="false" data-src="assets/figures/hidiff-diagram.webp" data-w="1568" data-h="707" data-alt="HiDiff-Energy architecture with a coarse and a fine diffusion model whose samples are combined hierarchically" data-caption="Method: a coarse diffusion model and a fine one, combined hierarchically.">Method</button>
+            </div>
+          </div>
+          <div class="paper-body">
+            <div class="paper-main">
+            <div class="paper-meta"><span class="venue">IEEE ICASSP 2026</span><span class="mono small">Generative models</span></div>
+            <h3>HiDiff-Energy: A Hierarchical Diffusion Model for Multi-Scale Long-Term Energy Data Generation</h3>
+            <p class="authors"><b>Anany Pratap Gupta</b>, Chao Lan, Qi Li</p>
+            <p class="tldr"><span>TL;DR</span> Real household energy data is scarce. Two diffusion models split the job: a coarse one learns
+              the long-horizon rhythm, a fine one adds the detail, and together they generate weeks of realistic grid and solar data.</p>
+            </div>
+            <div class="paper-side">
+            <ul class="stats">
+              <li><strong data-count="2">2</strong><span>diffusion models, coarse + fine</span></li>
+              <li><strong>Weeks</strong><span>of continuous grid and solar series per sample</span></li>
+            </ul>
+            <div class="paper-links">
+              <a class="pill" href="https://ieeexplore.ieee.org/document/11463233" target="_blank" rel="noopener">Paper (IEEE)</a>
+            </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- AsyncTrader -->
+        <article class="paper reveal" id="asynctrader" style="--accent: var(--coral)">
+          <div class="paper-media">
+            <div class="fig-stage">
+              <button type="button" class="fig-open" aria-label="Enlarge figure">
+                <img src="assets/figures/asynctrader-architecture.webp" alt="AsyncTrader: homes communicate asynchronously with a cloud aggregator; a transformer belief module feeds a MAPPO learner" width="1568" height="459" loading="lazy">
+              </button>
+              <p class="fig-caption">Homes report whenever they're ready; a transformer belief module fills in the gaps.</p>
+            </div>
+          </div>
+          <div class="paper-body">
+            <div class="paper-main">
+            <div class="paper-meta"><span class="venue">IEEE ICCCN 2026</span><span class="mono small">Async MARL</span></div>
+            <h3>AsyncTrader: Asynchronous Multi-Agent Reinforcement Learning for P2P Energy Trading</h3>
+            <p class="authors"><b>Anany Pratap Gupta</b>, Ye Zhou, Qi Li</p>
+            <p class="tldr"><span>TL;DR</span> Real agents don't move in lockstep. AsyncTrader lets each home act on its own schedule with
+              macro-actions, while a transformer belief module estimates what stale, missing or delayed neighbors are doing.</p>
+            </div>
+            <div class="paper-side">
+            <ul class="stats">
+              <li><strong>No lockstep</strong><span>agents act when they're ready</span></li>
+            </ul>
+            <div class="paper-links">
+              <a class="pill" href="https://ieeexplore.ieee.org/document/11662944" target="_blank" rel="noopener">Paper (IEEE)</a>
+            </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- co-authored + pipeline -->
+        <div class="extras">
+          <div class="extra-card reveal">
+            <p class="kicker kicker-small">Also co-authored</p>
+            <h3>Inferring Device-Level Activity from VPN-Encrypted Smart-Home Traffic</h3>
+            <p class="authors">Ye Zhou, <b>Anany Pratap Gupta</b>, Keyang Yu, Qi Li · <span class="venue venue-small">IEEE ICCCN 2026</span></p>
+          </div>
+
+          <!-- PIPELINE: delete this whole <div class="extra-card pipeline"> block to hide under-review work -->
+          <div class="extra-card pipeline reveal">
+            <p class="kicker kicker-small">In the pipeline · under review</p>
+            <ul>
+              <li><b>BISKY</b>: multi-agent RL for open energy systems where agents join and leave mid-episode</li>
+              <li><b>GON</b>: generalizable outcome networks for physical control</li>
+              <li><b>Gen-HVAC</b>: one sequence model controlling HVAC across buildings and climates, tested in a real building</li>
+              <li><b>HomeTrace</b>: recognizing human activity from smart-home IoT traffic (co-author)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NEWS ============ -->
+    <section class="section" id="news" aria-labelledby="news-title">
+      <div class="wrap news-grid">
+        <header class="section-head reveal">
+          <p class="kicker">News</p>
+          <h2 id="news-title">Lately</h2>
+          <p class="section-sub">The thesis turned into four first-author papers.</p>
+        </header>
+        <ol class="news-list">
+          <li class="reveal"><span class="when mono">Dec 2026</span><p>Presenting <a href="#darpan">DARPAN</a> at <b>NeurIPS 2026</b>. 🎉</p></li>
+          <li class="reveal"><span class="when mono">Nov 2026</span><p>Defended my M.S. thesis, <i>"Learning-Based Modeling, Control, and Coordination of Cyber-Physical Energy Systems."</i> Thanks to Dr. Qi Li, Dr. Mohammed Atiquzzaman and Dr. Chao Lan.</p></li>
+          <li class="reveal"><span class="when mono">2026</span><p><a href="#darpan">DARPAN</a> accepted at <b>NeurIPS 2026</b>.</p></li>
+          <li class="reveal"><span class="when mono">2026</span><p><a href="#solarsys">SolarSys</a> at <b>ACM BuildSys</b>, <a href="#hidiff">HiDiff-Energy</a> at <b>IEEE ICASSP</b>, <a href="#asynctrader">AsyncTrader</a> at <b>IEEE ICCCN</b>.</p></li>
+          <li class="reveal"><span class="when mono">2025</span><p>Presented a poster on scalable solar energy trading at <b>ACM BuildSys 2025</b> in Golden, Colorado.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ JOURNEY ============ -->
+    <section class="section section-tint" id="journey" aria-labelledby="journey-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="kicker">Journey</p>
+          <h2 id="journey-title">From stars to robots</h2>
+        </header>
+
+        <ol class="path reveal" aria-label="Research path">
+          <li style="--accent: var(--grape)"><span class="path-emoji" aria-hidden="true">🔭</span><b>Astrophysics</b><span>Started college in astrophysics; did ML research on astronomy data.</span></li>
+          <li style="--accent: var(--sky)"><span class="path-emoji" aria-hidden="true">🏎️</span><b>Robot cars</b><span>Deployed RL navigation on NVIDIA Jetson MuSHR cars with ROS and C++.</span></li>
+          <li style="--accent: var(--mint)"><span class="path-emoji" aria-hidden="true">⚡</span><b>Energy &amp; buildings</b><span>Multi-agent RL, diffusion models and adaptive control for homes and grids.</span></li>
+          <li style="--accent: var(--coral)"><span class="path-emoji" aria-hidden="true">🤖</span><b>Physical AI</b><span>Next: world models and adaptive control for robots.</span></li>
+        </ol>
+
+        <div class="journey-grid">
+          <div class="timeline">
+            <article class="t-item reveal">
+              <span class="t-date mono">Dec 2024 – now</span>
               <h3>Graduate Research Assistant</h3>
-              <p class="timeline-org">University of Oklahoma · Department of Computer Science</p>
+              <p class="t-org">CPS Lab · Dept. of Computer Science · University of Oklahoma</p>
               <ul>
-                <li>Developed multi-agent reinforcement learning systems for peer-to-peer energy trading at scales exceeding 1,000 households.</li>
-                <li>Designed asynchronous coordination methods for stale, missing, and delayed information.</li>
-                <li>Built generative models and adaptive control methods for long-horizon energy data and smart-building control.</li>
+                <li>Hierarchical multi-agent RL for peer-to-peer energy trading at 1,000+ households.</li>
+                <li>Asynchronous coordination under stale, missing and delayed information.</li>
+                <li>Diffusion models for long-horizon energy data; deployment-time adaptation for pretrained controllers.</li>
               </ul>
-            </div>
-          </article>
-
-          <article class="timeline-item">
-            <div class="timeline-date">Jan 2024 — Dec 2024</div>
-            <div class="timeline-body">
+            </article>
+            <article class="t-item reveal">
+              <span class="t-date mono">Jan – May 2025</span>
+              <h3>Software Engineering Intern, Team Lead</h3>
+              <p class="t-org">Irani Center for the Creation of Economic Wealth (ICCEW) · OU</p>
+              <ul><li>Led nine interns building a Flutter safety app for community responders (panic button, geolocation, secure messaging).</li></ul>
+            </article>
+            <article class="t-item reveal">
+              <span class="t-date mono">Jan – Dec 2024</span>
               <h3>Undergraduate Research Assistant</h3>
-              <p class="timeline-org">University of Oklahoma · AIR Lab</p>
-              <ul>
-                <li>Deployed reinforcement-learning navigation policies on NVIDIA Jetson Nano for MuSHR autonomous vehicles.</li>
-                <li>Improved C++ and ROS perception-to-control pipelines and supported multi-robot coordination experiments.</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="timeline-item">
-            <div class="timeline-date">Jan 2025 — May 2025</div>
-            <div class="timeline-body">
-              <h3>Software Engineering Intern — Team Lead</h3>
-              <p class="timeline-org">University of Oklahoma · ICCEW</p>
-              <ul>
-                <li>Led nine interns building a Flutter-based community responder safety application.</li>
-                <li>Designed the architecture and delivered an MVP with panic-button tracking, geolocation, and secure communication.</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="timeline-item">
-            <div class="timeline-date">Aug 2024 — Dec 2024</div>
-            <div class="timeline-body">
+              <p class="t-org">AIR Lab · University of Oklahoma</p>
+              <ul><li>Deployed RL navigation policies on NVIDIA Jetson Nano for MuSHR autonomous cars; improved C++/ROS perception-to-control pipelines and multi-robot experiments.</li></ul>
+            </article>
+            <article class="t-item reveal">
+              <span class="t-date mono">Aug – Dec 2024</span>
               <h3>Software Engineering Intern</h3>
-              <p class="timeline-org">University of Oklahoma · ICCEW</p>
-              <ul>
-                <li>Built an AI platform that turns research papers into short video summaries.</li>
-                <li>Developed six FastAPI microservices with Docker, PyTest, and CI/CD.</li>
-              </ul>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="education" aria-labelledby="education-title">
-      <div class="container education-grid">
-        <div>
-          <p class="section-kicker">Education</p>
-          <h2 id="education-title">University of Oklahoma</h2>
-        </div>
-
-        <div class="education-list">
-          <article class="education-item">
-            <div>
-              <h3>M.S. in Computer Science</h3>
-              <p>GPA: 3.67 / 4.0 · Research Advisor: Dr. Qi Li</p>
-            </div>
-            <span>2025 — 2026 expected</span>
-          </article>
-          <article class="education-item">
-            <div>
-              <h3>B.S. in Computer Science</h3>
-              <p>Major GPA: 3.54 / 4.0 · Minor in Astrophysics and Mathematics</p>
-            </div>
-            <span>2021 — 2024</span>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-muted" id="projects" aria-labelledby="projects-title">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <p class="section-kicker">Selected projects</p>
-            <h2 id="projects-title">Applied systems</h2>
+              <p class="t-org">ICCEW · University of Oklahoma</p>
+              <ul><li>Built an AI platform that turns research papers into short video summaries (six FastAPI microservices, Docker, CI/CD).</li></ul>
+            </article>
           </div>
-        </div>
 
-        <div class="project-grid">
-          <article class="project-card">
-            <h3>Smart Vent for Automatic Climate Control</h3>
-            <p>A Flask-based sensing and weather-aware system that automatically controls window flaps to reduce HVAC load.</p>
-            <p class="tech-line">Flask · Sensors · Weather API · Automation</p>
-          </article>
-          <article class="project-card">
-            <h3>RoboClinician</h3>
-            <p>A Django application for differential-diagnosis queries using a locally hosted 7B-parameter language model on an OU GPU.</p>
-            <p class="tech-line">Django · Local LLM · GPU Inference · Python</p>
-          </article>
+          <aside class="side-stack">
+            <div class="side-card reveal">
+              <p class="kicker kicker-small">Education</p>
+              <h3>M.S. Computer Science</h3>
+              <p>University of Oklahoma · 2025 – Dec 2026<br>GPA 3.67 · Advisor: Dr. Qi Li</p>
+              <h3>B.S. Computer Science</h3>
+              <p>University of Oklahoma · 2021 – 2024<br>Minors in Astrophysics and Mathematics</p>
+            </div>
+            <div class="side-card reveal">
+              <p class="kicker kicker-small">Side projects</p>
+              <h3>Smart Vent</h3>
+              <p>Sensors + weather data automatically open and close window flaps to cut HVAC load.</p>
+              <h3>RoboClinician</h3>
+              <p>Differential-diagnosis assistant running a local 7B language model on an OU GPU.</p>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
 
-    <section class="section contact-section" id="contact" aria-labelledby="contact-title">
-      <div class="container contact-grid">
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-card reveal">
         <div>
-          <p class="section-kicker">Contact</p>
-          <h2 id="contact-title">Let’s connect.</h2>
-          <p>For research discussions, collaborations, or professional inquiries, email is the best way to reach me.</p>
+          <p class="kicker">Say hi</p>
+          <h2 id="contact-title">Let's build robots that adapt.</h2>
+          <p>Happy to talk about research, PhD positions, or collaborations. Email is the fastest way to reach me.</p>
+          <a class="btn btn-primary btn-big" href="mailto:ananypratap007@gmail.com">ananypratap007@gmail.com</a>
         </div>
-
-        <div class="contact-links">
-          <a href="mailto:ananypratap007@gmail.com">
-            <span>Email</span>
-            <strong>ananypratap007@gmail.com</strong>
-          </a>
-          <a href="https://www.linkedin.com/in/anany-pratap-gupta" target="_blank" rel="noopener">
-            <span>LinkedIn</span>
-            <strong>anany-pratap-gupta</strong>
-          </a>
-          <a href="https://github.com/Ananypratap007" target="_blank" rel="noopener">
-            <span>GitHub</span>
-            <strong>Ananypratap007</strong>
-          </a>
-        </div>
+        <ul class="link-grid">
+          <li><a href="https://scholar.google.com/citations?user=-W0v12kAAAAJ&amp;hl=en" target="_blank" rel="noopener"><span>📚</span>Google Scholar</a></li>
+          <li><a href="https://www.linkedin.com/in/anany-pratap-gupta" target="_blank" rel="noopener"><span>💼</span>LinkedIn</a></li>
+          <li><a href="https://github.com/Ananypratap007" target="_blank" rel="noopener"><span>🐙</span>GitHub</a></li>
+          <li><a href="https://huggingface.co/ananypratap007" target="_blank" rel="noopener"><span>🤗</span>Hugging Face</a></li>
+        </ul>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>© <span id="current-year">2026</span> Anany Pratap Gupta</p>
-      <p>Designed for GitHub Pages.</p>
+    <div class="wrap footer-inner">
+      <p>© <span id="year">2026</span> Anany Pratap Gupta · Norman, Oklahoma</p>
+      <p><a href="#top">Back to top ↑</a></p>
     </div>
   </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Figure viewer">
+    <button type="button" class="lb-close" aria-label="Close">✕</button>
+    <img alt="">
+    <p class="lb-caption"></p>
+  </dialog>
 </body>
 </html>
