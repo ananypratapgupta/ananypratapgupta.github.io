@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Anany Pratap Gupta | Physical AI, RL &amp; Multi-Agent Systems</title>
-  <meta name="description" content="Anany Pratap Gupta builds learning-based controllers that keep working when the physical world changes: sequence models, reinforcement learning and multi-agent systems for robots, buildings and energy systems. NeurIPS 2026, BuildSys, ICASSP, ICCCN.">
+  <title>Anany Pratap Gupta</title>
+  <meta name="description" content="Anany Pratap Gupta, M.S. Computer Science at the University of Oklahoma. Reinforcement learning and sequence models for controlling physical systems. DARPAN (NeurIPS 2026), SolarSys (BuildSys 2026), HiDiff-Energy (ICASSP 2026), AsyncTrader (ICCCN 2026).">
   <meta name="author" content="Anany Pratap Gupta">
   <meta name="theme-color" content="#fff8ee">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Anany Pratap Gupta | Physical AI, RL & Multi-Agent Systems">
-  <meta property="og:description" content="Controllers that adapt after deployment, coordinate thousands of agents, and generalize across machines.">
+  <meta property="og:title" content="Anany Pratap Gupta">
+  <meta property="og:description" content="Reinforcement learning and sequence models for controlling physical systems. Includes a live demo of DARPAN (NeurIPS 2026).">
   <meta property="og:url" content="https://ananypratapgupta.github.io/">
   <meta property="og:image" content="https://ananypratapgupta.github.io/assets/figures/darpan-overview.webp">
   <meta name="twitter:card" content="summary_large_image">
@@ -21,6 +21,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script>document.documentElement.classList.add('js');</script>
+  <script src="assets/js/darpan-core.js" defer></script>
+  <script src="assets/js/darpan-demo.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -37,10 +39,11 @@
         <span class="sr-only">Menu</span><span></span><span></span><span></span>
       </button>
       <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="#demo">Demo</a>
         <a href="#research">Research</a>
         <a href="#papers">Papers</a>
         <a href="#news">News</a>
-        <a href="#journey">Journey</a>
+        <a href="#journey">Background</a>
         <a href="#contact">Contact</a>
         <a class="nav-cta" href="assets/Anany_Pratap_Gupta_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
       </nav>
@@ -55,72 +58,220 @@
       <div class="blob blob-b" aria-hidden="true"></div>
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <div class="hello">
-            <picture>
-              <source srcset="assets/profile.webp" type="image/webp">
-              <img class="avatar" src="assets/profile.jpg" alt="Anany hiking with a fluffy husky" width="76" height="76">
-            </picture>
-            <p><span class="wave" aria-hidden="true">👋</span> Hi, I'm <strong>Anany</strong></p>
-          </div>
-
-          <h1 id="hero-title">I build AI that <span class="hl">keeps working</span> when the physical world changes.</h1>
-
+          <p class="hello"><span class="wave" aria-hidden="true">👋</span> Hi, I'm</p>
+          <h1 id="hero-title">Anany Pratap Gupta</h1>
           <p class="lede">
-            I'm an M.S. Computer Science researcher in the CPS Lab at the University of Oklahoma, advised by Dr. Qi Li.
-            I work on <b>sequence models</b>, <b>reinforcement learning</b> and <b>multi-agent systems</b> for physical control:
-            controllers that adapt after deployment, coordinate thousands of agents, and carry over to new machines.
-            Next up: <b>world models for robotics</b>.
+            I'm a master's student in Computer Science at the University of Oklahoma, working with Dr. Qi Li in the CPS Lab.
+            I use reinforcement learning and sequence models to control physical systems. So far that has mostly meant
+            buildings and home energy systems.
           </p>
-
-          <ul class="venue-row" aria-label="First-author publications">
+          <p class="lede">
+            A lot of my work is about what a learned controller should do after it is deployed, when the real system
+            stops behaving like the training data. For my PhD, I want to study the same problem on robots, especially with world models.
+          </p>
+          <ul class="venue-row" aria-label="First-author papers">
             <li class="chip chip-grape">NeurIPS 2026</li>
             <li class="chip chip-mint">BuildSys 2026</li>
             <li class="chip chip-sky">ICASSP 2026</li>
             <li class="chip chip-coral">ICCCN 2026</li>
           </ul>
-
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#papers">See my papers <span aria-hidden="true">→</span></a>
+            <a class="btn btn-primary" href="#demo">Try the DARPAN demo <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-ghost" href="#papers">Papers</a>
             <a class="btn btn-ghost" href="assets/Anany_Pratap_Gupta_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
-            <a class="btn btn-ghost" href="mailto:ananypratap007@gmail.com">Email me</a>
           </div>
-
-          <p class="open-to"><span class="dot" aria-hidden="true"></span>
-            Applying to PhD programs for Fall 2027 · open to research assistant / visiting researcher roles from January 2027
-          </p>
         </div>
 
-        <!-- live demo -->
-        <figure class="sim-card" aria-labelledby="sim-title">
-          <div class="sim-top">
-            <span class="sim-lights" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span id="sim-title" class="mono">live demo · adaptive swarm</span>
-          </div>
-          <div class="sim-stage">
-            <canvas id="swarm" aria-label="Animated swarm of agents holding a formation. Pushing them or injecting a fault shows how a controller adapts." role="img"></canvas>
-            <span class="sim-hint mono" aria-hidden="true">move your cursor to push them</span>
-          </div>
-          <div class="sim-bar">
-            <p class="sim-status mono" id="sim-status" aria-live="polite">formation: lattice · status: nominal</p>
-            <div class="sim-buttons">
-              <button type="button" class="mini-btn" id="btn-drift">⚡ Inject fault</button>
-              <button type="button" class="mini-btn" id="btn-shape">↻ New shape</button>
+        <aside class="id-card" aria-label="At a glance">
+          <picture>
+            <source srcset="assets/profile.webp" type="image/webp">
+            <img class="id-photo" src="assets/profile.jpg" alt="Anany hiking with a fluffy husky" width="168" height="168">
+          </picture>
+          <dl class="facts">
+            <div><dt>Now</dt><dd>M.S. Computer Science, University of Oklahoma, finishing December 2026</dd></div>
+            <div><dt>Lab</dt><dd>CPS Lab, advised by Dr. Qi Li</dd></div>
+            <div><dt>This month</dt><dd>Presenting DARPAN at NeurIPS 2026</dd></div>
+            <div><dt>Looking for</dt><dd>PhD positions for Fall 2027, and a research assistant or visiting researcher role from January 2027</dd></div>
+          </dl>
+          <a class="id-mail" href="mailto:ananypratap007@gmail.com">ananypratap007@gmail.com</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ DEMO ============ -->
+    <section class="section demo-band" id="demo" aria-labelledby="demo-title">
+      <div class="wrap">
+        <header class="section-head demo-head reveal">
+          <p class="kicker">Live demo</p>
+          <h2 id="demo-title">DARPAN on a small building</h2>
+          <p class="section-sub">
+            A toy version of my NeurIPS 2026 paper, running in your browser. Two copies of a two-room building use the same
+            frozen controller. One copy also has DARPAN. Over one simulated day, some things go wrong that the controller can fix
+            (a weak heater), and some it can't (an open window, a cold front). DARPAN should learn only from the first kind.
+          </p>
+        </header>
+
+        <div class="demo" id="darpan-demo">
+          <!-- ---------- the building ---------- -->
+          <div class="demo-panel demo-world">
+            <div class="dw-top">
+              <span class="dw-clock mono" id="dm-clock">Day 1 · 00:00</span>
+              <ol class="dw-dots" id="dm-dots" aria-label="Story progress">
+                <li></li><li></li><li></li><li></li><li></li><li></li>
+              </ol>
+            </div>
+            <div class="dw-caption" aria-live="polite">
+              <p class="dw-title" id="dm-title">Normal day</p>
+              <p class="dw-text" id="dm-text">Both copies keep the rooms at 21 °C. Nothing unexpected happens, so DARPAN does nothing.</p>
+            </div>
+
+            <svg class="dw-house" id="dm-house" viewBox="0 0 560 176" role="img" aria-label="The building: two rooms with their heaters, a window in room 2, and the outdoor temperature">
+              <defs>
+                <pattern id="dm-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <rect width="6" height="6" fill="#fff"/><line x1="0" y1="0" x2="0" y2="6" stroke="#ffd2ca" stroke-width="3"/>
+                </pattern>
+              </defs>
+              <line x1="6" y1="162" x2="554" y2="162" class="h-ground"/>
+              <polygon points="24,70 196,18 368,70" class="h-roof"/>
+              <rect x="36" y="70" width="320" height="92" class="h-body"/>
+              <line x1="196" y1="70" x2="196" y2="162" class="h-wall"/>
+
+              <!-- room 1 -->
+              <text x="50" y="94" class="h-room">Room 1</text>
+              <text x="50" y="114" class="h-t h-t-f">frozen <tspan id="dm-t1f">21.0°</tspan></text>
+              <text x="50" y="132" class="h-t h-t-d">DARPAN <tspan id="dm-t1d">21.0°</tspan></text>
+              <g class="h-rad" id="dm-rad1">
+                <rect x="50" y="139" width="42" height="18" rx="3" class="h-rad-box"/>
+                <rect x="52" y="141" width="38" height="14" rx="2" class="h-rad-fill" id="dm-fill1"/>
+                <path d="M61 141v14M71 141v14M81 141v14" class="h-rad-fins"/>
+              </g>
+              <text x="100" y="152" class="h-heater" id="dm-h1">heater 100%</text>
+
+              <!-- room 2 -->
+              <text x="210" y="94" class="h-room">Room 2</text>
+              <text x="210" y="114" class="h-t h-t-f">frozen <tspan id="dm-t2f">21.0°</tspan></text>
+              <text x="210" y="132" class="h-t h-t-d">DARPAN <tspan id="dm-t2d">21.0°</tspan></text>
+              <g class="h-rad">
+                <rect x="210" y="139" width="42" height="18" rx="3" class="h-rad-box"/>
+                <rect x="212" y="141" width="38" height="14" rx="2" class="h-rad-fill" id="dm-fill2"/>
+                <path d="M221 141v14M231 141v14M241 141v14" class="h-rad-fins"/>
+              </g>
+              <text x="260" y="152" class="h-heater">heater 100%</text>
+              <!-- window in room 2 -->
+              <rect x="349" y="88" width="14" height="38" class="h-window"/>
+              <g id="dm-win-open" class="h-win-open" style="display:none">
+                <polygon points="363,88 386,96 386,134 363,126" class="h-sash"/>
+                <path d="M400 100h-28M404 110h-32M400 120h-28" class="h-wind"/>
+              </g>
+              <text x="340" y="84" class="h-small" text-anchor="end" id="dm-win-label">window</text>
+
+              <!-- outside -->
+              <g id="dm-sun" class="h-sun"><circle cx="522" cy="38" r="13"/><path d="M522 16v-6M522 66v-6M500 38h-6M550 38h-6M506 22l-4-4M542 58l-4-4M506 54l-4 4M542 22l-4 4"/></g>
+              <g id="dm-cloud" class="h-cloud" style="display:none"><path d="M492 48a12 12 0 0 1 4-23 16 16 0 0 1 30 -2 11 11 0 0 1 10 25z"/><g class="h-snow"><circle cx="502" cy="60" r="2"/><circle cx="516" cy="66" r="2"/><circle cx="530" cy="59" r="2"/><circle cx="509" cy="74" r="2"/><circle cx="524" cy="78" r="2"/></g></g>
+              <g class="h-therm"><rect x="420" y="86" width="12" height="56" rx="6"/><circle cx="426" cy="148" r="9"/><rect id="dm-merc" x="423" y="112" width="6" height="36" rx="3"/></g>
+              <text x="446" y="104" class="h-room">Outside</text>
+              <text x="446" y="124" class="h-t" id="dm-tout">5.0 °C</text>
+              <text x="446" y="142" class="h-small h-dev" id="dm-dev"><tspan x="446" id="dm-dev1">as forecast</tspan><tspan x="446" dy="13" id="dm-dev2"></tspan></text>
+            </svg>
+            <p class="dw-out-m mono" id="dm-out-m"></p>
+
+            <canvas class="dw-chart" id="dm-chart" aria-label="Temperature in each room over the last 11 simulated hours, for the frozen controller and for frozen plus DARPAN, with the comfort band of 21 ± 0.5 °C" role="img"></canvas>
+
+            <ul class="dw-legend" aria-hidden="true">
+              <li><i class="lg-f"></i>frozen controller</li>
+              <li><i class="lg-d"></i>with DARPAN</li>
+              <li><i class="lg-band"></i>comfort band</li>
+              <li><i class="lg-weak"></i>weak heater</li>
+              <li><i class="lg-win"></i>window open</li>
+              <li><i class="lg-front"></i>cold front</li>
+            </ul>
+
+            <div class="dw-score">
+              <p class="score-title">Comfort penalty so far <span class="mono small">(°C·hours outside 21 ± 0.5 °C)</span></p>
+              <div class="score-row"><span>Frozen controller</span><div class="score-bar"><i id="dm-pf"></i></div><b id="dm-pf-v">0.0</b></div>
+              <div class="score-row"><span>With DARPAN</span><div class="score-bar score-bar-d"><i id="dm-pd"></i></div><b id="dm-pd-v">0.0</b></div>
+              <p class="score-rec">Share of the fault's penalty that DARPAN removed in this run: <b id="dm-rec">–</b></p>
             </div>
           </div>
-          <figcaption>
-            A tiny version of the <a href="#darpan">DARPAN</a> idea: the base controller is frozen. When a fault hits,
-            the residual (coral lines) reveals it, a small adapter is matched, and the formation recovers.
-          </figcaption>
-        </figure>
+
+          <!-- ---------- inside DARPAN ---------- -->
+          <div class="demo-panel demo-brain">
+            <p class="brain-label mono">Inside DARPAN, this step</p>
+            <div class="frozen-row">
+              <span class="fz">🔒 controller</span><span class="fz">🔒 predictor</span><span class="fz">🔒 filter</span><span class="fz fz-live" id="dm-learning">✏️ no adapter yet</span>
+            </div>
+            <p class="brain-sub">Everything is frozen during deployment except the selected adapter.</p>
+
+            <div class="brain-block">
+              <h3><span class="num">1</span> Error, then the filter</h3>
+              <p class="brain-sub">Each error is the next state minus what the frozen model predicted. The filter keeps it only if the heaters could have caused it (score above 0.5).</p>
+              <div class="res" role="table" aria-label="Prediction error and filter decision per state dimension">
+                <div class="res-row res-head" role="row"><span role="columnheader">state</span><span role="columnheader">error</span><span role="columnheader">filter</span></div>
+                <div class="res-row" role="row" data-dim="0"><span role="cell">Room 1</span><span role="cell" class="dbar"><i></i><em></em></span><span role="cell" class="fpill"></span></div>
+                <div class="res-row" role="row" data-dim="1"><span role="cell">Room 2</span><span role="cell" class="dbar"><i></i><em></em></span><span role="cell" class="fpill"></span></div>
+                <div class="res-row" role="row" data-dim="2"><span role="cell">Outside</span><span role="cell" class="dbar"><i></i><em></em></span><span role="cell" class="fpill"></span></div>
+              </div>
+            </div>
+
+            <div class="brain-block brain-sig">
+              <canvas id="dm-compass" width="196" height="196" aria-label="Drift signature direction compared with the stored adapter directions" role="img"></canvas>
+              <div>
+                <h3><span class="num">2</span> Drift signature</h3>
+                <p class="brain-sub">The average of the last 12 kept errors. Its direction is compared with each adapter's stored direction (cosine similarity, match at 0.91).</p>
+                <p class="sig-status" id="dm-sig">Nothing persistent yet.</p>
+                <div class="create-meter" aria-hidden="true"><i id="dm-create"></i></div>
+                <p class="create-note mono" id="dm-create-t">new adapter after 24 steps without a match</p>
+              </div>
+            </div>
+
+            <div class="brain-block">
+              <h3><span class="num">3</span> Adapter library</h3>
+              <div class="lib" id="dm-lib"><span class="lib-empty">empty</span></div>
+              <p class="act mono" id="dm-act1">room 1 heater: 0.29 frozen + 0.00 adapter = 0.29</p>
+              <p class="act mono" id="dm-act2">room 2 heater: 0.29 frozen + 0.00 adapter = 0.29</p>
+            </div>
+
+            <div class="brain-foot">
+              <p>Adapters opened because of an outside event (window or cold front)</p>
+              <div class="foot-grid">
+                <div><b id="dm-false-d">0</b><span>DARPAN</span></div>
+                <div><b id="dm-false-r">0</b><span>same rule, learning from the raw error</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ---------- controls ---------- -->
+          <div class="demo-controls">
+            <div class="ctl">
+              <button type="button" class="ctl-btn" id="dm-play">Pause</button>
+              <button type="button" class="ctl-btn" id="dm-speed">Speed 1×</button>
+              <button type="button" class="ctl-btn" id="dm-restart">Restart the day</button>
+            </div>
+            <div class="ctl ctl-try">
+              <span class="ctl-label">Or break things yourself:</span>
+              <button type="button" class="ctl-btn ctl-fault" id="dm-weak" aria-pressed="false">Weaken heater 1</button>
+              <button type="button" class="ctl-btn ctl-out" id="dm-window" aria-pressed="false">Open window 2</button>
+              <button type="button" class="ctl-btn ctl-out" id="dm-front" aria-pressed="false">Cold front</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="demo-note">
+          Simplified so it can run in a browser: a hand-tuned controller stands in for the pretrained Decision Transformer, the filter
+          scores come straight from the simulator (the paper trains a small network on the same kind of counterfactuals), and each
+          adapter has 4 weights instead of 142. The rule for keeping, matching, creating and updating adapters follows the paper,
+          with its settings: H&nbsp;=&nbsp;12, τ&nbsp;=&nbsp;0.91, K<sub>create</sub>&nbsp;=&nbsp;24, α&nbsp;=&nbsp;0.8.
+          <a href="#darpan">Read about the paper below.</a>
+        </p>
       </div>
     </section>
 
     <!-- ============ RESEARCH ============ -->
-    <section class="section" id="research" aria-labelledby="research-title">
+    <section class="section section-tint" id="research" aria-labelledby="research-title">
       <div class="wrap">
         <header class="section-head reveal">
-          <p class="kicker">What I work on</p>
-          <h2 id="research-title">Three questions I keep coming back to</h2>
+          <p class="kicker">Research</p>
+          <h2 id="research-title">What I work on</h2>
         </header>
 
         <div class="theme-grid">
@@ -128,9 +279,9 @@
             <div class="theme-icon" aria-hidden="true">
               <svg viewBox="0 0 48 48"><path d="M6 30c6 0 8-14 14-14s8 18 14 18 6-10 8-10" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><circle cx="42" cy="24" r="4" fill="currentColor"/></svg>
             </div>
-            <h3>What happens after deployment?</h3>
-            <p>Real machines drift: actuators weaken, sensors pick up bias, delays creep in. I build ways for a frozen, pretrained
-              controller to notice what it can actually fix and adapt with a few hundred parameters instead of retraining.</p>
+            <h3>Adapting after deployment</h3>
+            <p>A controller trained on old data will meet a system that has changed: a weaker heater, a biased sensor, a delay.
+              I study how to adapt a frozen, pretrained controller with very few online parameters, and how to tell which errors it should learn from.</p>
             <p class="theme-papers">DARPAN · GON</p>
           </article>
 
@@ -138,9 +289,9 @@
             <div class="theme-icon" aria-hidden="true">
               <svg viewBox="0 0 48 48"><circle cx="10" cy="12" r="5" fill="currentColor"/><circle cx="38" cy="12" r="5" fill="currentColor"/><circle cx="24" cy="38" r="5" fill="currentColor"/><path d="M14 14l8 20M34 14l-8 20M15 12h18" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6"/></svg>
             </div>
-            <h3>How do thousands of agents cooperate?</h3>
-            <p>Multi-agent RL that scales: hierarchical coordination for 1,000+ homes, agents that act asynchronously on stale
-              information, and open populations where agents join and leave mid-episode.</p>
+            <h3>Many agents in one system</h3>
+            <p>Homes with solar panels and batteries can trade energy with each other. I work on multi-agent RL that still trains
+              with a thousand homes, when homes act at different times, and when homes join or leave.</p>
             <p class="theme-papers">SolarSys · AsyncTrader · BISKY</p>
           </article>
 
@@ -148,23 +299,23 @@
             <div class="theme-icon" aria-hidden="true">
               <svg viewBox="0 0 48 48"><rect x="12" y="14" width="24" height="20" rx="6" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="20" cy="24" r="2.8" fill="currentColor"/><circle cx="28" cy="24" r="2.8" fill="currentColor"/><path d="M24 6v8M6 24h6M36 24h6M18 40h12" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
             </div>
-            <h3>Can one model control many machines?</h3>
-            <p>Generalist controllers and generative models of physical systems: one sequence model across buildings and
-              climates, diffusion models that synthesize realistic long-horizon data, and, next, world models for robots.</p>
-            <p class="theme-papers">Gen-HVAC · HiDiff-Energy</p>
+            <h3>Models of physical systems</h3>
+            <p>Control depends on good models and good data. I have used diffusion models to generate realistic energy data,
+              and trained one sequence model to control the HVAC of many different buildings.</p>
+            <p class="theme-papers">HiDiff-Energy · Gen-HVAC</p>
           </article>
         </div>
       </div>
     </section>
 
     <!-- ============ PAPERS ============ -->
-    <section class="section section-tint" id="papers" aria-labelledby="papers-title">
+    <section class="section" id="papers" aria-labelledby="papers-title">
       <span id="publications" class="anchor" aria-hidden="true"></span>
       <div class="wrap">
         <header class="section-head reveal">
-          <p class="kicker">First-author papers</p>
-          <h2 id="papers-title">Published work, in pictures</h2>
-          <p class="section-sub">Click any figure to zoom in. Use the tabs to flip between the overview, method and results.</p>
+          <p class="kicker">Papers</p>
+          <h2 id="papers-title">First-author papers</h2>
+          <p class="section-sub">Click a figure to see it larger.</p>
         </header>
 
         <!-- DARPAN -->
@@ -174,12 +325,12 @@
               <button type="button" class="fig-open" aria-label="Enlarge figure">
                 <img src="assets/figures/darpan-overview.webp" alt="DARPAN overview loop: drift causes a dynamic mismatch, a residual pattern is matched to a small adapter from a library, and the adapter corrects the deployed action." width="1568" height="418" loading="lazy">
               </button>
-              <p class="fig-caption">The DARPAN loop: drift → residual → matched adapter → action correction.</p>
+              <p class="fig-caption">The DARPAN loop: drift, residual, matched adapter, action correction.</p>
             </div>
             <div class="fig-tabs" role="tablist" aria-label="DARPAN figures">
-              <button type="button" role="tab" aria-selected="true" data-src="assets/figures/darpan-overview.webp" data-w="1568" data-h="418" data-alt="DARPAN overview loop" data-caption="The DARPAN loop: drift → residual → matched adapter → action correction.">Overview</button>
-              <button type="button" role="tab" aria-selected="false" data-src="assets/figures/darpan-main-diagram.webp" data-w="1566" data-h="516" data-alt="DARPAN method diagram: controllability filter, temporal drift signatures and a library of MLP adapters" data-caption="Method: a controllability filter masks exogenous error, drift signatures are matched against a library of small adapters.">Method</button>
-              <button type="button" role="tab" aria-selected="false" data-src="assets/figures/darpan-timeline.webp" data-w="1322" data-h="617" data-alt="Timeline over 60 days showing comfort penalty reduction and the active adapter index as faults change" data-caption="Results: over a 60-day deployment with changing faults, DARPAN switches adapters and keeps reducing the comfort penalty.">Results</button>
+              <button type="button" role="tab" aria-selected="true" data-src="assets/figures/darpan-overview.webp" data-w="1568" data-h="418" data-alt="DARPAN overview loop" data-caption="The DARPAN loop: drift, residual, matched adapter, action correction.">Overview</button>
+              <button type="button" role="tab" aria-selected="false" data-src="assets/figures/darpan-main-diagram.webp" data-w="1566" data-h="516" data-alt="DARPAN method diagram: controllability filter, temporal drift signatures and a library of MLP adapters" data-caption="Method: the controllability filter masks outside error, and drift signatures are matched against a library of small adapters.">Method</button>
+              <button type="button" role="tab" aria-selected="false" data-src="assets/figures/darpan-timeline.webp" data-w="1322" data-h="617" data-alt="Timeline over 60 days showing comfort penalty reduction and the active adapter index as faults change" data-caption="60-day deployment with changing faults: DARPAN keeps reducing the comfort penalty and reuses adapters when faults return.">Results</button>
             </div>
           </div>
           <div class="paper-body">
@@ -187,14 +338,15 @@
             <div class="paper-meta"><span class="venue">NeurIPS 2026</span><span class="mono small">Adaptation · Control</span></div>
             <h3>DARPAN: Controllability-Aware Residual Filtering for Pretrained Physical Control</h3>
             <p class="authors"><b>Anany Pratap Gupta</b>, Ye Zhou, Qi Li</p>
-            <p class="tldr"><span>TL;DR</span> When a deployed controller's world changes, DARPAN keeps only the part of the prediction
-              error the controller can actually influence, matches it to a small adapter, and corrects the action. The pretrained
-              base policy is never retrained.</p>
+            <p class="tldr"><span>In short</span> A pretrained controller can stop working well when the building changes, for example
+              when a heater gets weaker. DARPAN keeps the controller frozen and adds small adapters on top. It learns only from
+              errors that the controller's actions can affect, so it does not chase the weather. The demo at the top of this page is a toy version of it.</p>
             </div>
             <div class="paper-side">
             <ul class="stats">
-              <li><strong data-count="142">142</strong><span>parameters adapted online in the building task (full online fine-tuning: 387,503)</span></li>
-              <li><strong data-count="60">60</strong><span>simulated days of deployment with shifting faults</span></li>
+              <li><strong>31.7%</strong><span>of the drift-induced comfort penalty recovered in BuildingEnv, the best of the six methods compared</span></li>
+              <li><strong data-count="142">142</strong><span>parameters updated online (full online fine-tuning: 387,503)</span></li>
+              <li><strong>96%</strong><span>fewer false adapters than learning from the raw prediction error</span></li>
             </ul>
             <div class="paper-links">
               <a class="pill" href="https://neurips.cc/virtual/2026/poster/152813" target="_blank" rel="noopener">Paper &amp; poster</a>
@@ -212,11 +364,11 @@
               <button type="button" class="fig-open" aria-label="Enlarge figure">
                 <img src="assets/figures/solarsys-architecture.webp" alt="SolarSys architecture: houses grouped into clusters running MAPPO, local coordinators, an inter-cluster coordinator and a mean-field agent" width="1568" height="568" loading="lazy">
               </button>
-              <p class="fig-caption">Houses → clusters → a mean-field agent for the global energy strategy.</p>
+              <p class="fig-caption">Houses, clusters, and a mean-field agent for the global energy strategy.</p>
             </div>
             <div class="fig-tabs" role="tablist" aria-label="SolarSys figures">
-              <button type="button" role="tab" aria-selected="true" data-src="assets/figures/solarsys-architecture.webp" data-w="1568" data-h="568" data-alt="SolarSys hierarchical architecture" data-caption="Houses → clusters → a mean-field agent for the global energy strategy.">Architecture</button>
-              <button type="button" role="tab" aria-selected="false" data-src="assets/figures/solarsys-scaling.webp" data-w="1301" data-h="585" data-alt="Bar charts of cost savings and grid savings from 5 to 1,000 agents for MADDPG, MAPPO, Meanfield, HC-MAPPO and the proposed method" data-caption="Scaling: cost and grid savings from 5 to 1,000 agents. The proposed method holds up while flat baselines fall off.">Scaling</button>
+              <button type="button" role="tab" aria-selected="true" data-src="assets/figures/solarsys-architecture.webp" data-w="1568" data-h="568" data-alt="SolarSys hierarchical architecture" data-caption="Houses, clusters, and a mean-field agent for the global energy strategy.">Architecture</button>
+              <button type="button" role="tab" aria-selected="false" data-src="assets/figures/solarsys-scaling.webp" data-w="1301" data-h="585" data-alt="Bar charts of cost savings and grid savings from 5 to 1,000 agents for MADDPG, MAPPO, Meanfield, HC-MAPPO and the proposed method" data-caption="Cost and grid savings from 5 to 1,000 homes. The flat baselines fall off as the number of homes grows.">Scaling</button>
             </div>
           </div>
           <div class="paper-body">
@@ -224,8 +376,8 @@
             <div class="paper-meta"><span class="venue">ACM BuildSys 2026</span><span class="mono small">Multi-agent RL</span></div>
             <h3>SolarSys: Scalable Peer-to-Peer Energy Trading for Residential Virtual Power Plants</h3>
             <p class="authors"><b>Anany Pratap Gupta</b>, Xiangyu Li, Keyang Yu, Qi Li</p>
-            <p class="tldr"><span>TL;DR</span> Homes with solar and batteries learn to trade energy with each other. A three-level hierarchy
-              (houses, cluster coordinators, a mean-field global agent) keeps multi-agent RL working at the scale of a whole neighborhood.</p>
+            <p class="tldr"><span>In short</span> Homes with solar panels and batteries learn to trade energy with each other.
+              We group homes into clusters and put a mean-field agent on top, so multi-agent RL still trains with 1,000 homes.</p>
             </div>
             <div class="paper-side">
             <ul class="stats">
@@ -246,10 +398,10 @@
               <button type="button" class="fig-open" aria-label="Enlarge figure">
                 <img src="assets/figures/hidiff-temporal.webp" alt="Two weeks of generated grid and solar power curves plotted over the 5th–95th and 25th–75th percentile bands of real data" width="1568" height="529" loading="lazy">
               </button>
-              <p class="fig-caption">Generated grid and solar power curves sitting inside the real-data percentile bands.</p>
+              <p class="fig-caption">Generated grid and solar power curves, inside the percentile bands of the real data.</p>
             </div>
             <div class="fig-tabs" role="tablist" aria-label="HiDiff-Energy figures">
-              <button type="button" role="tab" aria-selected="true" data-src="assets/figures/hidiff-temporal.webp" data-w="1568" data-h="529" data-alt="Generated versus real energy time series" data-caption="Generated grid and solar power curves sitting inside the real-data percentile bands.">Samples</button>
+              <button type="button" role="tab" aria-selected="true" data-src="assets/figures/hidiff-temporal.webp" data-w="1568" data-h="529" data-alt="Generated versus real energy time series" data-caption="Generated grid and solar power curves, inside the percentile bands of the real data.">Samples</button>
               <button type="button" role="tab" aria-selected="false" data-src="assets/figures/hidiff-diagram.webp" data-w="1568" data-h="707" data-alt="HiDiff-Energy architecture with a coarse and a fine diffusion model whose samples are combined hierarchically" data-caption="Method: a coarse diffusion model and a fine one, combined hierarchically.">Method</button>
             </div>
           </div>
@@ -258,14 +410,10 @@
             <div class="paper-meta"><span class="venue">IEEE ICASSP 2026</span><span class="mono small">Generative models</span></div>
             <h3>HiDiff-Energy: A Hierarchical Diffusion Model for Multi-Scale Long-Term Energy Data Generation</h3>
             <p class="authors"><b>Anany Pratap Gupta</b>, Chao Lan, Qi Li</p>
-            <p class="tldr"><span>TL;DR</span> Real household energy data is scarce. Two diffusion models split the job: a coarse one learns
-              the long-horizon rhythm, a fine one adds the detail, and together they generate weeks of realistic grid and solar data.</p>
+            <p class="tldr"><span>In short</span> Real household energy data is hard to get. HiDiff-Energy uses two diffusion models:
+              a coarse one learns the long-term pattern and a fine one adds the detail. Together they generate weeks of realistic grid and solar data.</p>
             </div>
             <div class="paper-side">
-            <ul class="stats">
-              <li><strong data-count="2">2</strong><span>diffusion models, coarse + fine</span></li>
-              <li><strong>Weeks</strong><span>of continuous grid and solar series per sample</span></li>
-            </ul>
             <div class="paper-links">
               <a class="pill" href="https://ieeexplore.ieee.org/document/11463233" target="_blank" rel="noopener">Paper (IEEE)</a>
             </div>
@@ -280,21 +428,18 @@
               <button type="button" class="fig-open" aria-label="Enlarge figure">
                 <img src="assets/figures/asynctrader-architecture.webp" alt="AsyncTrader: homes communicate asynchronously with a cloud aggregator; a transformer belief module feeds a MAPPO learner" width="1568" height="459" loading="lazy">
               </button>
-              <p class="fig-caption">Homes report whenever they're ready; a transformer belief module fills in the gaps.</p>
+              <p class="fig-caption">Homes report when they are ready, and a transformer belief module fills in the gaps.</p>
             </div>
           </div>
           <div class="paper-body">
             <div class="paper-main">
-            <div class="paper-meta"><span class="venue">IEEE ICCCN 2026</span><span class="mono small">Async MARL</span></div>
+            <div class="paper-meta"><span class="venue">IEEE ICCCN 2026</span><span class="mono small">Asynchronous MARL</span></div>
             <h3>AsyncTrader: Asynchronous Multi-Agent Reinforcement Learning for P2P Energy Trading</h3>
             <p class="authors"><b>Anany Pratap Gupta</b>, Ye Zhou, Qi Li</p>
-            <p class="tldr"><span>TL;DR</span> Real agents don't move in lockstep. AsyncTrader lets each home act on its own schedule with
-              macro-actions, while a transformer belief module estimates what stale, missing or delayed neighbors are doing.</p>
+            <p class="tldr"><span>In short</span> In a real energy market, homes do not all act at the same time. AsyncTrader lets each
+              home act on its own schedule, and uses a transformer to estimate what the other homes are doing from late or missing information.</p>
             </div>
             <div class="paper-side">
-            <ul class="stats">
-              <li><strong>No lockstep</strong><span>agents act when they're ready</span></li>
-            </ul>
             <div class="paper-links">
               <a class="pill" href="https://ieeexplore.ieee.org/document/11662944" target="_blank" rel="noopener">Paper (IEEE)</a>
             </div>
@@ -302,7 +447,6 @@
           </div>
         </article>
 
-        <!-- co-authored + pipeline -->
         <div class="extras">
           <div class="extra-card reveal">
             <p class="kicker kicker-small">Also co-authored</p>
@@ -312,11 +456,11 @@
 
           <!-- PIPELINE: delete this whole <div class="extra-card pipeline"> block to hide under-review work -->
           <div class="extra-card pipeline reveal">
-            <p class="kicker kicker-small">In the pipeline · under review</p>
+            <p class="kicker kicker-small">Under review</p>
             <ul>
-              <li><b>BISKY</b>: multi-agent RL for open energy systems where agents join and leave mid-episode</li>
+              <li><b>BISKY</b>: multi-agent RL for energy systems where agents join and leave during an episode</li>
               <li><b>GON</b>: generalizable outcome networks for physical control</li>
-              <li><b>Gen-HVAC</b>: one sequence model controlling HVAC across buildings and climates, tested in a real building</li>
+              <li><b>Gen-HVAC</b>: one sequence model that controls HVAC across buildings and climates, tested in a real building</li>
               <li><b>HomeTrace</b>: recognizing human activity from smart-home IoT traffic (co-author)</li>
             </ul>
           </div>
@@ -325,37 +469,36 @@
     </section>
 
     <!-- ============ NEWS ============ -->
-    <section class="section" id="news" aria-labelledby="news-title">
+    <section class="section section-tint" id="news" aria-labelledby="news-title">
       <div class="wrap news-grid">
         <header class="section-head reveal">
           <p class="kicker">News</p>
-          <h2 id="news-title">Lately</h2>
-          <p class="section-sub">The thesis turned into four first-author papers.</p>
+          <h2 id="news-title">Recent news</h2>
         </header>
         <ol class="news-list">
-          <li class="reveal"><span class="when mono">Dec 2026</span><p>Presenting <a href="#darpan">DARPAN</a> at <b>NeurIPS 2026</b>. 🎉</p></li>
-          <li class="reveal"><span class="when mono">Nov 2026</span><p>Defended my M.S. thesis, <i>"Learning-Based Modeling, Control, and Coordination of Cyber-Physical Energy Systems."</i> Thanks to Dr. Qi Li, Dr. Mohammed Atiquzzaman and Dr. Chao Lan.</p></li>
-          <li class="reveal"><span class="when mono">2026</span><p><a href="#darpan">DARPAN</a> accepted at <b>NeurIPS 2026</b>.</p></li>
-          <li class="reveal"><span class="when mono">2026</span><p><a href="#solarsys">SolarSys</a> at <b>ACM BuildSys</b>, <a href="#hidiff">HiDiff-Energy</a> at <b>IEEE ICASSP</b>, <a href="#asynctrader">AsyncTrader</a> at <b>IEEE ICCCN</b>.</p></li>
+          <li class="reveal"><span class="when mono">Dec 2026</span><p>Presenting <a href="#darpan">DARPAN</a> at <b>NeurIPS 2026</b>.</p></li>
+          <li class="reveal"><span class="when mono">Nov 2026</span><p>Defended my M.S. thesis, <i>"Learning-Based Modeling, Control, and Coordination of Cyber-Physical Energy Systems."</i> Thank you to Dr. Qi Li, Dr. Mohammed Atiquzzaman and Dr. Chao Lan.</p></li>
+          <li class="reveal"><span class="when mono">2026</span><p><a href="#darpan">DARPAN</a> was accepted at <b>NeurIPS 2026</b>.</p></li>
+          <li class="reveal"><span class="when mono">2026</span><p><a href="#solarsys">SolarSys</a> at <b>ACM BuildSys</b>, <a href="#hidiff">HiDiff-Energy</a> at <b>IEEE ICASSP</b>, and <a href="#asynctrader">AsyncTrader</a> at <b>IEEE ICCCN</b>.</p></li>
           <li class="reveal"><span class="when mono">2025</span><p>Presented a poster on scalable solar energy trading at <b>ACM BuildSys 2025</b> in Golden, Colorado.</p></li>
         </ol>
       </div>
     </section>
 
-    <!-- ============ JOURNEY ============ -->
-    <section class="section section-tint" id="journey" aria-labelledby="journey-title">
+    <!-- ============ BACKGROUND ============ -->
+    <section class="section" id="journey" aria-labelledby="journey-title">
       <span id="experience" class="anchor" aria-hidden="true"></span>
       <div class="wrap">
         <header class="section-head reveal">
-          <p class="kicker">Journey</p>
-          <h2 id="journey-title">From stars to robots</h2>
+          <p class="kicker">Background</p>
+          <h2 id="journey-title">How I got here</h2>
         </header>
 
         <ol class="path reveal" aria-label="Research path">
-          <li style="--accent: var(--grape)"><span class="path-emoji" aria-hidden="true">🔭</span><b>Astrophysics</b><span>Started college in astrophysics; did ML research on astronomy data.</span></li>
-          <li style="--accent: var(--sky)"><span class="path-emoji" aria-hidden="true">🏎️</span><b>Robot cars</b><span>Deployed RL navigation on NVIDIA Jetson MuSHR cars with ROS and C++.</span></li>
-          <li style="--accent: var(--mint)"><span class="path-emoji" aria-hidden="true">⚡</span><b>Energy &amp; buildings</b><span>Multi-agent RL, diffusion models and adaptive control for homes and grids.</span></li>
-          <li style="--accent: var(--coral)"><span class="path-emoji" aria-hidden="true">🤖</span><b>Physical AI</b><span>Next: world models and adaptive control for robots.</span></li>
+          <li style="--accent: var(--grape)"><span class="path-emoji" aria-hidden="true">🔭</span><b>Astrophysics</b><span>I started college in astrophysics and did machine learning on astronomy data.</span></li>
+          <li style="--accent: var(--sky)"><span class="path-emoji" aria-hidden="true">🏎️</span><b>Robot cars</b><span>I ran RL navigation policies on MuSHR robot cars (NVIDIA Jetson, ROS, C++).</span></li>
+          <li style="--accent: var(--mint)"><span class="path-emoji" aria-hidden="true">⚡</span><b>Buildings and energy</b><span>My master's research: multi-agent RL, diffusion models and adaptive control.</span></li>
+          <li style="--accent: var(--coral)"><span class="path-emoji" aria-hidden="true">🤖</span><b>Robots again</b><span>For my PhD, I want to work on world models and adaptive control for robots.</span></li>
         </ol>
 
         <div class="journey-grid">
@@ -365,28 +508,28 @@
               <h3>Graduate Research Assistant</h3>
               <p class="t-org">CPS Lab · Dept. of Computer Science · University of Oklahoma</p>
               <ul>
-                <li>Hierarchical multi-agent RL for peer-to-peer energy trading at 1,000+ households.</li>
-                <li>Asynchronous coordination under stale, missing and delayed information.</li>
-                <li>Diffusion models for long-horizon energy data; deployment-time adaptation for pretrained controllers.</li>
+                <li>Multi-agent RL for peer-to-peer energy trading with up to 1,000 homes.</li>
+                <li>Coordination when information arrives late, out of date, or not at all.</li>
+                <li>Diffusion models for long-term energy data, and adaptation for pretrained controllers after deployment.</li>
               </ul>
             </article>
             <article class="t-item reveal">
               <span class="t-date mono">Jan – May 2025</span>
               <h3>Software Engineering Intern, Team Lead</h3>
               <p class="t-org">Irani Center for the Creation of Economic Wealth (ICCEW) · OU</p>
-              <ul><li>Led nine interns building a Flutter safety app for community responders (panic button, geolocation, secure messaging).</li></ul>
+              <ul><li>Led nine interns building a Flutter safety app for community responders (panic button, location sharing, secure messaging).</li></ul>
             </article>
             <article class="t-item reveal">
               <span class="t-date mono">Jan – Dec 2024</span>
               <h3>Undergraduate Research Assistant</h3>
               <p class="t-org">AIR Lab · University of Oklahoma</p>
-              <ul><li>Deployed RL navigation policies on NVIDIA Jetson Nano for MuSHR autonomous cars; improved C++/ROS perception-to-control pipelines and multi-robot experiments.</li></ul>
+              <ul><li>Deployed RL navigation policies on NVIDIA Jetson Nano for MuSHR autonomous cars, and worked on the C++/ROS pipeline from perception to control.</li></ul>
             </article>
             <article class="t-item reveal">
               <span class="t-date mono">Aug – Dec 2024</span>
               <h3>Software Engineering Intern</h3>
               <p class="t-org">ICCEW · University of Oklahoma</p>
-              <ul><li>Built an AI platform that turns research papers into short video summaries (six FastAPI microservices, Docker, CI/CD).</li></ul>
+              <ul><li>Built a platform that turns research papers into short video summaries (six FastAPI services, Docker, CI/CD).</li></ul>
             </article>
           </div>
 
@@ -401,9 +544,9 @@
             <div class="side-card reveal">
               <p class="kicker kicker-small">Side projects</p>
               <h3>Smart Vent</h3>
-              <p>Sensors + weather data automatically open and close window flaps to cut HVAC load.</p>
+              <p>Sensors and weather data open and close window flaps to reduce HVAC load.</p>
               <h3>RoboClinician</h3>
-              <p>Differential-diagnosis assistant running a local 7B language model on an OU GPU.</p>
+              <p>A differential-diagnosis assistant running a local 7B language model on an OU GPU.</p>
             </div>
           </aside>
         </div>
@@ -414,9 +557,9 @@
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap contact-card reveal">
         <div>
-          <p class="kicker">Say hi</p>
-          <h2 id="contact-title">Let's build robots that adapt.</h2>
-          <p>Happy to talk about research, PhD positions, or collaborations. Email is the fastest way to reach me.</p>
+          <p class="kicker">Contact</p>
+          <h2 id="contact-title">Get in touch</h2>
+          <p>I'm happy to talk about research, PhD positions or collaborations. Email is the best way to reach me.</p>
           <a class="btn btn-primary btn-big" href="mailto:ananypratap007@gmail.com">ananypratap007@gmail.com</a>
         </div>
         <ul class="link-grid">
