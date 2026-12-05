@@ -981,6 +981,8 @@
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
     acc += dt * stepsPerSec();
+    // hold the clock while the grouping animation plays
+    if (sim.mode === 'story' && sim.t === 0 && introStart && now - introStart < INTRO_MS) acc = 0;
     let changed = false;
     let n = 0;
     while (acc >= 1 && n < 8) {
@@ -988,9 +990,7 @@
       acc -= 1;
       n += 1;
       if (holdUntil && now < holdUntil) { acc = 0; break; }
-      if (sim.mode === 'story' && sim.t === 0) { acc = 0; break; }
     }
-    if (sim.mode === 'story' && sim.t === 0) acc = 0;
     if (changed) renderStep();
     else if (holdUntil) renderCaption();
     updateParticles(dt);
