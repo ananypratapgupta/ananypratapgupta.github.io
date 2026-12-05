@@ -1,7 +1,7 @@
 /* =========================================================
    Anany Pratap Gupta — site interactions (no dependencies)
-   1. nav  2. scroll reveal  3. figure tabs + lightbox  4. stat count-up
-   (the DARPAN demo lives in assets/js/darpan-demo.js)
+   1. nav  2. scroll reveal  3. figure tabs + lightbox  4. stat count-up  5. demo switcher
+   (the demos live in assets/js/darpan-*.js and assets/js/solarsys-*.js)
    ========================================================= */
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -134,6 +134,36 @@
     }, { threshold: 0.6 });
     counters.forEach((c) => cio.observe(c));
   }
+
+  /* ---------- 5. DEMO SWITCHER ---------- */
+  const dTabs = [...document.querySelectorAll('.demo-switch [role="tab"]')];
+  const showDemo = (name, focus) => {
+    if (!dTabs.some((t) => t.dataset.pane === name)) return;
+    dTabs.forEach((t) => {
+      const on = t.dataset.pane === name;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      const pane = document.getElementById(t.getAttribute('aria-controls'));
+      if (pane) pane.hidden = !on;
+      if (on && focus) t.focus();
+    });
+  };
+  dTabs.forEach((t, i) => {
+    t.addEventListener('click', () => showDemo(t.dataset.pane));
+    t.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const next = dTabs[(i + (e.key === 'ArrowRight' ? 1 : dTabs.length - 1)) % dTabs.length];
+      showDemo(next.dataset.pane, true);
+    });
+  });
+  const demoFromHash = () => {
+    const m = location.hash.match(/^#demo-(darpan|solarsys)$/);
+    if (m) showDemo(m[1]);
+  };
+  demoFromHash();
+  window.addEventListener('hashchange', demoFromHash);
+  document.querySelectorAll('[data-demo]').forEach((a) => a.addEventListener('click', () => showDemo(a.dataset.demo)));
 
   const year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());

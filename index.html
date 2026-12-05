@@ -23,6 +23,8 @@
   <script>document.documentElement.classList.add('js');</script>
   <script src="assets/js/darpan-core.js" defer></script>
   <script src="assets/js/darpan-demo.js" defer></script>
+  <script src="assets/js/solarsys-core.js" defer></script>
+  <script src="assets/js/solarsys-demo.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -39,7 +41,7 @@
         <span class="sr-only">Menu</span><span></span><span></span><span></span>
       </button>
       <nav class="site-nav" id="site-nav" aria-label="Primary">
-        <a href="#demo">Demo</a>
+        <a href="#demo">Demos</a>
         <a href="#research">Research</a>
         <a href="#papers">Papers</a>
         <a href="#news">News</a>
@@ -76,7 +78,7 @@
             <li class="chip chip-coral">ICCCN 2026</li>
           </ul>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#demo">Try the DARPAN demo <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-primary" href="#demo">Try the live demos <span aria-hidden="true">↓</span></a>
             <a class="btn btn-ghost" href="#papers">Papers</a>
             <a class="btn btn-ghost" href="assets/Anany_Pratap_Gupta_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
           </div>
@@ -100,169 +102,315 @@
 
     <!-- ============ DEMO ============ -->
     <section class="section demo-band" id="demo" aria-labelledby="demo-title">
+      <span id="demo-solarsys" class="anchor" aria-hidden="true"></span>
+      <span id="demo-darpan" class="anchor" aria-hidden="true"></span>
       <div class="wrap">
         <header class="section-head demo-head reveal">
-          <p class="kicker">Live demo</p>
-          <h2 id="demo-title">DARPAN on a small building</h2>
-          <p class="section-sub">
-            A toy version of my NeurIPS 2026 paper, running in your browser. Two copies of a two-room building use the same
+          <p class="kicker">Live demos</p>
+          <h2 id="demo-title">Two of my papers, running in your browser</h2>
+        </header>
+
+        <div class="demo-switch reveal" role="tablist" aria-label="Choose a demo">
+          <button type="button" class="ds-tab" role="tab" id="tab-darpan" aria-controls="pane-darpan" aria-selected="true" data-pane="darpan" style="--accent: var(--grape)">
+            <span class="ds-venue mono">NeurIPS 2026</span>
+            <span class="ds-name">DARPAN</span>
+            <span class="ds-what">A frozen controller adapts when a heater gets weak</span>
+          </button>
+          <button type="button" class="ds-tab" role="tab" id="tab-solarsys" aria-controls="pane-solarsys" aria-selected="false" tabindex="-1" data-pane="solarsys" style="--accent: var(--mint)">
+            <span class="ds-venue mono">ACM BuildSys 2026</span>
+            <span class="ds-name">SolarSys</span>
+            <span class="ds-what">Homes trade solar with their neighbors</span>
+          </button>
+        </div>
+
+        <!-- ================= DARPAN ================= -->
+        <div class="demo-pane" id="pane-darpan" role="tabpanel" aria-labelledby="tab-darpan">
+          <p class="demo-intro">
+            A toy version of my NeurIPS 2026 paper. Two copies of a two-room building use the same
             frozen controller. One copy also has DARPAN. Over one simulated day, some things go wrong that the controller can fix
             (a weak heater), and some it can't (an open window, a cold front). DARPAN should learn only from the first kind.
           </p>
-        </header>
+          <div class="demo" id="darpan-demo">
+            <!-- ---------- the building ---------- -->
+            <div class="demo-panel demo-world">
+              <div class="dw-top">
+                <span class="dw-clock mono" id="dm-clock">Day 1 · 00:00</span>
+                <ol class="dw-dots" id="dm-dots" aria-label="Story progress">
+                  <li></li><li></li><li></li><li></li><li></li><li></li>
+                </ol>
+              </div>
+              <div class="dw-caption" aria-live="polite">
+                <p class="dw-title" id="dm-title">Normal day</p>
+                <p class="dw-text" id="dm-text">Both copies keep the rooms at 21 °C. Nothing unexpected happens, so DARPAN does nothing.</p>
+              </div>
 
-        <div class="demo" id="darpan-demo">
-          <!-- ---------- the building ---------- -->
-          <div class="demo-panel demo-world">
-            <div class="dw-top">
-              <span class="dw-clock mono" id="dm-clock">Day 1 · 00:00</span>
-              <ol class="dw-dots" id="dm-dots" aria-label="Story progress">
-                <li></li><li></li><li></li><li></li><li></li><li></li>
-              </ol>
-            </div>
-            <div class="dw-caption" aria-live="polite">
-              <p class="dw-title" id="dm-title">Normal day</p>
-              <p class="dw-text" id="dm-text">Both copies keep the rooms at 21 °C. Nothing unexpected happens, so DARPAN does nothing.</p>
-            </div>
+              <svg class="dw-house" id="dm-house" viewBox="0 0 560 176" role="img" aria-label="The building: two rooms with their heaters, a window in room 2, and the outdoor temperature">
+                <defs>
+                  <pattern id="dm-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                    <rect width="6" height="6" fill="#fff"/><line x1="0" y1="0" x2="0" y2="6" stroke="#ffd2ca" stroke-width="3"/>
+                  </pattern>
+                </defs>
+                <line x1="6" y1="162" x2="554" y2="162" class="h-ground"/>
+                <polygon points="24,70 196,18 368,70" class="h-roof"/>
+                <rect x="36" y="70" width="320" height="92" class="h-body"/>
+                <line x1="196" y1="70" x2="196" y2="162" class="h-wall"/>
 
-            <svg class="dw-house" id="dm-house" viewBox="0 0 560 176" role="img" aria-label="The building: two rooms with their heaters, a window in room 2, and the outdoor temperature">
-              <defs>
-                <pattern id="dm-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                  <rect width="6" height="6" fill="#fff"/><line x1="0" y1="0" x2="0" y2="6" stroke="#ffd2ca" stroke-width="3"/>
-                </pattern>
-              </defs>
-              <line x1="6" y1="162" x2="554" y2="162" class="h-ground"/>
-              <polygon points="24,70 196,18 368,70" class="h-roof"/>
-              <rect x="36" y="70" width="320" height="92" class="h-body"/>
-              <line x1="196" y1="70" x2="196" y2="162" class="h-wall"/>
+                <!-- room 1 -->
+                <text x="50" y="94" class="h-room">Room 1</text>
+                <text x="50" y="114" class="h-t h-t-f">frozen <tspan id="dm-t1f">21.0°</tspan></text>
+                <text x="50" y="132" class="h-t h-t-d">DARPAN <tspan id="dm-t1d">21.0°</tspan></text>
+                <g class="h-rad" id="dm-rad1">
+                  <rect x="50" y="139" width="42" height="18" rx="3" class="h-rad-box"/>
+                  <rect x="52" y="141" width="38" height="14" rx="2" class="h-rad-fill" id="dm-fill1"/>
+                  <path d="M61 141v14M71 141v14M81 141v14" class="h-rad-fins"/>
+                </g>
+                <text x="100" y="152" class="h-heater" id="dm-h1">heater 100%</text>
 
-              <!-- room 1 -->
-              <text x="50" y="94" class="h-room">Room 1</text>
-              <text x="50" y="114" class="h-t h-t-f">frozen <tspan id="dm-t1f">21.0°</tspan></text>
-              <text x="50" y="132" class="h-t h-t-d">DARPAN <tspan id="dm-t1d">21.0°</tspan></text>
-              <g class="h-rad" id="dm-rad1">
-                <rect x="50" y="139" width="42" height="18" rx="3" class="h-rad-box"/>
-                <rect x="52" y="141" width="38" height="14" rx="2" class="h-rad-fill" id="dm-fill1"/>
-                <path d="M61 141v14M71 141v14M81 141v14" class="h-rad-fins"/>
-              </g>
-              <text x="100" y="152" class="h-heater" id="dm-h1">heater 100%</text>
+                <!-- room 2 -->
+                <text x="210" y="94" class="h-room">Room 2</text>
+                <text x="210" y="114" class="h-t h-t-f">frozen <tspan id="dm-t2f">21.0°</tspan></text>
+                <text x="210" y="132" class="h-t h-t-d">DARPAN <tspan id="dm-t2d">21.0°</tspan></text>
+                <g class="h-rad">
+                  <rect x="210" y="139" width="42" height="18" rx="3" class="h-rad-box"/>
+                  <rect x="212" y="141" width="38" height="14" rx="2" class="h-rad-fill" id="dm-fill2"/>
+                  <path d="M221 141v14M231 141v14M241 141v14" class="h-rad-fins"/>
+                </g>
+                <text x="260" y="152" class="h-heater">heater 100%</text>
+                <!-- window in room 2 -->
+                <rect x="349" y="88" width="14" height="38" class="h-window"/>
+                <g id="dm-win-open" class="h-win-open" style="display:none">
+                  <polygon points="363,88 386,96 386,134 363,126" class="h-sash"/>
+                  <path d="M400 100h-28M404 110h-32M400 120h-28" class="h-wind"/>
+                </g>
+                <text x="340" y="84" class="h-small" text-anchor="end" id="dm-win-label">window</text>
 
-              <!-- room 2 -->
-              <text x="210" y="94" class="h-room">Room 2</text>
-              <text x="210" y="114" class="h-t h-t-f">frozen <tspan id="dm-t2f">21.0°</tspan></text>
-              <text x="210" y="132" class="h-t h-t-d">DARPAN <tspan id="dm-t2d">21.0°</tspan></text>
-              <g class="h-rad">
-                <rect x="210" y="139" width="42" height="18" rx="3" class="h-rad-box"/>
-                <rect x="212" y="141" width="38" height="14" rx="2" class="h-rad-fill" id="dm-fill2"/>
-                <path d="M221 141v14M231 141v14M241 141v14" class="h-rad-fins"/>
-              </g>
-              <text x="260" y="152" class="h-heater">heater 100%</text>
-              <!-- window in room 2 -->
-              <rect x="349" y="88" width="14" height="38" class="h-window"/>
-              <g id="dm-win-open" class="h-win-open" style="display:none">
-                <polygon points="363,88 386,96 386,134 363,126" class="h-sash"/>
-                <path d="M400 100h-28M404 110h-32M400 120h-28" class="h-wind"/>
-              </g>
-              <text x="340" y="84" class="h-small" text-anchor="end" id="dm-win-label">window</text>
+                <!-- outside -->
+                <g id="dm-sun" class="h-sun"><circle cx="522" cy="38" r="13"/><path d="M522 16v-6M522 66v-6M500 38h-6M550 38h-6M506 22l-4-4M542 58l-4-4M506 54l-4 4M542 22l-4 4"/></g>
+                <g id="dm-cloud" class="h-cloud" style="display:none"><path d="M492 48a12 12 0 0 1 4-23 16 16 0 0 1 30 -2 11 11 0 0 1 10 25z"/><g class="h-snow"><circle cx="502" cy="60" r="2"/><circle cx="516" cy="66" r="2"/><circle cx="530" cy="59" r="2"/><circle cx="509" cy="74" r="2"/><circle cx="524" cy="78" r="2"/></g></g>
+                <g class="h-therm"><rect x="420" y="86" width="12" height="56" rx="6"/><circle cx="426" cy="148" r="9"/><rect id="dm-merc" x="423" y="112" width="6" height="36" rx="3"/></g>
+                <text x="446" y="104" class="h-room">Outside</text>
+                <text x="446" y="124" class="h-t" id="dm-tout">5.0 °C</text>
+                <text x="446" y="142" class="h-small h-dev" id="dm-dev"><tspan x="446" id="dm-dev1">as forecast</tspan><tspan x="446" dy="13" id="dm-dev2"></tspan></text>
+              </svg>
+              <p class="dw-out-m mono" id="dm-out-m"></p>
 
-              <!-- outside -->
-              <g id="dm-sun" class="h-sun"><circle cx="522" cy="38" r="13"/><path d="M522 16v-6M522 66v-6M500 38h-6M550 38h-6M506 22l-4-4M542 58l-4-4M506 54l-4 4M542 22l-4 4"/></g>
-              <g id="dm-cloud" class="h-cloud" style="display:none"><path d="M492 48a12 12 0 0 1 4-23 16 16 0 0 1 30 -2 11 11 0 0 1 10 25z"/><g class="h-snow"><circle cx="502" cy="60" r="2"/><circle cx="516" cy="66" r="2"/><circle cx="530" cy="59" r="2"/><circle cx="509" cy="74" r="2"/><circle cx="524" cy="78" r="2"/></g></g>
-              <g class="h-therm"><rect x="420" y="86" width="12" height="56" rx="6"/><circle cx="426" cy="148" r="9"/><rect id="dm-merc" x="423" y="112" width="6" height="36" rx="3"/></g>
-              <text x="446" y="104" class="h-room">Outside</text>
-              <text x="446" y="124" class="h-t" id="dm-tout">5.0 °C</text>
-              <text x="446" y="142" class="h-small h-dev" id="dm-dev"><tspan x="446" id="dm-dev1">as forecast</tspan><tspan x="446" dy="13" id="dm-dev2"></tspan></text>
-            </svg>
-            <p class="dw-out-m mono" id="dm-out-m"></p>
+              <canvas class="dw-chart" id="dm-chart" aria-label="Temperature in each room over the last 11 simulated hours, for the frozen controller and for frozen plus DARPAN, with the comfort band of 21 ± 0.5 °C" role="img"></canvas>
 
-            <canvas class="dw-chart" id="dm-chart" aria-label="Temperature in each room over the last 11 simulated hours, for the frozen controller and for frozen plus DARPAN, with the comfort band of 21 ± 0.5 °C" role="img"></canvas>
+              <ul class="dw-legend" aria-hidden="true">
+                <li><i class="lg-f"></i>frozen controller</li>
+                <li><i class="lg-d"></i>with DARPAN</li>
+                <li><i class="lg-band"></i>comfort band</li>
+                <li><i class="lg-weak"></i>weak heater</li>
+                <li><i class="lg-win"></i>window open</li>
+                <li><i class="lg-front"></i>cold front</li>
+              </ul>
 
-            <ul class="dw-legend" aria-hidden="true">
-              <li><i class="lg-f"></i>frozen controller</li>
-              <li><i class="lg-d"></i>with DARPAN</li>
-              <li><i class="lg-band"></i>comfort band</li>
-              <li><i class="lg-weak"></i>weak heater</li>
-              <li><i class="lg-win"></i>window open</li>
-              <li><i class="lg-front"></i>cold front</li>
-            </ul>
-
-            <div class="dw-score">
-              <p class="score-title">Comfort penalty so far <span class="mono small">(°C·hours outside 21 ± 0.5 °C)</span></p>
-              <div class="score-row"><span>Frozen controller</span><div class="score-bar"><i id="dm-pf"></i></div><b id="dm-pf-v">0.0</b></div>
-              <div class="score-row"><span>With DARPAN</span><div class="score-bar score-bar-d"><i id="dm-pd"></i></div><b id="dm-pd-v">0.0</b></div>
-              <p class="score-rec">Share of the fault's penalty that DARPAN removed in this run: <b id="dm-rec">–</b></p>
-            </div>
-          </div>
-
-          <!-- ---------- inside DARPAN ---------- -->
-          <div class="demo-panel demo-brain">
-            <p class="brain-label mono">Inside DARPAN, this step</p>
-            <div class="frozen-row">
-              <span class="fz">🔒 controller</span><span class="fz">🔒 predictor</span><span class="fz">🔒 filter</span><span class="fz fz-live" id="dm-learning">✏️ no adapter yet</span>
-            </div>
-            <p class="brain-sub">Everything is frozen during deployment except the selected adapter.</p>
-
-            <div class="brain-block">
-              <h3><span class="num">1</span> Error, then the filter</h3>
-              <p class="brain-sub">Each error is the next state minus what the frozen model predicted. The filter keeps it only if the heaters could have caused it (score above 0.5).</p>
-              <div class="res" role="table" aria-label="Prediction error and filter decision per state dimension">
-                <div class="res-row res-head" role="row"><span role="columnheader">state</span><span role="columnheader">error</span><span role="columnheader">filter</span></div>
-                <div class="res-row" role="row" data-dim="0"><span role="cell">Room 1</span><span role="cell" class="dbar"><i></i><em></em></span><span role="cell" class="fpill"></span></div>
-                <div class="res-row" role="row" data-dim="1"><span role="cell">Room 2</span><span role="cell" class="dbar"><i></i><em></em></span><span role="cell" class="fpill"></span></div>
-                <div class="res-row" role="row" data-dim="2"><span role="cell">Outside</span><span role="cell" class="dbar"><i></i><em></em></span><span role="cell" class="fpill"></span></div>
+              <div class="dw-score">
+                <p class="score-title">Comfort penalty so far <span class="mono small">(°C·hours outside 21 ± 0.5 °C)</span></p>
+                <div class="score-row"><span>Frozen controller</span><div class="score-bar"><i id="dm-pf"></i></div><b id="dm-pf-v">0.0</b></div>
+                <div class="score-row"><span>With DARPAN</span><div class="score-bar score-bar-d"><i id="dm-pd"></i></div><b id="dm-pd-v">0.0</b></div>
+                <p class="score-rec">Share of the fault's penalty that DARPAN removed in this run: <b id="dm-rec">–</b></p>
               </div>
             </div>
 
-            <div class="brain-block brain-sig">
-              <canvas id="dm-compass" width="196" height="196" aria-label="Drift signature direction compared with the stored adapter directions" role="img"></canvas>
-              <div>
-                <h3><span class="num">2</span> Drift signature</h3>
-                <p class="brain-sub">The average of the last 12 kept errors. Its direction is compared with each adapter's stored direction (cosine similarity, match at 0.91).</p>
-                <p class="sig-status" id="dm-sig">Nothing persistent yet.</p>
-                <div class="create-meter" aria-hidden="true"><i id="dm-create"></i></div>
-                <p class="create-note mono" id="dm-create-t">new adapter after 24 steps without a match</p>
+            <!-- ---------- inside DARPAN ---------- -->
+            <div class="demo-panel demo-brain">
+              <p class="brain-label mono">Inside DARPAN, this step</p>
+              <div class="frozen-row">
+                <span class="fz">🔒 controller</span><span class="fz">🔒 predictor</span><span class="fz">🔒 filter</span><span class="fz fz-live" id="dm-learning">✏️ no adapter yet</span>
+              </div>
+              <p class="brain-sub">Everything is frozen during deployment except the selected adapter.</p>
+
+              <div class="brain-block">
+                <h3><span class="num">1</span> Error, then the filter</h3>
+                <p class="brain-sub">Each error is the next state minus what the frozen model predicted. The filter keeps it only if the heaters could have caused it (score above 0.5).</p>
+                <div class="res" role="table" aria-label="Prediction error and filter decision per state dimension">
+                  <div class="res-row res-head" role="row"><span role="columnheader">state</span><span role="columnheader">error</span><span role="columnheader">filter</span></div>
+                  <div class="res-row" role="row" data-dim="0"><span role="cell">Room 1</span><span role="cell" class="dbar"><i></i><em></em></span><span role="cell" class="fpill"></span></div>
+                  <div class="res-row" role="row" data-dim="1"><span role="cell">Room 2</span><span role="cell" class="dbar"><i></i><em></em></span><span role="cell" class="fpill"></span></div>
+                  <div class="res-row" role="row" data-dim="2"><span role="cell">Outside</span><span role="cell" class="dbar"><i></i><em></em></span><span role="cell" class="fpill"></span></div>
+                </div>
+              </div>
+
+              <div class="brain-block brain-sig">
+                <canvas id="dm-compass" width="196" height="196" aria-label="Drift signature direction compared with the stored adapter directions" role="img"></canvas>
+                <div>
+                  <h3><span class="num">2</span> Drift signature</h3>
+                  <p class="brain-sub">The average of the last 12 kept errors. Its direction is compared with each adapter's stored direction (cosine similarity, match at 0.91).</p>
+                  <p class="sig-status" id="dm-sig">Nothing persistent yet.</p>
+                  <div class="create-meter" aria-hidden="true"><i id="dm-create"></i></div>
+                  <p class="create-note mono" id="dm-create-t">new adapter after 24 steps without a match</p>
+                </div>
+              </div>
+
+              <div class="brain-block">
+                <h3><span class="num">3</span> Adapter library</h3>
+                <div class="lib" id="dm-lib"><span class="lib-empty">empty</span></div>
+                <p class="act mono" id="dm-act1">room 1 heater: 0.29 frozen + 0.00 adapter = 0.29</p>
+                <p class="act mono" id="dm-act2">room 2 heater: 0.29 frozen + 0.00 adapter = 0.29</p>
+              </div>
+
+              <div class="brain-foot">
+                <p>Adapters opened because of an outside event (window or cold front)</p>
+                <div class="foot-grid">
+                  <div><b id="dm-false-d">0</b><span>DARPAN</span></div>
+                  <div><b id="dm-false-r">0</b><span>same rule, learning from the raw error</span></div>
+                </div>
               </div>
             </div>
 
-            <div class="brain-block">
-              <h3><span class="num">3</span> Adapter library</h3>
-              <div class="lib" id="dm-lib"><span class="lib-empty">empty</span></div>
-              <p class="act mono" id="dm-act1">room 1 heater: 0.29 frozen + 0.00 adapter = 0.29</p>
-              <p class="act mono" id="dm-act2">room 2 heater: 0.29 frozen + 0.00 adapter = 0.29</p>
-            </div>
-
-            <div class="brain-foot">
-              <p>Adapters opened because of an outside event (window or cold front)</p>
-              <div class="foot-grid">
-                <div><b id="dm-false-d">0</b><span>DARPAN</span></div>
-                <div><b id="dm-false-r">0</b><span>same rule, learning from the raw error</span></div>
+            <!-- ---------- controls ---------- -->
+            <div class="demo-controls">
+              <div class="ctl">
+                <button type="button" class="ctl-btn" id="dm-play">Pause</button>
+                <button type="button" class="ctl-btn" id="dm-speed">Speed 1×</button>
+                <button type="button" class="ctl-btn" id="dm-restart">Restart the day</button>
+              </div>
+              <div class="ctl ctl-try">
+                <span class="ctl-label">Or break things yourself:</span>
+                <button type="button" class="ctl-btn ctl-fault" id="dm-weak" aria-pressed="false">Weaken heater 1</button>
+                <button type="button" class="ctl-btn ctl-out" id="dm-window" aria-pressed="false">Open window 2</button>
+                <button type="button" class="ctl-btn ctl-out" id="dm-front" aria-pressed="false">Cold front</button>
               </div>
             </div>
           </div>
 
-          <!-- ---------- controls ---------- -->
-          <div class="demo-controls">
-            <div class="ctl">
-              <button type="button" class="ctl-btn" id="dm-play">Pause</button>
-              <button type="button" class="ctl-btn" id="dm-speed">Speed 1×</button>
-              <button type="button" class="ctl-btn" id="dm-restart">Restart the day</button>
-            </div>
-            <div class="ctl ctl-try">
-              <span class="ctl-label">Or break things yourself:</span>
-              <button type="button" class="ctl-btn ctl-fault" id="dm-weak" aria-pressed="false">Weaken heater 1</button>
-              <button type="button" class="ctl-btn ctl-out" id="dm-window" aria-pressed="false">Open window 2</button>
-              <button type="button" class="ctl-btn ctl-out" id="dm-front" aria-pressed="false">Cold front</button>
-            </div>
-          </div>
+          <p class="demo-note">
+            Simplified so it can run in a browser: a hand-tuned controller stands in for the pretrained Decision Transformer, the filter
+            scores come straight from the simulator (the paper trains a small network on the same kind of counterfactuals), and each
+            adapter has 4 weights instead of 142. The rule for keeping, matching, creating and updating adapters follows the paper,
+            with its settings: H&nbsp;=&nbsp;12, τ&nbsp;=&nbsp;0.91, K<sub>create</sub>&nbsp;=&nbsp;24, α&nbsp;=&nbsp;0.8.
+            <a href="#darpan">Read about the paper below.</a>
+          </p>
         </div>
 
-        <p class="demo-note">
-          Simplified so it can run in a browser: a hand-tuned controller stands in for the pretrained Decision Transformer, the filter
-          scores come straight from the simulator (the paper trains a small network on the same kind of counterfactuals), and each
-          adapter has 4 weights instead of 142. The rule for keeping, matching, creating and updating adapters follows the paper,
-          with its settings: H&nbsp;=&nbsp;12, τ&nbsp;=&nbsp;0.91, K<sub>create</sub>&nbsp;=&nbsp;24, α&nbsp;=&nbsp;0.8.
-          <a href="#darpan">Read about the paper below.</a>
-        </p>
+        <!-- ================= SolarSys ================= -->
+        <div class="demo-pane" id="pane-solarsys" role="tabpanel" aria-labelledby="tab-solarsys" hidden>
+          <p class="demo-intro">
+            A toy version of my BuildSys 2026 paper. Twelve homes with rooftop solar and batteries get through one day together.
+            SolarSys puts them in mixed clusters: homes trade with neighbors in their own cluster first, a Market Maker moves
+            what is left between clusters, and only then does anyone use the grid. A second copy of the same day, where every home
+            is on its own, keeps score.
+          </p>
+
+          <div class="demo demo-ss" id="solarsys-demo">
+            <!-- ---------- the neighborhood ---------- -->
+            <div class="demo-panel demo-world">
+              <div class="dw-top">
+                <span class="dw-clock mono" id="ss-clock">Day 1 · 00:00</span>
+                <ol class="dw-dots" id="ss-dots" aria-label="Story progress">
+                  <li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+                </ol>
+              </div>
+              <div class="dw-caption" aria-live="polite">
+                <p class="dw-title" id="ss-title">Twelve homes, three clusters</p>
+                <p class="dw-text" id="ss-text">Each home is labeled by its solar and its demand compared with the median, then dealt round-robin into clusters, so every cluster gets a mix.</p>
+              </div>
+
+              <canvas class="ss-scene" id="ss-scene" role="img" aria-label="Twelve homes in three clusters, A, B and C, a Market Maker above them and the grid on the right. Moving dots show energy going from neighbor to neighbor, between clusters through the Market Maker, and to or from the grid. Each cluster shows its current price."></canvas>
+              <ul class="dw-legend ss-legend" aria-hidden="true">
+                <li><i class="lg-dot" style="--c: #19b394"></i>neighbor to neighbor</li>
+                <li><i class="lg-dot" style="--c: #3d8bff"></i>between clusters</li>
+                <li><i class="lg-dot" style="--c: #ff6b57"></i>from the grid</li>
+                <li><i class="lg-dot" style="--c: #e0a200"></i>to the grid</li>
+              </ul>
+              <ul class="dw-legend ss-legend ss-roofs" aria-hidden="true">
+                <li><span class="ss-roof-k">roofs:</span></li>
+                <li><i class="lg-roof" style="--c: #ffc53d"></i>producer</li>
+                <li><i class="lg-roof" style="--c: #19b394"></i>prosumer</li>
+                <li><i class="lg-roof" style="--c: #ff6b57"></i>consumer</li>
+                <li><i class="lg-roof" style="--c: #c9c6e8"></i>neutral</li>
+                <li><i class="lg-batt"></i>battery</li>
+              </ul>
+
+              <canvas class="dw-chart ss-chart" id="ss-chart" role="img" aria-label="Power bought from the grid over the day, for homes on their own and for the same homes with SolarSys"></canvas>
+              <ul class="dw-legend" aria-hidden="true">
+                <li><i class="lg-f"></i>homes on their own</li>
+                <li><i class="lg-ss"></i>with SolarSys</li>
+                <li><i class="lg-sun"></i>daylight</li>
+                <li><i class="lg-peak"></i>peak grid price</li>
+              </ul>
+
+              <div class="dw-score">
+                <p class="score-title">Energy bought from the grid today <span class="mono small">(kWh, all 12 homes)</span></p>
+                <div class="score-row"><span>On their own</span><div class="score-bar"><i id="ss-bo"></i></div><b id="ss-bo-v">0</b></div>
+                <div class="score-row"><span>With SolarSys</span><div class="score-bar score-bar-ss"><i id="ss-bs"></i></div><b id="ss-bs-v">0</b></div>
+                <p class="score-rec">Saved so far: <b id="ss-saved">–</b> · traded between neighbors <b id="ss-peer">0</b> kWh, between clusters <b id="ss-mm">0</b> kWh · <b id="ss-cheaper">–</b> homes paid less than on their own</p>
+              </div>
+            </div>
+
+            <!-- ---------- inside SolarSys ---------- -->
+            <div class="demo-panel demo-brain demo-brain-ss">
+              <p class="brain-label mono">Inside SolarSys, this step</p>
+              <div class="frozen-row">
+                <span class="fz">12 household agents</span><span class="fz">3 clusters</span><span class="fz">1 cluster-level agent</span><span class="fz">1 Market Maker</span>
+              </div>
+
+              <div class="brain-block">
+                <h3><span class="num">1</span> One home's decision
+                  <span class="ss-pick">
+                    <button type="button" class="ss-arrow" id="ss-prev" aria-label="Previous home">‹</button>
+                    <span class="ss-who" id="ss-who" aria-live="polite">A1</span>
+                    <button type="button" class="ss-arrow" id="ss-next" aria-label="Next home">›</button>
+                  </span>
+                </h3>
+                <p class="ss-kit mono" id="ss-kit">producer</p>
+                <p class="brain-sub">Tap a house to inspect it. A home sees only its own meter, its cluster's totals and the two prices, and answers with six fractions.</p>
+                <dl class="ss-obs" id="ss-obs"></dl>
+                <div class="ss-acts" id="ss-acts"></div>
+              </div>
+
+              <div class="brain-block brain-price">
+                <canvas id="ss-price" aria-label="Peer price as a function of the demand-to-supply ratio, between the feed-in rate and the grid price, with the current position of each cluster" role="img"></canvas>
+                <div>
+                  <h3><span class="num">2</span> Price inside each cluster</h3>
+                  <p class="brain-sub">Set by the cluster's demand-to-supply ratio (Eq. 1 in the paper). It always stays between the feed-in rate and the grid price.</p>
+                  <p class="sig-status ss-price-t" id="ss-price-t"></p>
+                </div>
+              </div>
+
+              <div class="brain-block">
+                <h3><span class="num">3</span> Between clusters</h3>
+                <p class="brain-sub">The cluster-level agent scores how much each cluster wants to export or import. The Market Maker scales the scores to a transfer budget, matches total exports with total imports, and splits the result in proportion.</p>
+                <div class="ss-mm" id="ss-mmrows"></div>
+                <p class="act mono" id="ss-mm-t"></p>
+              </div>
+
+              <div class="brain-foot">
+                <p>From the paper: training time for 10,000 episodes as the neighborhood grows (Table 1)</p>
+                <div class="ss-scale" role="group" aria-label="Number of homes">
+                  <button type="button" data-n="25" aria-pressed="false">25</button>
+                  <button type="button" data-n="100" aria-pressed="false">100</button>
+                  <button type="button" data-n="500" aria-pressed="false">500</button>
+                  <button type="button" data-n="1000" aria-pressed="true">1,000 homes</button>
+                </div>
+                <div class="ss-bars" id="ss-bars"></div>
+                <p class="ss-bars-note" id="ss-bars-note"></p>
+              </div>
+            </div>
+
+            <!-- ---------- controls ---------- -->
+            <div class="demo-controls">
+              <div class="ctl">
+                <button type="button" class="ctl-btn" id="ss-play">Pause</button>
+                <button type="button" class="ctl-btn" id="ss-speed">Speed 1×</button>
+                <button type="button" class="ctl-btn" id="ss-restart">Restart the day</button>
+              </div>
+              <div class="ctl ctl-try">
+                <span class="ctl-label">Or change the day:</span>
+                <button type="button" class="ctl-btn ctl-out" id="ss-cloud" aria-pressed="false">Make it cloudy</button>
+                <button type="button" class="ctl-btn ctl-fault" id="ss-liar" aria-pressed="false">B3 lies about its demand</button>
+              </div>
+            </div>
+          </div>
+
+          <p class="demo-note">
+            Simplified so it can run in a browser: 12 homes instead of up to 1,000, one made-up summer day, and a hand-written rule
+            standing in for the trained MAPPO and mean-field policies (same inputs, same six outputs). The clustering rule, the peer
+            price (Eq. 1), the battery efficiencies (0.95 in, 0.90 out) and the Market Maker's matching follow the paper. The
+            training times are Table 1 of the paper. <a href="#solarsys">Read about the paper below.</a>
+          </p>
+        </div>
       </div>
     </section>
 
@@ -340,7 +488,7 @@
             <p class="authors"><b>Anany Pratap Gupta</b>, Ye Zhou, Qi Li</p>
             <p class="tldr"><span>In short</span> A pretrained controller can stop working well when the building changes, for example
               when a heater gets weaker. DARPAN keeps the controller frozen and adds small adapters on top. It learns only from
-              errors that the controller's actions can affect, so it does not chase the weather. The demo at the top of this page is a toy version of it.</p>
+              errors that the controller's actions can affect, so it does not chase the weather. The <a href="#demo-darpan" data-demo="darpan">live demo</a> at the top of this page is a toy version of it.</p>
             </div>
             <div class="paper-side">
             <ul class="stats">
@@ -349,6 +497,7 @@
               <li><strong>96%</strong><span>fewer false adapters than learning from the raw prediction error</span></li>
             </ul>
             <div class="paper-links">
+              <a class="pill pill-demo" href="#demo-darpan" data-demo="darpan">Live demo</a>
               <a class="pill" href="https://neurips.cc/virtual/2026/poster/152813" target="_blank" rel="noopener">Paper &amp; poster</a>
               <a class="pill" href="https://sites.google.com/view/darpan-neurips2026" target="_blank" rel="noopener">Project page</a>
               <a class="pill" href="https://huggingface.co/ananypratap007/DARPAN2026" target="_blank" rel="noopener">Code 🤗</a>
@@ -369,6 +518,9 @@
             <div class="fig-tabs" role="tablist" aria-label="SolarSys figures">
               <button type="button" role="tab" aria-selected="true" data-src="assets/figures/solarsys-architecture.webp" data-w="1568" data-h="568" data-alt="SolarSys hierarchical architecture" data-caption="Houses, clusters, and a mean-field agent for the global energy strategy.">Architecture</button>
               <button type="button" role="tab" aria-selected="false" data-src="assets/figures/solarsys-scaling.webp" data-w="1301" data-h="585" data-alt="Bar charts of cost savings and grid savings from 5 to 1,000 agents for MADDPG, MAPPO, Meanfield, HC-MAPPO and the proposed method" data-caption="Cost and grid savings from 5 to 1,000 homes. The flat baselines fall off as the number of homes grows.">Scaling</button>
+              <button type="button" role="tab" aria-selected="false" data-src="assets/figures/solarsys-training.webp" data-w="1549" data-h="336" data-alt="Mean episode reward over 10,000 training episodes for Mean-field, MADDPG, MAPPO, HC-MAPPO and SolarSys, with 25 homes on the left and 500 homes on the right" data-caption="Training reward with 25 homes (left) and 500 homes (right). At 500 homes the baselines become unstable, while SolarSys still converges.">Training</button>
+              <button type="button" role="tab" aria-selected="false" data-src="assets/figures/solarsys-fairness.webp" data-w="1507" data-h="672" data-alt="Jain's fairness index of cost savings from 5 to 1,000 agents for MAPPO, MADDPG, Mean-field, HC-MAPPO and SolarSys" data-caption="How evenly the cost savings are shared (Jain's index), from 5 to 1,000 homes. SolarSys stays highest at every size.">Fairness</button>
+              <button type="button" role="tab" aria-selected="false" data-src="assets/figures/solarsys-attack.webp" data-w="1546" data-h="272" data-alt="Cost savings and fairness index of SolarSys, SolarSys without the fairness term, and MAPPO as the attack level grows from 0% to 20%" data-caption="Some homes report false demand. Cost savings (left) and fairness (right) as the attack level grows from 0% to 20%.">Under attack</button>
             </div>
           </div>
           <div class="paper-body">
@@ -376,16 +528,21 @@
             <div class="paper-meta"><span class="venue">ACM BuildSys 2026</span><span class="mono small">Multi-agent RL</span></div>
             <h3>SolarSys: Scalable Peer-to-Peer Energy Trading for Residential Virtual Power Plants</h3>
             <p class="authors"><b>Anany Pratap Gupta</b>, Xiangyu Li, Keyang Yu, Qi Li</p>
-            <p class="tldr"><span>In short</span> Homes with solar panels and batteries learn to trade energy with each other.
-              We group homes into clusters and put a mean-field agent on top, so multi-agent RL still trains with 1,000 homes.</p>
+            <p class="tldr"><span>In short</span> Homes with solar panels and batteries trade energy with their neighbors.
+              SolarSys puts homes into small, mixed clusters where each home learns with MAPPO, and a mean-field agent moves energy between
+              clusters through a Market Maker. Training stays stable with 1,000 homes, and the trained policies run on a Raspberry Pi.
+              <a href="#demo-solarsys" data-demo="solarsys">Try the live demo.</a></p>
             </div>
             <div class="paper-side">
             <ul class="stats">
-              <li><strong data-count="1000">1,000</strong><span>homes trading at once in the largest experiments</span></li>
-              <li><strong data-count="3">3</strong><span>levels of coordination: house, cluster, global</span></li>
+              <li><strong>27.5%</strong><span>less energy drawn from the grid, with 1,000 homes</span></li>
+              <li><strong>0.77</strong><span>fairness of the cost savings across homes (Jain's index)</span></li>
+              <li><strong>2.6×</strong><span>faster training than MAPPO at 1,000 homes</span></li>
             </ul>
             <div class="paper-links">
+              <a class="pill pill-demo" href="#demo-solarsys" data-demo="solarsys">Live demo</a>
               <a class="pill" href="https://doi.org/10.1145/3744256.3812551" target="_blank" rel="noopener">Paper (ACM)</a>
+              <a class="pill" href="https://huggingface.co/SolarSys2026/EnergyTrading" target="_blank" rel="noopener">Code &amp; data 🤗</a>
             </div>
             </div>
           </div>
@@ -414,6 +571,9 @@
               a coarse one learns the long-term pattern and a fine one adds the detail. Together they generate weeks of realistic grid and solar data.</p>
             </div>
             <div class="paper-side">
+            <ul class="stats">
+              <li><strong data-count="2000">2,000</strong><span>synthetic households, generated with this model, released with SolarSys</span></li>
+            </ul>
             <div class="paper-links">
               <a class="pill" href="https://ieeexplore.ieee.org/document/11463233" target="_blank" rel="noopener">Paper (IEEE)</a>
             </div>
@@ -426,9 +586,14 @@
           <div class="paper-media">
             <div class="fig-stage">
               <button type="button" class="fig-open" aria-label="Enlarge figure">
-                <img src="assets/figures/asynctrader-architecture.webp" alt="AsyncTrader: homes communicate asynchronously with a cloud aggregator; a transformer belief module feeds a MAPPO learner" width="1568" height="459" loading="lazy">
+                <img src="assets/figures/asynctrader-system.webp" alt="AsyncTrader system: houses send updates to a central cloud aggregator over a network with delays and losses; each house runs a belief-based agent with an age-of-information calculator, a belief model and a local policy" width="1456" height="804" loading="lazy">
               </button>
-              <p class="fig-caption">Homes report when they are ready, and a transformer belief module fills in the gaps.</p>
+              <p class="fig-caption">Updates arrive late or get lost. Each home tracks how old its information is, and a belief model fills in the gaps.</p>
+            </div>
+            <div class="fig-tabs" role="tablist" aria-label="AsyncTrader figures">
+              <button type="button" role="tab" aria-selected="true" data-src="assets/figures/asynctrader-system.webp" data-w="1456" data-h="804" data-alt="AsyncTrader system with delayed and lossy updates and a belief-based agent in each house" data-caption="Updates arrive late or get lost. Each home tracks how old its information is, and a belief model fills in the gaps.">System</button>
+              <button type="button" role="tab" aria-selected="false" data-src="assets/figures/asynctrader-architecture.webp" data-w="1568" data-h="459" data-alt="AsyncTrader architecture: homes communicate asynchronously with a cloud aggregator; a transformer belief module feeds a MAPPO learner" data-caption="Architecture: homes report when they are ready, and a transformer belief module feeds the learner.">Architecture</button>
+              <button type="button" role="tab" aria-selected="false" data-src="assets/figures/asynctrader-asynchrony.webp" data-w="1546" data-h="327" data-alt="Cost savings and grid-import reduction of MAPPO, Mac-IAICC, AsyncTrader without belief, and AsyncTrader at asynchrony levels L0 to L5" data-caption="As updates get more delayed and less reliable (L0 to L5), the baselines lose most of their savings. AsyncTrader keeps most of its own.">Results</button>
             </div>
           </div>
           <div class="paper-body">
@@ -436,10 +601,15 @@
             <div class="paper-meta"><span class="venue">IEEE ICCCN 2026</span><span class="mono small">Asynchronous MARL</span></div>
             <h3>AsyncTrader: Asynchronous Multi-Agent Reinforcement Learning for P2P Energy Trading</h3>
             <p class="authors"><b>Anany Pratap Gupta</b>, Ye Zhou, Qi Li</p>
-            <p class="tldr"><span>In short</span> In a real energy market, homes do not all act at the same time. AsyncTrader lets each
-              home act on its own schedule, and uses a transformer to estimate what the other homes are doing from late or missing information.</p>
+            <p class="tldr"><span>In short</span> In a real energy market, homes don't all act at the same moment, and messages arrive late
+              or get lost. In AsyncTrader each home commits to a trading decision that lasts until it expires or something changes locally,
+              so it only talks to the others when it needs to. A belief model estimates the market from the information it has.</p>
             </div>
             <div class="paper-side">
+            <ul class="stats">
+              <li><strong>28.9%</strong><span>cost savings at best, even with late and missing updates</span></li>
+              <li><strong>56%</strong><span>less communication overhead, at best</span></li>
+            </ul>
             <div class="paper-links">
               <a class="pill" href="https://ieeexplore.ieee.org/document/11662944" target="_blank" rel="noopener">Paper (IEEE)</a>
             </div>
@@ -472,14 +642,26 @@
       <div class="wrap news-grid">
         <header class="section-head reveal">
           <p class="kicker">News</p>
-          <h2 id="news-title">Recent news</h2>
+          <h2 id="news-title">News</h2>
+          <div class="news-sum">
+            <p class="kicker kicker-small">2026 so far</p>
+            <ul>
+              <li><b>4</b> first-author papers accepted</li>
+              <li><b>1</b> co-authored paper accepted</li>
+              <li><b>1</b> M.S. thesis defended</li>
+            </ul>
+          </div>
         </header>
         <ol class="news-list">
-          <li class="reveal"><span class="when mono">Dec 2026</span><p>Presenting <a href="#darpan">DARPAN</a> at <b>NeurIPS 2026</b>.</p></li>
-          <li class="reveal"><span class="when mono">Nov 2026</span><p>Defended my M.S. thesis, <i>"Learning-Based Modeling, Control, and Coordination of Cyber-Physical Energy Systems."</i> Thank you to Dr. Qi Li, Dr. Mohammed Atiquzzaman and Dr. Chao Lan.</p></li>
-          <li class="reveal"><span class="when mono">2026</span><p><a href="#darpan">DARPAN</a> was accepted at <b>NeurIPS 2026</b>.</p></li>
-          <li class="reveal"><span class="when mono">2026</span><p><a href="#solarsys">SolarSys</a> at <b>ACM BuildSys</b>, <a href="#hidiff">HiDiff-Energy</a> at <b>IEEE ICASSP</b>, and <a href="#asynctrader">AsyncTrader</a> at <b>IEEE ICCCN</b>.</p></li>
-          <li class="reveal"><span class="when mono">2025</span><p>Presented a poster on scalable solar energy trading at <b>ACM BuildSys 2025</b> in Golden, Colorado.</p></li>
+          <li class="reveal"><time class="when mono" datetime="2026-12">Dec 2026</time><span class="ntag ntag-talk">Poster</span><p>Presenting <a href="#darpan">DARPAN</a> at <b>NeurIPS 2026</b>.</p></li>
+          <li class="reveal"><time class="when mono" datetime="2026-11">Nov 2026</time><span class="ntag ntag-mile">Thesis</span><p>Defended my M.S. thesis, <i>"Learning-Based Modeling, Control, and Coordination of Cyber-Physical Energy Systems."</i> Thank you to Dr. Qi Li, Dr. Mohammed Atiquzzaman and Dr. Chao Lan.</p></li>
+          <li class="reveal"><time class="when mono" datetime="2026-09">Sep 2026</time><span class="ntag ntag-paper">Accepted</span><p><a href="#darpan">DARPAN</a> was accepted at <b>NeurIPS 2026</b>.</p></li>
+          <li class="reveal"><time class="when mono" datetime="2026-04">Apr 2026</time><span class="ntag ntag-paper">Accepted</span><p><a href="#asynctrader">AsyncTrader</a> was accepted at <b>IEEE ICCCN 2026</b>, along with a paper I co-authored on inferring smart-home device activity from VPN-encrypted traffic.</p></li>
+          <li class="reveal"><time class="when mono" datetime="2026-04">Apr 2026</time><span class="ntag ntag-paper">Accepted</span><p><a href="#solarsys">SolarSys</a> was accepted at <b>ACM BuildSys 2026</b>.</p></li>
+          <li class="reveal"><time class="when mono" datetime="2026-01">Jan 2026</time><span class="ntag ntag-paper">Accepted</span><p><a href="#hidiff">HiDiff-Energy</a> was accepted at <b>IEEE ICASSP 2026</b>.</p></li>
+          <li class="reveal"><time class="when mono" datetime="2025-11">Nov 2025</time><span class="ntag ntag-talk">Poster</span><p>Presented a poster on scalable solar energy trading at <b>ACM BuildSys 2025</b> in Golden, Colorado.</p></li>
+          <li class="reveal"><time class="when mono" datetime="2024-12">Dec 2024</time><span class="ntag ntag-lab">Lab</span><p>Joined Dr. Qi Li's CPS Lab at OU as a graduate research assistant.</p></li>
+          <li class="reveal"><time class="when mono" datetime="2024-01">Jan 2024</time><span class="ntag ntag-lab">Lab</span><p>Joined the AIR Lab at OU as an undergraduate researcher, running RL navigation policies on MuSHR robot cars.</p></li>
         </ol>
       </div>
     </section>
