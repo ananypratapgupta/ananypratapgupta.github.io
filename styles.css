@@ -461,3 +461,6 @@ button { font: inherit; color: inherit; }
   .news-list li { grid-template-columns: 1fr; gap: 2px; }
   .path { grid-template-columns: 1fr; }
 }
+
+/* old links (#publications, #experience) still land on the right section */
+.anchor { position: absolute; top: 0; }
