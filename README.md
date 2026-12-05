@@ -7,8 +7,10 @@ Live at https://ananypratapgupta.github.io — plain HTML/CSS/JS, no build step,
 ```
 index.html        all the text and structure
 styles.css        colors (top of file, :root), layout, motion
-script.js         nav, scroll reveals, figure tabs + zoom, hero swarm demo
+script.js         nav, scroll reveals, figure tabs + zoom
 assets/
+  js/darpan-core.js               the DARPAN demo simulation (no DOM)
+  js/darpan-demo.js               the DARPAN demo interface
   Anany_Pratap_Gupta_Resume.pdf
   profile.webp / profile.jpg      hero photo
   favicon.svg
@@ -28,4 +30,5 @@ assets/
 ## Motion
 
 All animation turns off automatically for visitors whose system has "reduce motion" enabled.
-The hero demo pauses when it is off-screen or the tab is hidden.
+The DARPAN demo pauses when it is off-screen or the tab is hidden. Its settings
+(H = 12, tau = 0.91, K_create = 24, alpha = 0.8) are at the top of assets/js/darpan-core.js.
