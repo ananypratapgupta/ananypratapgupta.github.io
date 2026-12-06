@@ -12,14 +12,14 @@
   const SEED = 3;
   const SPEEDS = [1, 2, 4];
   const INTRO_MS = 3400;
-  const INK = '#1d1b3a';
-  const MUTED = '#5d5b7a';
+  const INK = '#2b2620';
+  const MUTED = '#6b6153';
   const COL = {
-    peer: '#19b394', mm: '#3d8bff', gridIn: '#ff6b57', gridOut: '#e0a200',
-    producer: '#ffc53d', prosumer: '#19b394', consumer: '#ff6b57', neutral: '#c9c6e8',
-    own: '#8d8ba8', ss: '#19b394',
+    peer: '#3e7f69', mm: '#4b6d8c', gridIn: '#b9573a', gridOut: '#b98a1f',
+    producer: '#d8a33f', prosumer: '#3e7f69', consumer: '#b9573a', neutral: '#cdc4b3',
+    own: '#9a907e', ss: '#3e7f69',
   };
-  const TINT = ['#f1ecff', '#e3f7f1', '#fff1dc'];
+  const TINT = ['#e6e5d2', '#e0ebe2', '#eadfcb'];
   const LIAR_STORY = [70, 78];
 
   const BEATS = [
@@ -284,10 +284,10 @@
 
   // ---------- scene drawing ----------
   function skyColor(h) {
-    if (h < 5.5 || h >= 20.5) return '#e4e3f6';
-    if (h < 7.5) return '#ffe9da';
-    if (h >= 18.5) return '#ffe4d6';
-    return '#e6f3ff';
+    if (h < 5.5 || h >= 20.5) return '#ddd8cf';
+    if (h < 7.5) return '#f2dfcf';
+    if (h >= 18.5) return '#f0dccc';
+    return '#e8ede4';
   }
   function drawTower(ctx, x, y) {
     ctx.save();
@@ -306,7 +306,7 @@
   }
   function drawDial(ctx, x, y, h) {
     ctx.save();
-    ctx.strokeStyle = 'rgba(29,27,58,.35)';
+    ctx.strokeStyle = 'rgba(43, 38, 32,.35)';
     ctx.setLineDash([2, 3]);
     ctx.lineWidth = 1.2;
     ctx.beginPath();
@@ -320,11 +320,11 @@
       const a = Math.PI + Math.PI * ((h - 6.25) / 12.5);
       const sx = x + 18 * Math.cos(a);
       const sy = y + 18 * Math.sin(a);
-      ctx.fillStyle = sim.cond.cloudy ? '#ffe7a3' : '#ffc53d';
+      ctx.fillStyle = sim.cond.cloudy ? '#ecd9a8' : '#d8a33f';
       ctx.lineWidth = 1.6;
       ctx.beginPath(); ctx.arc(sx, sy, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       if (sim.cond.cloudy) {
-        ctx.fillStyle = '#f4f5ff';
+        ctx.fillStyle = '#f2f0ea';
         ctx.beginPath();
         ctx.arc(sx + 2, sy + 2, 5, 0, Math.PI * 2);
         ctx.arc(sx + 8, sy + 1, 4, 0, Math.PI * 2);
@@ -332,7 +332,7 @@
         ctx.fill(); ctx.stroke();
       }
     } else {
-      ctx.fillStyle = '#fff6c9';
+      ctx.fillStyle = '#f6ebc8';
       ctx.lineWidth = 1.6;
       ctx.beginPath(); ctx.arc(x, y - 9, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = skyColor(h);
@@ -350,17 +350,17 @@
     ctx.strokeStyle = INK;
     // selection halo
     if (home.id === selected) {
-      ctx.fillStyle = 'rgba(123,92,255,.16)';
+      ctx.fillStyle = 'rgba(92, 107, 48,.16)';
       roundRect(ctx, x - s * 0.82, y - s * 0.86, s * 1.82, s * 1.5, 10);
       ctx.fill();
-      ctx.strokeStyle = '#7b5cff';
+      ctx.strokeStyle = '#5c6b30';
       ctx.lineWidth = 2;
       ctx.stroke();
       ctx.strokeStyle = INK;
       ctx.lineWidth = 1.6;
     }
     // body
-    ctx.fillStyle = '#fffdf9';
+    ctx.fillStyle = '#fdf8ef';
     ctx.fillRect(x - s / 2, y - s * 0.25, s, s * 0.55);
     ctx.strokeRect(x - s / 2, y - s * 0.25, s, s * 0.55);
     // roof
@@ -386,7 +386,7 @@
       const a = p(0.22);
       const b = p(0.86);
       const producing = st && st.s > 0.01;
-      ctx.fillStyle = producing ? '#4f8dff' : '#2f3a66';
+      ctx.fillStyle = producing ? '#5f86a3' : '#3a4552';
       ctx.beginPath();
       ctx.moveTo(a[0] - nx * 0.1, a[1] - ny * 0.1);
       ctx.lineTo(b[0] - nx * 0.1, b[1] - ny * 0.1);
@@ -397,7 +397,7 @@
       ctx.lineWidth = 1.2;
       ctx.stroke();
       if (producing) {
-        ctx.strokeStyle = 'rgba(255,255,255,.85)';
+        ctx.strokeStyle = 'rgba(255, 250, 240,.85)';
         ctx.lineWidth = 1;
         const m = p(0.54);
         ctx.beginPath();
@@ -409,11 +409,11 @@
       ctx.lineWidth = 1.6;
     }
     // window and door
-    ctx.fillStyle = night ? '#ffe08a' : '#dff0ff';
+    ctx.fillStyle = night ? '#f0cf7f' : '#e1e8ea';
     ctx.fillRect(x - s * 0.34, y - s * 0.13, s * 0.24, s * 0.2);
     ctx.lineWidth = 1.2;
     ctx.strokeRect(x - s * 0.34, y - s * 0.13, s * 0.24, s * 0.2);
-    ctx.fillStyle = '#ffe3c2';
+    ctx.fillStyle = '#ecd3b4';
     ctx.fillRect(x + s * 0.06, y + s * 0.02, s * 0.2, s * 0.28);
     ctx.strokeRect(x + s * 0.06, y + s * 0.02, s * 0.2, s * 0.28);
     // battery
@@ -423,10 +423,10 @@
       const bw = Math.max(5, s * 0.15);
       const bh = s * 0.42;
       const soc = clamp(home.socSS, 0, 1);
-      let fill = '#9fe3d1';
+      let fill = '#a9cdb9';
       if (st && st.ch > 0.005) fill = COL.peer;
-      else if (st && st.disSelf + st.disBatt > 0.005) fill = '#ffb347';
-      ctx.fillStyle = '#fff';
+      else if (st && st.disSelf + st.disBatt > 0.005) fill = '#d99a52';
+      ctx.fillStyle = '#fffaf2';
       roundRect(ctx, bx, by, bw, bh, 2);
       ctx.fill();
       ctx.fillStyle = fill;
@@ -438,7 +438,7 @@
       ctx.fillRect(bx + bw * 0.3, by - 2, bw * 0.4, 2);
     }
     // label
-    ctx.fillStyle = home.id === selected ? '#5a3fe0' : MUTED;
+    ctx.fillStyle = home.id === selected ? '#46531f' : MUTED;
     ctx.font = `${home.id === selected ? 700 : 500} ${s < 30 ? 9 : 10}px "JetBrains Mono", monospace`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
@@ -447,12 +447,12 @@
     if (st && st.lying) {
       const tx = x - s * 0.62;
       const ty = y - s * 0.86;
-      ctx.fillStyle = '#ffe0da';
+      ctx.fillStyle = '#f1d9cd';
       ctx.strokeStyle = COL.gridIn;
       ctx.lineWidth = 1.6;
       roundRect(ctx, tx - 14, ty - 9, 28, 17, 8);
       ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#c2321f';
+      ctx.fillStyle = '#9a3f25';
       ctx.font = '700 10px "JetBrains Mono", monospace';
       ctx.textBaseline = 'middle';
       ctx.fillText('×3', tx, ty);
@@ -475,7 +475,7 @@
     // sky band
     const g = ctx.createLinearGradient(0, 0, 0, L.y0 + 10);
     g.addColorStop(0, skyColor(h));
-    g.addColorStop(1, '#ffffff');
+    g.addColorStop(1, '#fffaf2');
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, W, L.y0 + 10);
     drawDial(ctx, 30, 44, h);
@@ -484,7 +484,7 @@
     // wires
     ctx.save();
     ctx.globalAlpha = clusterAlpha;
-    ctx.strokeStyle = 'rgba(29,27,58,.45)';
+    ctx.strokeStyle = 'rgba(43, 38, 32,.45)';
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(L.clusters[0].cx, L.busY);
@@ -501,7 +501,7 @@
     const mmOn = Ls && Ls.mm.matched > 0.01;
     ctx.save();
     ctx.globalAlpha = clusterAlpha;
-    ctx.fillStyle = mmOn ? '#dceaff' : '#ffffff';
+    ctx.fillStyle = mmOn ? '#dbe3ea' : '#fffaf2';
     ctx.strokeStyle = INK;
     ctx.lineWidth = 2;
     roundRect(ctx, L.hub.x - L.hub.w / 2, L.hub.y - L.hub.h / 2, L.hub.w, L.hub.h, 10);
@@ -522,7 +522,7 @@
     ctx.textBaseline = 'middle';
     ctx.fillText('grid', L.grid.x - 16, L.grid.y - 6);
     ctx.font = '500 10.5px "JetBrains Mono", monospace';
-    ctx.fillStyle = Ls && Ls.peak ? '#c2321f' : MUTED;
+    ctx.fillStyle = Ls && Ls.peak ? '#9a3f25' : MUTED;
     ctx.fillText(Ls ? cents(Ls.pg) : cents(Core.gridPrice(0)), L.grid.x - 16, L.grid.y + 9);
     ctx.restore();
 
@@ -541,7 +541,7 @@
       ctx.fillStyle = INK;
       roundRect(ctx, c.x + 7, c.y + 7, 20, 18, 9);
       ctx.fill();
-      ctx.fillStyle = '#fff';
+      ctx.fillStyle = '#fffaf2';
       ctx.font = '700 11px "DM Sans", system-ui, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -554,7 +554,7 @@
         ctx.font = '700 10.5px "JetBrains Mono", monospace';
         const tw = ctx.measureText(txt).width + 12;
         const tx = c.x + c.w - tw - 7;
-        ctx.fillStyle = u > 0.66 ? '#ffe0da' : u > 0.33 ? '#fff1c7' : '#d9f6ee';
+        ctx.fillStyle = u > 0.66 ? '#f1d9cd' : u > 0.33 ? '#f2e3b8' : '#d6e8de';
         ctx.strokeStyle = INK;
         ctx.lineWidth = 1.4;
         roundRect(ctx, tx, c.y + 7, tw, 18, 9);
@@ -591,7 +591,7 @@
         ctx.beginPath();
         ctx.arc(x, y, 3, 0, Math.PI * 2);
         ctx.fill();
-        ctx.strokeStyle = 'rgba(29,27,58,.55)';
+        ctx.strokeStyle = 'rgba(43, 38, 32,.55)';
         ctx.lineWidth = 0.8;
         ctx.stroke();
       });
@@ -602,7 +602,7 @@
     if (mmOn) {
       ctx.save();
       ctx.font = '500 10px "JetBrains Mono", monospace';
-      ctx.fillStyle = '#2563c9';
+      ctx.fillStyle = '#3d5f7d';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
       ctx.fillText(`${kw(Ls.mm.matched).toFixed(1)} kW`, L.hub.x + 6, L.busY - 9);
@@ -628,12 +628,12 @@
     // sunlight and peak bands
     const sunStart = 6.25;
     const sunEnd = 18.75;
-    ctx.fillStyle = sim.cond.cloudy ? 'rgba(200,205,230,.25)' : 'rgba(255,197,61,.14)';
+    ctx.fillStyle = sim.cond.cloudy ? 'rgba(200, 196, 184,.25)' : 'rgba(216, 163, 63,.14)';
     ctx.fillRect(X(sunStart), padT, X(sunEnd) - X(sunStart), ph);
-    ctx.fillStyle = 'rgba(255,107,87,.10)';
+    ctx.fillStyle = 'rgba(185, 87, 58,.10)';
     ctx.fillRect(X(P.PEAK[0]), padT, X(P.PEAK[1]) - X(P.PEAK[0]), ph);
     // grid lines
-    ctx.strokeStyle = '#ece9f7';
+    ctx.strokeStyle = '#e8e1d4';
     ctx.lineWidth = 1;
     ctx.fillStyle = MUTED;
     ctx.font = '10px "JetBrains Mono", monospace';
@@ -661,7 +661,7 @@
       const a = pts[i - 1];
       const b = pts[i];
       const better = (a.s + b.s) / 2 >= (a.o + b.o) / 2;
-      ctx.fillStyle = better ? 'rgba(25,179,148,.18)' : 'rgba(255,107,87,.16)';
+      ctx.fillStyle = better ? 'rgba(62, 127, 105,.18)' : 'rgba(185, 87, 58,.16)';
       ctx.beginPath();
       ctx.moveTo(a.x, a.o); ctx.lineTo(b.x, b.o); ctx.lineTo(b.x, b.s); ctx.lineTo(a.x, a.s);
       ctx.closePath(); ctx.fill();
@@ -690,7 +690,7 @@
     // liar window marker
     const lies = hist.filter((r) => r.liar);
     if (lies.length) {
-      ctx.fillStyle = '#c2321f';
+      ctx.fillStyle = '#9a3f25';
       ctx.font = '700 9.5px "JetBrains Mono", monospace';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'top';
@@ -777,7 +777,7 @@
     const Y = (p) => padT + ph - ((p - pf) / (pg - pf)) * ph;
     ctx.clearRect(0, 0, w, h);
     // bounds
-    ctx.strokeStyle = 'rgba(255,255,255,.35)';
+    ctx.strokeStyle = 'rgba(255, 250, 240,.35)';
     ctx.setLineDash([3, 3]);
     ctx.lineWidth = 1;
     ctx.beginPath();
@@ -786,7 +786,7 @@
     ctx.moveTo(X(0), padT - 4); ctx.lineTo(X(0), padT + ph + 4);
     ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = '#c9c6e8';
+    ctx.fillStyle = '#cdc4b3';
     ctx.font = '9.5px "JetBrains Mono", monospace';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'bottom';
@@ -799,7 +799,7 @@
     ctx.textAlign = 'right';
     ctx.fillText('more demand →', w - padR, h - 12);
     // curve
-    ctx.strokeStyle = '#ffc53d';
+    ctx.strokeStyle = '#d8a33f';
     ctx.lineWidth = 2.4;
     ctx.beginPath();
     for (let i = 0; i <= 60; i++) {
@@ -823,7 +823,7 @@
     Ls.cl.forEach((c, k) => {
       if (Math.abs(c.Drep - c.D) > 1e-6) {
         const g = dot(k, c.D, c.S, true);
-        ctx.strokeStyle = '#ff9a8b';
+        ctx.strokeStyle = '#e39a7f';
         ctx.lineWidth = 1.5;
         ctx.setLineDash([2, 2]);
         ctx.beginPath(); ctx.arc(g.px, g.py, 7, 0, Math.PI * 2); ctx.stroke();
@@ -844,7 +844,7 @@
       ctx.strokeStyle = INK;
       ctx.lineWidth = 1.6;
       ctx.beginPath(); ctx.arc(d.px, d.py + d.dy, 8, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = '#ffffff';
+      ctx.strokeStyle = '#fffaf2';
       ctx.stroke();
       ctx.fillStyle = INK;
       ctx.font = '700 10px "DM Sans", system-ui, sans-serif';

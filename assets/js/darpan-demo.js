@@ -14,8 +14,9 @@
   const STEPS_PER_SEC = 8;
   const SPEEDS = [1, 2, 4];
   const WINDOW_STEPS = 132; // 11 hours on the charts
-  const AD_COLORS = ['#7b5cff', '#19b394', '#3d8bff', '#ff6b57', '#d99a00', '#ff6fb5'];
-  const INK = '#1d1b3a';
+  // mid tones: they have to read on the light chart and on the dark panel (text on them is ink)
+  const AD_COLORS = ['#9aa851', '#5fae92', '#7c9cbb', '#d47e5c', '#d6a849', '#c58c9a'];
+  const INK = '#2b2620';
 
   const BEATS = [
     {
@@ -191,13 +192,13 @@
 
     // event lanes
     const lanes = [
-      { y: 6, label: 'heater', items: [['weak1', '#ff6b57']] },
-      { y: 22, label: 'outside', items: [['window2', '#3d8bff'], ['front', '#9aa6ff']] },
+      { y: 6, label: 'heater', items: [['weak1', '#b9573a']] },
+      { y: 22, label: 'outside', items: [['window2', '#4b6d8c'], ['front', '#8fa3b8']] },
     ];
     lanes.forEach((ln) => {
-      ctx.fillStyle = 'rgba(29,27,58,.06)';
+      ctx.fillStyle = 'rgba(43, 38, 32,.06)';
       ctx.fillRect(x0, ln.y, x1 - x0, 11);
-      ctx.fillStyle = '#5d5b7a';
+      ctx.fillStyle = '#6b6153';
       ctx.textAlign = 'right';
       ctx.fillText(ln.label, x0 - 8, ln.y + 6);
       ln.items.forEach(([key, col]) => {
@@ -213,20 +214,20 @@
     const rooms = [{ i: 0, y0: 46, hh: 92, name: 'Room 1' }, { i: 1, y0: 150, hh: 92, name: 'Room 2' }];
     rooms.forEach((rm) => {
       const Y = (v) => rm.y0 + (rm.hh * (yMax - v)) / (yMax - yMin);
-      ctx.fillStyle = '#fbfaff';
+      ctx.fillStyle = '#fdf9f1';
       ctx.fillRect(x0, rm.y0, x1 - x0, rm.hh);
-      ctx.strokeStyle = 'rgba(29,27,58,.18)';
+      ctx.strokeStyle = 'rgba(43, 38, 32,.18)';
       ctx.lineWidth = 1;
       ctx.strokeRect(x0 + 0.5, rm.y0 + 0.5, x1 - x0 - 1, rm.hh - 1);
       // comfort band and target
-      ctx.fillStyle = 'rgba(25,179,148,.16)';
+      ctx.fillStyle = 'rgba(62, 127, 105,.16)';
       ctx.fillRect(x0, Y(P.T_SET + P.BAND), x1 - x0, Y(P.T_SET - P.BAND) - Y(P.T_SET + P.BAND));
       ctx.setLineDash([3, 4]);
-      ctx.strokeStyle = 'rgba(25,179,148,.9)';
+      ctx.strokeStyle = 'rgba(62, 127, 105,.9)';
       ctx.beginPath(); ctx.moveTo(x0, Y(P.T_SET)); ctx.lineTo(x1, Y(P.T_SET)); ctx.stroke();
       ctx.setLineDash([]);
       // y labels
-      ctx.fillStyle = '#5d5b7a';
+      ctx.fillStyle = '#6b6153';
       ctx.textAlign = 'right';
       [19, 20, 21, 22].forEach((v) => ctx.fillText(`${v}°`, x0 - 8, Y(v)));
       // room name
@@ -261,8 +262,8 @@
         ctx.stroke();
         ctx.restore();
       };
-      drawLine('Td', '#7b5cff', 2.6, []);
-      drawLine('Tf', '#8d8ba8', 2, [6, 4]);
+      drawLine('Td', '#5c6b30', 2.6, []);
+      drawLine('Tf', '#9a907e', 2, [6, 4]);
 
       // adapter events on room 1
       if (rm.i === 0) {
@@ -282,7 +283,7 @@
           ctx.beginPath();
           if (ctx.roundRect) ctx.roundRect(bx, rm.y0 + 3, tw, 15, 7); else ctx.rect(bx, rm.y0 + 3, tw, 15);
           ctx.fill();
-          ctx.fillStyle = '#fff';
+          ctx.fillStyle = INK;
           ctx.textAlign = 'left';
           ctx.fillText(label, bx + 5, rm.y0 + 11);
           ctx.font = '500 10.5px "JetBrains Mono", ui-monospace, monospace';
@@ -291,7 +292,7 @@
     });
 
     // time axis
-    ctx.fillStyle = '#5d5b7a';
+    ctx.fillStyle = '#6b6153';
     ctx.textAlign = 'center';
     const first = Math.ceil(Math.max(tStart, 0) / 24) * 24;
     for (let t = first; t <= tNow; t += 24) {
@@ -359,14 +360,14 @@
     const L = sim.last;
     const route = L ? L.route : { status: 'quiet', best: -1, sim: null };
 
-    ctx.fillStyle = 'rgba(255,255,255,.05)';
-    ctx.strokeStyle = 'rgba(255,255,255,.28)';
+    ctx.fillStyle = 'rgba(255, 250, 240,.05)';
+    ctx.strokeStyle = 'rgba(255, 250, 240,.28)';
     ctx.lineWidth = 1.2;
     ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.setLineDash([2, 4]);
     ctx.beginPath(); ctx.moveTo(cx - R, cy); ctx.lineTo(cx + R, cy); ctx.moveTo(cx, cy - R); ctx.lineTo(cx, cy + R); ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = 'rgba(232,229,255,.7)';
+    ctx.fillStyle = 'rgba(233, 228, 212,.7)';
     ctx.font = '500 9.5px "JetBrains Mono", ui-monospace, monospace';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -384,7 +385,7 @@
       const d = dir(sim.lib[route.best].z);
       const a = Math.atan2(d[1], d[0]);
       const half = Math.acos(P.TAU);
-      ctx.fillStyle = route.status === 'match' ? 'rgba(25,179,148,.28)' : 'rgba(255,107,87,.18)';
+      ctx.fillStyle = route.status === 'match' ? 'rgba(62, 127, 105,.28)' : 'rgba(185, 87, 58,.18)';
       ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R, a - half, a + half); ctx.closePath(); ctx.fill();
     }
     // stored signatures
@@ -400,12 +401,12 @@
     const z = L ? L.z : [0, 0, 0];
     const mag = Math.hypot(z[0], z[1]);
     if (!L || mag < P.Z_MIN) {
-      ctx.fillStyle = '#fff';
+      ctx.fillStyle = '#fffaf2';
       ctx.beginPath(); ctx.arc(cx, cy, 4, 0, Math.PI * 2); ctx.fill();
     } else {
       const d = dir(z);
       const len = R * Math.min(0.95, 0.35 + mag / 10);
-      drawArrow(ctx, cx, cy, cx + d[0] * len, cy + d[1] * len, '#ffffff', 3.2, 10);
+      drawArrow(ctx, cx, cy, cx + d[0] * len, cy + d[1] * len, '#fffaf2', 3.2, 10);
     }
   }
 

@@ -6,7 +6,7 @@
   <title>Anany Pratap Gupta</title>
   <meta name="description" content="Anany Pratap Gupta, M.S. Computer Science at the University of Oklahoma. Reinforcement learning and sequence models for controlling physical systems. DARPAN (NeurIPS 2026), SolarSys (BuildSys 2026), HiDiff-Energy (ICASSP 2026), AsyncTrader (ICCCN 2026).">
   <meta name="author" content="Anany Pratap Gupta">
-  <meta name="theme-color" content="#fff8ee">
+  <meta name="theme-color" content="#f3ecdf">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Anany Pratap Gupta">
@@ -19,13 +19,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2026120502">
+  <link rel="stylesheet" href="styles.css?v=2026120503">
   <script>document.documentElement.classList.add('js');</script>
-  <script src="assets/js/darpan-core.js?v=2026120502" defer></script>
-  <script src="assets/js/darpan-demo.js?v=2026120502" defer></script>
-  <script src="assets/js/solarsys-core.js?v=2026120502" defer></script>
-  <script src="assets/js/solarsys-demo.js?v=2026120502" defer></script>
-  <script src="script.js?v=2026120502" defer></script>
+  <script src="assets/js/darpan-core.js?v=2026120503" defer></script>
+  <script src="assets/js/darpan-demo.js?v=2026120503" defer></script>
+  <script src="assets/js/solarsys-core.js?v=2026120503" defer></script>
+  <script src="assets/js/solarsys-demo.js?v=2026120503" defer></script>
+  <script src="script.js?v=2026120503" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -111,12 +111,12 @@
         </header>
 
         <div class="demo-switch reveal" role="tablist" aria-label="Choose a demo">
-          <button type="button" class="ds-tab" role="tab" id="tab-darpan" aria-controls="pane-darpan" aria-selected="true" data-pane="darpan" style="--accent: var(--grape)">
+          <button type="button" class="ds-tab" role="tab" id="tab-darpan" aria-controls="pane-darpan" aria-selected="true" data-pane="darpan" style="--accent: var(--olive)">
             <span class="ds-venue mono">NeurIPS 2026</span>
             <span class="ds-name">DARPAN</span>
             <span class="ds-what">A frozen controller adapts when a heater gets weak</span>
           </button>
-          <button type="button" class="ds-tab" role="tab" id="tab-solarsys" aria-controls="pane-solarsys" aria-selected="false" tabindex="-1" data-pane="solarsys" style="--accent: var(--mint)">
+          <button type="button" class="ds-tab" role="tab" id="tab-solarsys" aria-controls="pane-solarsys" aria-selected="false" tabindex="-1" data-pane="solarsys" style="--accent: var(--juniper)">
             <span class="ds-venue mono">ACM BuildSys 2026</span>
             <span class="ds-name">SolarSys</span>
             <span class="ds-what">Homes trade solar with their neighbors</span>
@@ -147,7 +147,7 @@
               <svg class="dw-house" id="dm-house" viewBox="0 0 560 176" role="img" aria-label="The building: two rooms with their heaters, a window in room 2, and the outdoor temperature">
                 <defs>
                   <pattern id="dm-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                    <rect width="6" height="6" fill="#fff"/><line x1="0" y1="0" x2="0" y2="6" stroke="#ffd2ca" stroke-width="3"/>
+                    <rect width="6" height="6" fill="#fffaf2"/><line x1="0" y1="0" x2="0" y2="6" stroke="#e9c3b4" stroke-width="3"/>
                   </pattern>
                 </defs>
                 <line x1="6" y1="162" x2="554" y2="162" class="h-ground"/>
@@ -309,17 +309,17 @@
 
               <canvas class="ss-scene" id="ss-scene" role="img" aria-label="Twelve homes in three clusters, A, B and C, a Market Maker above them and the grid on the right. Moving dots show energy going from neighbor to neighbor, between clusters through the Market Maker, and to or from the grid. Each cluster shows its current price."></canvas>
               <ul class="dw-legend ss-legend" aria-hidden="true">
-                <li><i class="lg-dot" style="--c: #19b394"></i>neighbor to neighbor</li>
-                <li><i class="lg-dot" style="--c: #3d8bff"></i>between clusters</li>
-                <li><i class="lg-dot" style="--c: #ff6b57"></i>from the grid</li>
-                <li><i class="lg-dot" style="--c: #e0a200"></i>to the grid</li>
+                <li><i class="lg-dot" style="--c: #3e7f69"></i>neighbor to neighbor</li>
+                <li><i class="lg-dot" style="--c: #4b6d8c"></i>between clusters</li>
+                <li><i class="lg-dot" style="--c: #b9573a"></i>from the grid</li>
+                <li><i class="lg-dot" style="--c: #b98a1f"></i>to the grid</li>
               </ul>
               <ul class="dw-legend ss-legend ss-roofs" aria-hidden="true">
                 <li><span class="ss-roof-k">roofs:</span></li>
-                <li><i class="lg-roof" style="--c: #ffc53d"></i>producer</li>
-                <li><i class="lg-roof" style="--c: #19b394"></i>prosumer</li>
-                <li><i class="lg-roof" style="--c: #ff6b57"></i>consumer</li>
-                <li><i class="lg-roof" style="--c: #c9c6e8"></i>neutral</li>
+                <li><i class="lg-roof" style="--c: #d8a33f"></i>producer</li>
+                <li><i class="lg-roof" style="--c: #3e7f69"></i>prosumer</li>
+                <li><i class="lg-roof" style="--c: #b9573a"></i>consumer</li>
+                <li><i class="lg-roof" style="--c: #cdc4b3"></i>neutral</li>
                 <li><i class="lg-batt"></i>battery</li>
               </ul>
 
@@ -423,7 +423,7 @@
         </header>
 
         <div class="theme-grid">
-          <article class="theme-card reveal" style="--accent: var(--grape)">
+          <article class="theme-card reveal" style="--accent: var(--olive)">
             <div class="theme-icon" aria-hidden="true">
               <svg viewBox="0 0 48 48"><path d="M6 30c6 0 8-14 14-14s8 18 14 18 6-10 8-10" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><circle cx="42" cy="24" r="4" fill="currentColor"/></svg>
             </div>
@@ -433,7 +433,7 @@
             <p class="theme-papers">DARPAN · GON</p>
           </article>
 
-          <article class="theme-card reveal" style="--accent: var(--mint)">
+          <article class="theme-card reveal" style="--accent: var(--juniper)">
             <div class="theme-icon" aria-hidden="true">
               <svg viewBox="0 0 48 48"><circle cx="10" cy="12" r="5" fill="currentColor"/><circle cx="38" cy="12" r="5" fill="currentColor"/><circle cx="24" cy="38" r="5" fill="currentColor"/><path d="M14 14l8 20M34 14l-8 20M15 12h18" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6"/></svg>
             </div>
@@ -443,7 +443,7 @@
             <p class="theme-papers">SolarSys · AsyncTrader · BISKY</p>
           </article>
 
-          <article class="theme-card reveal" style="--accent: var(--coral)">
+          <article class="theme-card reveal" style="--accent: var(--terracotta)">
             <div class="theme-icon" aria-hidden="true">
               <svg viewBox="0 0 48 48"><rect x="12" y="14" width="24" height="20" rx="6" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="20" cy="24" r="2.8" fill="currentColor"/><circle cx="28" cy="24" r="2.8" fill="currentColor"/><path d="M24 6v8M6 24h6M36 24h6M18 40h12" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
             </div>
@@ -467,7 +467,7 @@
         </header>
 
         <!-- DARPAN -->
-        <article class="paper reveal" id="darpan" style="--accent: var(--grape)">
+        <article class="paper reveal" id="darpan" style="--accent: var(--olive)">
           <div class="paper-media">
             <div class="fig-stage">
               <button type="button" class="fig-open" aria-label="Enlarge figure">
@@ -507,7 +507,7 @@
         </article>
 
         <!-- SolarSys -->
-        <article class="paper reveal" id="solarsys" style="--accent: var(--mint)">
+        <article class="paper reveal" id="solarsys" style="--accent: var(--juniper)">
           <div class="paper-media">
             <div class="fig-stage">
               <button type="button" class="fig-open" aria-label="Enlarge figure">
@@ -549,7 +549,7 @@
         </article>
 
         <!-- HiDiff-Energy -->
-        <article class="paper reveal" id="hidiff" style="--accent: var(--sky)">
+        <article class="paper reveal" id="hidiff" style="--accent: var(--slate)">
           <div class="paper-media">
             <div class="fig-stage">
               <button type="button" class="fig-open" aria-label="Enlarge figure">
@@ -582,7 +582,7 @@
         </article>
 
         <!-- AsyncTrader -->
-        <article class="paper reveal" id="asynctrader" style="--accent: var(--coral)">
+        <article class="paper reveal" id="asynctrader" style="--accent: var(--terracotta)">
           <div class="paper-media">
             <div class="fig-stage">
               <button type="button" class="fig-open" aria-label="Enlarge figure">
@@ -676,10 +676,10 @@
         </header>
 
         <ol class="path reveal" aria-label="Research path">
-          <li style="--accent: var(--grape)"><span class="path-emoji" aria-hidden="true">🔭</span><b>Astrophysics</b><span>I started college in astrophysics and did machine learning on astronomy data.</span></li>
-          <li style="--accent: var(--sky)"><span class="path-emoji" aria-hidden="true">🏎️</span><b>Robot cars</b><span>I ran RL navigation policies on MuSHR robot cars (NVIDIA Jetson, ROS, C++).</span></li>
-          <li style="--accent: var(--mint)"><span class="path-emoji" aria-hidden="true">⚡</span><b>Buildings and energy</b><span>My master's research: multi-agent RL, diffusion models and adaptive control.</span></li>
-          <li style="--accent: var(--coral)"><span class="path-emoji" aria-hidden="true">🤖</span><b>Robots again</b><span>For my PhD, I want to work on world models and adaptive control for robots.</span></li>
+          <li style="--accent: var(--olive)"><span class="path-emoji" aria-hidden="true">🔭</span><b>Astrophysics</b><span>I started college in astrophysics and did machine learning on astronomy data.</span></li>
+          <li style="--accent: var(--slate)"><span class="path-emoji" aria-hidden="true">🏎️</span><b>Robot cars</b><span>I ran RL navigation policies on MuSHR robot cars (NVIDIA Jetson, ROS, C++).</span></li>
+          <li style="--accent: var(--juniper)"><span class="path-emoji" aria-hidden="true">⚡</span><b>Buildings and energy</b><span>My master's research: multi-agent RL, diffusion models and adaptive control.</span></li>
+          <li style="--accent: var(--terracotta)"><span class="path-emoji" aria-hidden="true">🤖</span><b>Robots again</b><span>For my PhD, I want to work on world models and adaptive control for robots.</span></li>
         </ol>
 
         <div class="journey-grid">
