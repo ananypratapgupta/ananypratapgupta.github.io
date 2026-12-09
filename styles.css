@@ -145,6 +145,30 @@ button { font: inherit; color: inherit; }
 
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); gap: 56px; align-items: center; }
 .hello { font-size: 1.2rem; font-weight: 500; color: var(--ink-2); margin-bottom: 6px; }
+.poster-banner {
+  display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; max-width: 100%;
+  padding: 8px 16px; border: var(--border); border-radius: 999px; text-decoration: none;
+  background: color-mix(in srgb, var(--mustard) 28%, var(--paper)); box-shadow: 3px 3px 0 var(--ink);
+  font-family: var(--font-mono); font-size: .78rem; line-height: 1.35;
+  transition: transform .15s var(--ease), box-shadow .15s var(--ease);
+}
+.poster-banner b { font-weight: 700; }
+.poster-banner .nw { white-space: nowrap; }
+.poster-banner:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+.pb-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--terracotta); flex: none; animation: pb-pulse 2s infinite; }
+@keyframes pb-pulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--terracotta) 55%, transparent); } 50% { box-shadow: 0 0 0 6px transparent; } }
+@media (prefers-reduced-motion: reduce) { .pb-dot { animation: none; } }
+.poster-when {
+  margin-top: 12px; padding: 10px 14px; border-radius: 14px; font-size: .93rem; color: var(--ink-2);
+  border: 2px dashed color-mix(in srgb, var(--accent, var(--olive)) 60%, var(--paper));
+  background: color-mix(in srgb, var(--accent, var(--olive)) 8%, var(--paper));
+}
+.poster-when span {
+  display: inline-block; font-family: var(--font-mono); font-size: .7rem; font-weight: 500;
+  background: var(--accent, var(--olive)); color: #fffaf2; padding: 1px 7px; border-radius: 6px; margin-right: 6px;
+  transform: translateY(-1px);
+}
+.poster-when b { color: var(--ink); }
 .wave { display: inline-block; transform-origin: 70% 70%; }
 .hero h1 { font-size: clamp(2.6rem, 5.4vw, 4.6rem); font-weight: 800; text-wrap: balance; }
 .lede { margin-top: 18px; font-size: 1.1rem; color: var(--ink-2); max-width: 62ch; }
