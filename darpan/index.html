@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="DARPAN">
+<meta name="theme-color" content="#f3ecdf">
+<meta name="robots" content="noindex">
+<title>DARPAN demo · NeurIPS 2026</title>
+<style>
+  :root {
+    --cream: #f3ecdf; --paper: #fffaf2; --ink: #2b2620; --ink-2: #4a4136; --muted: #6b6153;
+    --olive: #5c6b30; --terracotta: #b9573a; --slate: #4b6d8c; --mustard: #d8a33f; --line: #d9cdb8;
+    --cold: #3f6f9e; --warm: #c0622f;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--cream); color: var(--ink);
+    font: 17px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+  }
+  .app {
+    min-height: 100dvh; display: grid; gap: 12px; padding: 14px 22px 16px;
+    padding-left: max(24px, env(safe-area-inset-left)); padding-right: max(24px, env(safe-area-inset-right));
+    grid-template-rows: auto auto 1fr auto; max-width: 1400px; margin: 0 auto;
+  }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .hright { display: flex; align-items: center; gap: 14px; text-align: right; }
+  .title { font-size: 1.6rem; font-weight: 800; letter-spacing: -.01em; }
+  .title span { font-weight: 500; color: var(--muted); font-size: 1rem; margin-left: 10px; }
+  .who { color: var(--muted); font-size: .95rem; }
+
+  .setup { margin: 0; font-size: 1.08rem; color: var(--ink-2); }
+  .setup b { color: var(--ink); }
+
+  .main { display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 16px; min-height: 0; }
+  .card {
+    background: var(--paper); border: 2px solid var(--ink); border-radius: 18px; padding: 16px 18px;
+    display: flex; flex-direction: column; min-height: 0;
+  }
+  .room h2 { margin: 0; font-size: 1.05rem; font-weight: 700; }
+  .room .sub { margin: 2px 0 0; color: var(--muted); font-size: .9rem; min-height: 1.3em; }
+  .temp { font-size: clamp(3.2rem, 7vw, 5.4rem); font-weight: 800; letter-spacing: -.03em; line-height: 1; margin: 10px 0 8px; font-variant-numeric: tabular-nums; }
+  .temp small { font-size: .45em; font-weight: 600; color: var(--muted); margin-left: 2px; }
+  .pill { align-self: flex-start; padding: 4px 12px; border-radius: 999px; font-weight: 700; font-size: .9rem; border: 2px solid currentColor; }
+  .ok { color: var(--olive); } .cold { color: var(--cold); } .warm { color: var(--warm); }
+  .heater { margin-top: auto; padding-top: 14px; font-size: .9rem; color: var(--ink-2); }
+  .bar { height: 10px; border-radius: 6px; background: #ece3d3; overflow: hidden; margin-top: 6px; }
+  .bar i { display: block; height: 100%; width: 40%; background: var(--terracotta); border-radius: 6px; transition: width .2s linear; }
+  .room.darpan { border-color: var(--olive); box-shadow: inset 0 0 0 1px var(--olive); }
+
+  .status { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: #eef0e2; font-size: .98rem; line-height: 1.35; min-height: 4.2em; }
+  .status b { display: block; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--olive); margin-bottom: 2px; }
+  .status.warn { background: #f4e6dc; } .status.warn b { color: var(--terracotta); }
+  .progress { height: 6px; border-radius: 4px; background: #d9dcc4; margin-top: 8px; overflow: hidden; display: none; }
+  .progress i { display: block; height: 100%; width: 0; background: var(--olive); }
+
+  .chartcard h3 { margin: 0 0 4px; font-size: 1rem; font-weight: 700; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: .85rem; color: var(--ink-2); }
+  .legend span::before { content: ""; display: inline-block; width: 18px; height: 4px; border-radius: 2px; margin-right: 6px; vertical-align: middle; background: var(--c); }
+  .legend .band::before { height: 10px; background: #dfe5cd; }
+  .chartwrap { position: relative; flex: 1; min-height: 180px; margin-top: 6px; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  .controls { display: flex; gap: 12px; align-items: stretch; flex-wrap: wrap; }
+  .btn {
+    appearance: none; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); border-radius: 14px;
+    font: inherit; font-weight: 700; font-size: 1.08rem; padding: 14px 22px; min-height: 58px; cursor: pointer;
+    touch-action: manipulation; user-select: none; -webkit-user-select: none; box-shadow: 3px 3px 0 var(--ink);
+  }
+  .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+  .btn.on { background: var(--ink); color: var(--paper); }
+  .btn small { display: block; font-weight: 500; font-size: .78rem; opacity: .75; }
+  .btn.ghost { box-shadow: none; font-weight: 600; color: var(--muted); border-color: var(--line); }
+  .spacer { flex: 1; }
+  .facts { display: flex; gap: 8px; align-items: stretch; }
+  .facts .from { align-self: center; font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; writing-mode: vertical-rl; transform: rotate(180deg); }
+  .fact { background: var(--paper); border: 2px solid var(--line); border-radius: 12px; padding: 7px 11px; font-size: .78rem; line-height: 1.22; color: var(--ink-2); max-width: 170px; }
+  .fact b { display: block; font-size: 1.2rem; color: var(--ink); }
+  .qr { display: flex; align-items: center; gap: 8px; font-size: .78rem; color: var(--muted); line-height: 1.25; text-align: left; }
+  .qr svg { width: 60px; height: 60px; background: #fff; border-radius: 8px; padding: 4px; border: 2px solid var(--line); }
+
+  /* landscape iPad / laptop: everything on one screen */
+  @media (min-width: 900px) and (min-height: 560px) { .app { height: 100dvh; } }
+  @media (max-height: 760px) { .btn { min-height: 52px; padding: 10px 18px; } .status { min-height: 3.6em; } }
+  @media (max-width: 1180px) {
+    .main { grid-template-columns: 1fr 1fr 1.15fr; gap: 12px; }
+    .btn { font-size: 1rem; padding: 10px 14px; }
+    .btn small { font-size: .72rem; }
+    .fact { max-width: 140px; font-size: .72rem; padding: 6px 9px; }
+    .fact b { font-size: 1.05rem; }
+    .facts .from { display: none; }
+    .card { padding: 14px 14px; }
+    .status { font-size: .92rem; }
+  }
+  @media (max-width: 899px) {
+    .main { grid-template-columns: 1fr 1fr; }
+    .chartcard { grid-column: 1 / -1; }
+    .chartwrap { min-height: 220px; }
+  }
+  @media (max-width: 640px) {
+    .main { grid-template-columns: 1fr; }
+    .facts, .qr { display: none; }
+    .btn { flex: 1 1 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="title">DARPAN <span>NeurIPS 2026 · poster #A607</span></div>
+    <div class="hright">
+      <div class="who">Anany Pratap Gupta, Ye Zhou, Qi Li<br>University of Oklahoma</div>
+      <div class="qr"><svg aria-label="QR code to ananypratapgupta.github.io" role="img" version="1.1" viewBox="0 0 31 31" xmlns="http://www.w3.org/2000/svg"><path d="M1,1H2V2H1zM2,1H3V2H2zM3,1H4V2H3zM4,1H5V2H4zM5,1H6V2H5zM6,1H7V2H6zM7,1H8V2H7zM10,1H11V2H10zM11,1H12V2H11zM12,1H13V2H12zM16,1H17V2H16zM17,1H18V2H17zM20,1H21V2H20zM21,1H22V2H21zM23,1H24V2H23zM24,1H25V2H24zM25,1H26V2H25zM26,1H27V2H26zM27,1H28V2H27zM28,1H29V2H28zM29,1H30V2H29zM1,2H2V3H1zM7,2H8V3H7zM12,2H13V3H12zM23,2H24V3H23zM29,2H30V3H29zM1,3H2V4H1zM3,3H4V4H3zM4,3H5V4H4zM5,3H6V4H5zM7,3H8V4H7zM9,3H10V4H9zM11,3H12V4H11zM12,3H13V4H12zM13,3H14V4H13zM15,3H16V4H15zM17,3H18V4H17zM19,3H20V4H19zM23,3H24V4H23zM25,3H26V4H25zM26,3H27V4H26zM27,3H28V4H27zM29,3H30V4H29zM1,4H2V5H1zM3,4H4V5H3zM4,4H5V5H4zM5,4H6V5H5zM7,4H8V5H7zM9,4H10V5H9zM11,4H12V5H11zM18,4H19V5H18zM21,4H22V5H21zM23,4H24V5H23zM25,4H26V5H25zM26,4H27V5H26zM27,4H28V5H27zM29,4H30V5H29zM1,5H2V6H1zM3,5H4V6H3zM4,5H5V6H4zM5,5H6V6H5zM7,5H8V6H7zM9,5H10V6H9zM10,5H11V6H10zM13,5H14V6H13zM14,5H15V6H14zM15,5H16V6H15zM16,5H17V6H16zM19,5H20V6H19zM20,5H21V6H20zM21,5H22V6H21zM23,5H24V6H23zM25,5H26V6H25zM26,5H27V6H26zM27,5H28V6H27zM29,5H30V6H29zM1,6H2V7H1zM7,6H8V7H7zM9,6H10V7H9zM10,6H11V7H10zM11,6H12V7H11zM12,6H13V7H12zM14,6H15V7H14zM15,6H16V7H15zM16,6H17V7H16zM17,6H18V7H17zM19,6H20V7H19zM21,6H22V7H21zM23,6H24V7H23zM29,6H30V7H29zM1,7H2V8H1zM2,7H3V8H2zM3,7H4V8H3zM4,7H5V8H4zM5,7H6V8H5zM6,7H7V8H6zM7,7H8V8H7zM9,7H10V8H9zM11,7H12V8H11zM13,7H14V8H13zM15,7H16V8H15zM17,7H18V8H17zM19,7H20V8H19zM21,7H22V8H21zM23,7H24V8H23zM24,7H25V8H24zM25,7H26V8H25zM26,7H27V8H26zM27,7H28V8H27zM28,7H29V8H28zM29,7H30V8H29zM9,8H10V9H9zM10,8H11V9H10zM11,8H12V9H11zM14,8H15V9H14zM17,8H18V9H17zM21,8H22V9H21zM1,9H2V10H1zM3,9H4V10H3zM4,9H5V10H4zM5,9H6V10H5zM6,9H7V10H6zM7,9H8V10H7zM11,9H12V10H11zM13,9H14V10H13zM15,9H16V10H15zM18,9H19V10H18zM19,9H20V10H19zM21,9H22V10H21zM23,9H24V10H23zM24,9H25V10H24zM25,9H26V10H25zM26,9H27V10H26zM27,9H28V10H27zM1,10H2V11H1zM2,10H3V11H2zM3,10H4V11H3zM5,10H6V11H5zM6,10H7V11H6zM11,10H12V11H11zM13,10H14V11H13zM18,10H19V11H18zM19,10H20V11H19zM20,10H21V11H20zM21,10H22V11H21zM23,10H24V11H23zM24,10H25V11H24zM25,10H26V11H25zM29,10H30V11H29zM1,11H2V12H1zM3,11H4V12H3zM4,11H5V12H4zM5,11H6V12H5zM6,11H7V12H6zM7,11H8V12H7zM8,11H9V12H8zM10,11H11V12H10zM12,11H13V12H12zM13,11H14V12H13zM16,11H17V12H16zM17,11H18V12H17zM18,11H19V12H18zM21,11H22V12H21zM22,11H23V12H22zM23,11H24V12H23zM5,12H6V13H5zM6,12H7V13H6zM9,12H10V13H9zM10,12H11V13H10zM12,12H13V13H12zM13,12H14V13H13zM15,12H16V13H15zM17,12H18V13H17zM19,12H20V13H19zM20,12H21V13H20zM21,12H22V13H21zM24,12H25V13H24zM26,12H27V13H26zM28,12H29V13H28zM1,13H2V14H1zM2,13H3V14H2zM5,13H6V14H5zM7,13H8V14H7zM8,13H9V14H8zM10,13H11V14H10zM11,13H12V14H11zM13,13H14V14H13zM18,13H19V14H18zM26,13H27V14H26zM27,13H28V14H27zM1,14H2V15H1zM3,14H4V15H3zM6,14H7V15H6zM8,14H9V15H8zM14,14H15V15H14zM15,14H16V15H15zM17,14H18V15H17zM19,14H20V15H19zM20,14H21V15H20zM21,14H22V15H21zM23,14H24V15H23zM24,14H25V15H24zM25,14H26V15H25zM29,14H30V15H29zM1,15H2V16H1zM2,15H3V16H2zM5,15H6V16H5zM7,15H8V16H7zM10,15H11V16H10zM11,15H12V16H11zM12,15H13V16H12zM14,15H15V16H14zM15,15H16V16H15zM16,15H17V16H16zM17,15H18V16H17zM18,15H19V16H18zM22,15H23V16H22zM24,15H25V16H24zM25,15H26V16H25zM26,15H27V16H26zM27,15H28V16H27zM2,16H3V17H2zM4,16H5V17H4zM5,16H6V17H5zM8,16H9V17H8zM9,16H10V17H9zM10,16H11V17H10zM13,16H14V17H13zM14,16H15V17H14zM16,16H17V17H16zM22,16H23V17H22zM25,16H26V17H25zM28,16H29V17H28zM1,17H2V18H1zM2,17H3V18H2zM3,17H4V18H3zM6,17H7V18H6zM7,17H8V18H7zM9,17H10V18H9zM11,17H12V18H11zM13,17H14V18H13zM15,17H16V18H15zM18,17H19V18H18zM21,17H22V18H21zM26,17H27V18H26zM27,17H28V18H27zM1,18H2V19H1zM3,18H4V19H3zM6,18H7V19H6zM9,18H10V19H9zM17,18H18V19H17zM18,18H19V19H18zM19,18H20V19H19zM20,18H21V19H20zM21,18H22V19H21zM23,18H24V19H23zM24,18H25V19H24zM25,18H26V19H25zM27,18H28V19H27zM29,18H30V19H29zM1,19H2V20H1zM3,19H4V20H3zM4,19H5V20H4zM5,19H6V20H5zM6,19H7V20H6zM7,19H8V20H7zM8,19H9V20H8zM9,19H10V20H9zM10,19H11V20H10zM11,19H12V20H11zM13,19H14V20H13zM16,19H17V20H16zM19,19H20V20H19zM21,19H22V20H21zM22,19H23V20H22zM27,19H28V20H27zM1,20H2V21H1zM3,20H4V21H3zM6,20H7V21H6zM8,20H9V21H8zM9,20H10V21H9zM10,20H11V21H10zM11,20H12V21H11zM13,20H14V21H13zM15,20H16V21H15zM17,20H18V21H17zM22,20H23V21H22zM23,20H24V21H23zM24,20H25V21H24zM28,20H29V21H28zM1,21H2V22H1zM3,21H4V22H3zM6,21H7V22H6zM7,21H8V22H7zM9,21H10V22H9zM13,21H14V22H13zM18,21H19V22H18zM21,21H22V22H21zM22,21H23V22H22zM23,21H24V22H23zM24,21H25V22H24zM25,21H26V22H25zM27,21H28V22H27zM28,21H29V22H28zM29,21H30V22H29zM9,22H10V23H9zM10,22H11V23H10zM11,22H12V23H11zM12,22H13V23H12zM14,22H15V23H14zM15,22H16V23H15zM21,22H22V23H21zM25,22H26V23H25zM26,22H27V23H26zM27,22H28V23H27zM28,22H29V23H28zM29,22H30V23H29zM1,23H2V24H1zM2,23H3V24H2zM3,23H4V24H3zM4,23H5V24H4zM5,23H6V24H5zM6,23H7V24H6zM7,23H8V24H7zM10,23H11V24H10zM14,23H15V24H14zM15,23H16V24H15zM16,23H17V24H16zM20,23H21V24H20zM21,23H22V24H21zM23,23H24V24H23zM25,23H26V24H25zM26,23H27V24H26zM27,23H28V24H27zM1,24H2V25H1zM7,24H8V25H7zM9,24H10V25H9zM10,24H11V25H10zM13,24H14V25H13zM14,24H15V25H14zM19,24H20V25H19zM20,24H21V25H20zM21,24H22V25H21zM25,24H26V25H25zM29,24H30V25H29zM1,25H2V26H1zM3,25H4V26H3zM4,25H5V26H4zM5,25H6V26H5zM7,25H8V26H7zM9,25H10V26H9zM10,25H11V26H10zM11,25H12V26H11zM13,25H14V26H13zM15,25H16V26H15zM16,25H17V26H16zM18,25H19V26H18zM21,25H22V26H21zM22,25H23V26H22zM23,25H24V26H23zM24,25H25V26H24zM25,25H26V26H25zM27,25H28V26H27zM28,25H29V26H28zM1,26H2V27H1zM3,26H4V27H3zM4,26H5V27H4zM5,26H6V27H5zM7,26H8V27H7zM9,26H10V27H9zM11,26H12V27H11zM12,26H13V27H12zM17,26H18V27H17zM18,26H19V27H18zM19,26H20V27H19zM26,26H27V27H26zM27,26H28V27H27zM28,26H29V27H28zM29,26H30V27H29zM1,27H2V28H1zM3,27H4V28H3zM4,27H5V28H4zM5,27H6V28H5zM7,27H8V28H7zM9,27H10V28H9zM10,27H11V28H10zM13,27H14V28H13zM16,27H17V28H16zM17,27H18V28H17zM19,27H20V28H19zM20,27H21V28H20zM22,27H23V28H22zM23,27H24V28H23zM24,27H25V28H24zM25,27H26V28H25zM26,27H27V28H26zM27,27H28V28H27zM28,27H29V28H28zM1,28H2V29H1zM7,28H8V29H7zM10,28H11V29H10zM13,28H14V29H13zM14,28H15V29H14zM15,28H16V29H15zM16,28H17V29H16zM17,28H18V29H17zM19,28H20V29H19zM20,28H21V29H20zM21,28H22V29H21zM22,28H23V29H22zM24,28H25V29H24zM25,28H26V29H25zM26,28H27V29H26zM28,28H29V29H28zM1,29H2V30H1zM2,29H3V30H2zM3,29H4V30H3zM4,29H5V30H4zM5,29H6V30H5zM6,29H7V30H6zM7,29H8V30H7zM9,29H10V30H9zM10,29H11V30H10zM13,29H14V30H13zM15,29H16V30H15zM16,29H17V30H16zM17,29H18V30H17zM18,29H19V30H18zM20,29H21V30H20zM25,29H26V30H25zM27,29H28V30H27z" id="qr-path" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg><span>Paper,<br>code, me</span></div>
+    </div>
+  </header>
+
+  <p class="setup">The same trained controller runs both rooms and is never retrained. The right room also runs <b>DARPAN</b>, which adds a small adapter when the building changes.</p>
+
+  <section class="main">
+    <div class="card room" id="roomF">
+      <h2>Controller only</h2>
+      <p class="sub">never changes after training</p>
+      <div class="temp" id="tF">21.0<small>°C</small></div>
+      <span class="pill ok" id="pF">Comfortable</span>
+      <div class="heater">Heater output <span id="hFv"></span><div class="bar"><i id="hF"></i></div></div>
+    </div>
+
+    <div class="card room darpan" id="roomD">
+      <h2>Controller + DARPAN</h2>
+      <p class="sub">learns only from errors the heater can fix</p>
+      <div class="temp" id="tD">21.0<small>°C</small></div>
+      <span class="pill ok" id="pD">Comfortable</span>
+      <div class="status" id="st"><b>DARPAN</b><span id="stText">Nothing to fix. The controller works as trained.</span><div class="progress" id="prog"><i id="progBar"></i></div></div>
+      <div class="heater">Heater output <span id="hDv"></span><div class="bar"><i id="hD"></i></div></div>
+    </div>
+
+    <div class="card chartcard">
+      <h3>Room temperature, last 12 hours</h3>
+      <div class="legend">
+        <span style="--c: #8a8072">Controller only</span>
+        <span style="--c: var(--olive)">Controller + DARPAN</span>
+        <span class="band">20–22 °C target</span>
+      </div>
+      <div class="chartwrap"><canvas id="chart"></canvas></div>
+    </div>
+  </section>
+
+  <section class="controls">
+    <button class="btn" id="bHeat" type="button">Wear out the heater<small>it now gives half the heat</small></button>
+    <button class="btn" id="bWin" type="button">Open the window<small>cold air comes in</small></button>
+    <button class="btn ghost" id="bReset" type="button">Reset</button>
+    <div class="spacer"></div>
+    <div class="facts">
+      <span class="from">Paper</span>
+      <div class="fact"><b>141</b>parameters updated online (full fine-tuning: 387,503)</div>
+      <div class="fact"><b>31.7%</b>of the comfort penalty from drift recovered</div>
+      <div class="fact"><b>96%</b>fewer false adapters than learning from raw error</div>
+    </div>
+  </section>
+</div>
+
+<script>
+/* DARPAN poster demo: one room, two copies (frozen vs frozen + DARPAN),
+   optional third copy that learns from every error (no controllability filter).
+   Same ideas as the paper: frozen predictor F, residual e = x' - F(x, a),
+   controllability score p = share of e that runs through the heater,
+   keep e only when p > c, persistent signature -> create or reuse a small adapter. */
+var DarpanSim = (function () {
+  'use strict';
+  var P = {
+    T_SET: 21, BAND: 1,
+    T_OUT: -2,            // winter night outside
+    K_OUT: 0.018,         // heat loss per 5-min step
+    HEAT: 1.0,            // degC per step at full heater
+    KP: 0.1,              // frozen controller gain
+    G_WEAK: 0.5,          // worn heater delivers half the heat
+    K_WIN: 0.012,         // extra loss with the window open
+    NOISE: 0.01,
+    H: 8, Z_MIN: 0.06, K_CREATE: 16, C_FILTER: 0.5, OFF_AFTER: 3,
+    ETA: 0.18, TH_MAX: 2.0
+  };
+  var clip = function (v, lo, hi) { return Math.max(lo, Math.min(hi, v)); };
+
+  function rng(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function gauss(r) {
+    var u = 0, v = 0;
+    while (u === 0) u = r();
+    while (v === 0) v = r();
+    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+  }
+
+  // frozen pretrained controller: feed-forward for the outside temperature + proportional feedback
+  function policy(T) {
+    var ff = (P.K_OUT * (P.T_SET - P.T_OUT)) / P.HEAT;
+    return clip(ff + P.KP * (P.T_SET - T), 0, 1);
+  }
+  // frozen one-step predictor (the building as it was during training)
+  function predict(T, a) { return T + P.K_OUT * (P.T_OUT - T) + P.HEAT * a; }
+  // the real building
+  function plant(T, a, g, win, nz) {
+    return T + P.K_OUT * (P.T_OUT - T) + P.HEAT * g * a - (win ? P.K_WIN * (T - P.T_OUT) : 0) + nz;
+  }
+
+  function newLearner() {
+    return { T: P.T_SET, lib: [], sel: -1, hist: [], pending: 0, status: 'quiet', lastEvent: null, a: policy(P.T_SET) };
+  }
+
+  function create(seed) {
+    return {
+      t: 0, r: rng(seed || 11), weak: false, win: false,
+      frozen: { T: P.T_SET, a: policy(P.T_SET) },
+      darpan: newLearner(),
+      trace: []
+    };
+  }
+
+  function stepLearner(L, g, win, nz) {
+    var ab = policy(L.T);                                  // frozen controller's action
+    var th = L.sel >= 0 ? L.lib[L.sel].th : 0;
+    var a = clip(ab * (1 + th), 0, 1);                     // + adapter
+    var T1 = plant(L.T, a, g, win, nz);
+    var r = T1 - predict(L.T, ab);                         // residual vs. the frozen predictor (paper: e = x' - F(x, a_base))
+    // counterfactual split: the part of r that runs through the heater vs. everything else
+    var cAct = P.HEAT * (g * a - ab);
+    var cExt = r - cAct;
+    var p = Math.abs(cAct) / (Math.abs(cAct) + Math.abs(cExt) + 0.01);
+    L.T = T1; L.a = a; L.p = p; L.keep = p > P.C_FILTER ? 1 : 0;
+    if (!L.keep) {                                         // not the heater's fault: ignore it
+      if (L.status === 'noticing') L.status = L.sel >= 0 ? 'using' : 'quiet';
+      L.pending = 0;
+      return null;
+    }
+    L.hist.push(r);
+    if (L.hist.length > P.H) L.hist.shift();
+    var z = L.hist.reduce(function (s, v) { return s + v; }, 0) / L.hist.length;
+    var recent = L.hist.slice(-3).reduce(function (s, v) { return s + v; }, 0) / Math.min(3, L.hist.length);
+    L.z = z;
+    var ev = null;
+
+    // the active adapter now pushes the wrong way (heater repaired): switch it off
+    if (L.sel >= 0 && Math.sign(recent) !== Math.sign(L.lib[L.sel].z) && Math.abs(recent) > P.Z_MIN) {
+      L.sel = -1; L.hist = []; L.pending = 0; L.status = 'quiet'; L.lastEvent = 'off';
+      return 'off';
+    }
+    if (Math.abs(z) < P.Z_MIN) {
+      L.pending = 0;
+      L.status = L.sel >= 0 ? 'using' : 'quiet';
+    } else {
+      var match = -1;
+      for (var i = 0; i < L.lib.length; i++) if (Math.sign(L.lib[i].z) === Math.sign(z)) match = i;
+      if (match >= 0) {
+        if (L.sel !== match) { L.sel = match; L.lib[match].uses += 1; ev = 'reuse'; }
+        L.pending = 0; L.status = 'using';
+      } else if (L.sel < 0) {
+        L.pending += 1; L.status = 'noticing';
+        if (L.pending >= P.K_CREATE) {
+          L.lib.push({ z: z, th: 0, uses: 1 });
+          L.sel = L.lib.length - 1; L.pending = 0; ev = 'create'; L.status = 'using';
+        }
+      }
+    }
+    // train the active adapter on the kept residual: make the room respond the way F expects
+    if (L.sel >= 0 && ab > 0.02) {
+      var ad = L.lib[L.sel];
+      ad.th = clip(ad.th - P.ETA * r / (P.HEAT * ab), -0.9, P.TH_MAX);
+    }
+    if (ev) L.lastEvent = ev;
+    return ev;
+  }
+
+  function step(s) {
+    var g = s.weak ? P.G_WEAK : 1;
+    var nz = P.NOISE * gauss(s.r);
+    var af = policy(s.frozen.T);
+    s.frozen.T = plant(s.frozen.T, af, g, s.win, nz);
+    s.frozen.a = af;
+    var evD = stepLearner(s.darpan, g, s.win, nz);
+    s.t += 1;
+    s.trace.push({ t: s.t, f: s.frozen.T, d: s.darpan.T, weak: s.weak, win: s.win, evD: evD });
+    if (s.trace.length > 2000) s.trace.shift();
+    return s;
+  }
+
+  return { P: P, create: create, step: step, policy: policy };
+})();
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var P = DarpanSim.P;
+  var STEPS_PER_SEC = 9, WINDOW = 144;
+  var s, acc = 0, last = 0, paused = false, msg = null;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var el = {
+    tF: $('tF'), tD: $('tD'), pF: $('pF'), pD: $('pD'), hF: $('hF'), hD: $('hD'), hFv: $('hFv'), hDv: $('hDv'),
+    st: $('st'), stText: $('stText'), prog: $('prog'), progBar: $('progBar'),
+    bHeat: $('bHeat'), bWin: $('bWin'), bReset: $('bReset'), canvas: $('chart')
+  };
+
+  function reset() {
+    s = DarpanSim.create(11);
+    for (var i = 0; i < WINDOW; i++) DarpanSim.step(s);   // start with a calm 12 hours on the chart
+    msg = null; syncButtons(); render();
+  }
+
+  function syncButtons() {
+    el.bHeat.classList.toggle('on', s.weak);
+    el.bHeat.innerHTML = s.weak ? 'Repair the heater<small>back to full power</small>' : 'Wear out the heater<small>it now gives half the heat</small>';
+    el.bWin.classList.toggle('on', s.win);
+    el.bWin.innerHTML = s.win ? 'Close the window<small>back to normal</small>' : 'Open the window<small>cold air comes in</small>';
+  }
+
+  function comfort(T, tEl, pEl) {
+    tEl.firstChild.nodeValue = T.toFixed(1);
+    var cls = T < P.T_SET - P.BAND ? 'cold' : T > P.T_SET + P.BAND ? 'warm' : 'ok';
+    pEl.className = 'pill ' + cls;
+    pEl.textContent = cls === 'ok' ? 'Comfortable' : cls === 'cold' ? 'Too cold' : 'Too warm';
+    tEl.style.color = cls === 'ok' ? 'var(--ink)' : cls === 'cold' ? 'var(--cold)' : 'var(--warm)';
+  }
+
+  function say(text, warn, progress) {
+    el.stText.textContent = text;
+    el.st.classList.toggle('warn', !!warn);
+    el.prog.style.display = progress == null ? 'none' : 'block';
+    if (progress != null) el.progBar.style.width = Math.round(progress * 100) + '%';
+  }
+
+  function status() {
+    var L = s.darpan;
+    if (msg && s.t < msg.until) return say(msg.text, false, null);
+    if (L.status === 'noticing') return say('The heater is giving less heat than expected. Learning an adapter…', true, L.pending / P.K_CREATE);
+    if (s.win && !L.keep) return say('Cold air from the window. That isn’t the heater’s fault, so DARPAN doesn’t learn from it.', true, null);
+    if (L.sel >= 0) {
+      var boost = 1 + L.lib[L.sel].th;
+      return say('Adapter #' + (L.sel + 1) + ' is on: heater command ×' + boost.toFixed(1) + '. The controller itself hasn’t changed.', false, null);
+    }
+    if (L.lib.length) return say('Nothing to fix. ' + L.lib.length + ' saved adapter' + (L.lib.length > 1 ? 's' : '') + ', ready if the problem comes back.', false, null);
+    return say('Nothing to fix. The controller works as trained.', false, null);
+  }
+
+  function onEvent(ev) {
+    var L = s.darpan;
+    if (ev === 'create') msg = { text: 'Learned adapter #' + L.lib.length + ' from the heater error. Using it now.', until: s.t + 14 };
+    if (ev === 'reuse') msg = { text: 'Seen this before. Reusing adapter #' + (L.sel + 1) + ', no relearning.', until: s.t + 22 };
+    if (ev === 'off') msg = { text: 'The heater works again, so DARPAN switches the adapter off.', until: s.t + 18 };
+  }
+
+  // ---------- chart ----------
+  var ctx = el.canvas.getContext('2d'), W = 0, H = 0, dpr = 1;
+  function resize() {
+    var r = el.canvas.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = r.width; H = r.height;
+    el.canvas.width = Math.round(W * dpr); el.canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    render();
+  }
+  var YMIN = 16.5, YMAX = 24;
+  function draw() {
+    if (!W) return;
+    var tr = s.trace.slice(-WINDOW);
+    var L = 34, R = 8, T = 8, B = 22, pw = W - L - R, ph = H - T - B;
+    var x = function (i) { return L + (i / (WINDOW - 1)) * pw; };
+    var y = function (v) { return T + (1 - (v - YMIN) / (YMAX - YMIN)) * ph; };
+    ctx.clearRect(0, 0, W, H);
+    ctx.font = '12px -apple-system, Segoe UI, Roboto, sans-serif';
+
+    // event shading
+    var shade = function (key, color, label) {
+      var start = -1;
+      for (var i = 0; i <= tr.length; i++) {
+        var on = i < tr.length && tr[i][key];
+        if (on && start < 0) start = i;
+        if (!on && start >= 0) {
+          ctx.fillStyle = color; ctx.fillRect(x(start), T, x(i - 1) - x(start) + 1, ph);
+          ctx.fillStyle = '#6b6153'; ctx.fillText(label, Math.min(x(start) + 6, L + pw - ctx.measureText(label).width - 4), T + 14);
+          start = -1;
+        }
+      }
+    };
+    shade('weak', 'rgba(185, 87, 58, 0.10)', 'heater worn');
+    shade('win', 'rgba(63, 111, 158, 0.12)', 'window open');
+
+    // target band
+    ctx.fillStyle = 'rgba(92, 107, 48, 0.13)';
+    ctx.fillRect(L, y(P.T_SET + P.BAND), pw, y(P.T_SET - P.BAND) - y(P.T_SET + P.BAND));
+
+    // y axis
+    ctx.fillStyle = '#6b6153'; ctx.strokeStyle = 'rgba(43, 38, 32, 0.10)'; ctx.lineWidth = 1;
+    for (var v = 17; v <= 23; v += 2) {
+      ctx.beginPath(); ctx.moveTo(L, y(v)); ctx.lineTo(L + pw, y(v)); ctx.stroke();
+      ctx.fillText(v + '°', 4, y(v) + 4);
+    }
+    ctx.fillText('12 h ago', L, H - 4);
+    var nowW = ctx.measureText('now').width;
+    ctx.fillText('now', L + pw - nowW, H - 4);
+
+    // lines
+    var line = function (key, color, width) {
+      ctx.beginPath();
+      for (var i = 0; i < tr.length; i++) {
+        var px = x(i), py = y(Math.max(YMIN, Math.min(YMAX, tr[i][key])));
+        if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py);
+      }
+      ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineJoin = 'round'; ctx.stroke();
+    };
+    line('f', '#8a8072', 3);
+    line('d', '#5c6b30', 3.5);
+    // end dots
+    var lastPt = tr[tr.length - 1];
+    [['f', '#8a8072'], ['d', '#5c6b30']].forEach(function (k) {
+      ctx.beginPath(); ctx.arc(x(tr.length - 1), y(Math.max(YMIN, Math.min(YMAX, lastPt[k[0]]))), 5, 0, 7);
+      ctx.fillStyle = k[1]; ctx.fill();
+    });
+  }
+
+  function render() {
+    comfort(s.frozen.T, el.tF, el.pF);
+    comfort(s.darpan.T, el.tD, el.pD);
+    el.hF.style.width = Math.round(s.frozen.a * 100) + '%';
+    el.hD.style.width = Math.round(s.darpan.a * 100) + '%';
+    el.hFv.textContent = Math.round(s.frozen.a * 100) + '%';
+    el.hDv.textContent = Math.round(s.darpan.a * 100) + '%';
+    status();
+    draw();
+  }
+
+  function frame(ts) {
+    if (!last) last = ts;
+    var dt = Math.min(0.25, (ts - last) / 1000); last = ts;
+    if (!paused) {
+      acc += dt * STEPS_PER_SEC;
+      var changed = false;
+      while (acc >= 1) {
+        acc -= 1; DarpanSim.step(s); changed = true;
+        var ev = s.trace[s.trace.length - 1].evD; if (ev) onEvent(ev);
+      }
+      if (changed) render();
+    }
+    requestAnimationFrame(frame);
+  }
+
+  el.bHeat.addEventListener('click', function () { s.weak = !s.weak; msg = null; syncButtons(); render(); });
+  el.bWin.addEventListener('click', function () { s.win = !s.win; msg = null; syncButtons(); render(); });
+  el.bReset.addEventListener('click', reset);
+  document.addEventListener('keydown', function (e) {
+    if (e.target && e.target.tagName === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) return;
+    var k = e.key.toLowerCase();
+    if (k === 'h') el.bHeat.click();
+    else if (k === 'w') el.bWin.click();
+    else if (k === 'r') reset();
+    else if (k === ' ') { paused = !paused; e.preventDefault(); }
+  });
+  document.addEventListener('visibilitychange', function () { last = 0; });
+  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(el.canvas); else window.addEventListener('resize', resize);
+
+  reset(); resize(); requestAnimationFrame(frame);
+  // keep working without Wi-Fi after the first visit (only when served from the website)
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
+})();
+</script>
+</body>
+</html>
