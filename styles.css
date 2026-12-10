@@ -888,9 +888,6 @@ button { font: inherit; color: inherit; }
     border: var(--border); box-shadow: 3px 3px 0 var(--mustard);
   }
   .mc-hi { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 1.22rem; line-height: 1.15; }
-  .mc-qr { display: none; }
-  body.from-qr .mc-qr { display: inline; }
-  body.from-qr .mc-default { display: none; }
   .mc-sub { margin: 5px 0 0; font-size: .88rem; color: var(--ink-2); line-height: 1.3; }
   .mc-linkedin {
     display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px;
@@ -901,15 +898,13 @@ button { font: inherit; color: inherit; }
   }
   .mc-linkedin .li-ico { width: 22px; height: 22px; }
   .mc-linkedin:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); background: var(--li-dark); }
-  .mc-arrow { transition: transform .2s var(--ease); }
   .mc-linkedin::after {
     content: ""; position: absolute; inset: 0; transform: translateX(-120%);
     background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .28) 50%, transparent 70%);
     animation: li-shine 3.2s 1s infinite;
   }
   @keyframes li-shine { 0%, 55% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
-  .mc-note { margin: 8px 0 0; text-align: center; font-size: .78rem; color: var(--ink-2); }
-  .mc-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .mc-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
   .mc-links a {
     display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 4px;
     border: 2px solid var(--ink); border-radius: 12px; background: var(--cream);
