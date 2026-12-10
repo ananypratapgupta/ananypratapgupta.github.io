@@ -26,7 +26,7 @@
   .app {
     min-height: 100dvh; display: grid; gap: 12px; padding: 14px 22px 16px;
     padding-left: max(24px, env(safe-area-inset-left)); padding-right: max(24px, env(safe-area-inset-right));
-    grid-template-rows: auto auto 1fr auto; max-width: 1400px; margin: 0 auto;
+    grid-template-rows: auto auto 1fr auto auto; max-width: 1400px; margin: 0 auto;
   }
   header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
   .hright { display: flex; align-items: center; gap: 14px; text-align: right; }
@@ -97,6 +97,40 @@
     .card { padding: 14px 14px; }
     .status { font-size: .92rem; }
   }
+  /* adapter library */
+  .lib { display: flex; align-items: stretch; gap: 10px; min-height: 74px; }
+  .lib-head { display: flex; flex-direction: column; justify-content: center; min-width: 96px; }
+  .lib-head b { font-size: .95rem; }
+  .lib-head span { font-size: .76rem; color: var(--muted); line-height: 1.2; }
+  .slots { display: flex; gap: 10px; flex: 1; min-width: 0; }
+  .slot {
+    flex: 1 1 0; min-width: 0; max-width: 230px; border-radius: 14px; padding: 8px 12px; position: relative; overflow: hidden;
+    border: 2px dashed var(--line); color: var(--muted); font-size: .8rem; display: flex; flex-direction: column; justify-content: center;
+  }
+  .slot.empty { opacity: .7; }
+  .slot.forming { border-color: var(--olive); color: var(--ink-2); background: #f1f1e4; }
+  .slot.forming .fbar { height: 6px; border-radius: 4px; background: #dcdcc6; margin-top: 6px; overflow: hidden; }
+  .slot.forming .fbar i { display: block; height: 100%; width: 0; background: var(--olive); transition: width .12s linear; }
+  .slot.forming::after {
+    content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(92,107,48,.12) 50%, transparent 70%);
+    animation: sweep 1.3s linear infinite;
+  }
+  @keyframes sweep { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+  .ad { border: 2px solid var(--ink); background: var(--paper); color: var(--ink); animation: pop .45s cubic-bezier(.2, 1.4, .4, 1) both; }
+  .ad .top { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: .9rem; }
+  .ad .tag { margin-left: auto; font-size: .68rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; background: #ece3d3; color: var(--muted); }
+  .ad .what { font-size: .78rem; color: var(--ink-2); margin-top: 1px; }
+  .ad .corr { font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .ad.on { border-color: var(--olive); background: #f3f5e6; box-shadow: 0 0 0 3px rgba(92,107,48,.18); }
+  .ad.on .tag { background: var(--olive); color: #fff; }
+  .ad.on .top::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--olive); animation: beat 1.4s ease-in-out infinite; }
+  .ad.flash { animation: flash .9s ease-out; }
+  @keyframes pop { from { transform: scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes beat { 0%, 100% { box-shadow: 0 0 0 0 rgba(92,107,48,.5); } 50% { box-shadow: 0 0 0 6px rgba(92,107,48,0); } }
+  @keyframes flash { 0% { box-shadow: 0 0 0 0 rgba(216,163,63,.9); } 100% { box-shadow: 0 0 0 14px rgba(216,163,63,0); } }
+  @media (prefers-reduced-motion: reduce) { .slot.forming::after, .ad, .ad.on .top::before, .ad.flash { animation: none; } }
+  @media (max-width: 1100px) { .facts { display: none; } }
+
   @media (max-width: 899px) {
     .main { grid-template-columns: 1fr 1fr; }
     .chartcard { grid-column: 1 / -1; }
@@ -150,17 +184,22 @@
     </div>
   </section>
 
-  <section class="controls">
-    <button class="btn" id="bHeat" type="button">Wear out the heater<small>it now gives half the heat</small></button>
-    <button class="btn" id="bWin" type="button">Open the window<small>cold air comes in</small></button>
-    <button class="btn ghost" id="bReset" type="button">Reset</button>
-    <div class="spacer"></div>
+  <section class="lib" aria-live="polite">
+    <div class="lib-head"><b>Adapter library</b><span>built by DARPAN<br>while it runs</span></div>
+    <div class="slots" id="slots"></div>
     <div class="facts">
       <span class="from">Paper</span>
       <div class="fact"><b>141</b>parameters updated online (full fine-tuning: 387,503)</div>
       <div class="fact"><b>31.7%</b>of the comfort penalty from drift recovered</div>
       <div class="fact"><b>96%</b>fewer false adapters than learning from raw error</div>
     </div>
+  </section>
+
+  <section class="controls">
+    <button class="btn" id="bHeat" type="button">Wear out the heater<small>it now gives half the heat</small></button>
+    <button class="btn" id="bValve" type="button">Valve sticks open<small>heat leaks in even when off</small></button>
+    <button class="btn" id="bWin" type="button">Open the window<small>cold air comes in</small></button>
+    <button class="btn ghost" id="bReset" type="button">Reset</button>
   </section>
 </div>
 
@@ -180,9 +219,10 @@ var DarpanSim = (function () {
     KP: 0.1,              // frozen controller gain
     G_WEAK: 0.5,          // worn heater delivers half the heat
     K_WIN: 0.012,         // extra loss with the window open
+    LEAK: 0.25,           // stuck-open valve: heat that flows even with the heater off
     NOISE: 0.01,
     H: 8, Z_MIN: 0.06, K_CREATE: 16, C_FILTER: 0.5, OFF_AFTER: 3,
-    ETA: 0.18, TH_MAX: 2.0
+    ETA: 0.5, M_MAX: 3
   };
   var clip = function (v, lo, hi) { return Math.max(lo, Math.min(hi, v)); };
 
@@ -211,8 +251,8 @@ var DarpanSim = (function () {
   // frozen one-step predictor (the building as it was during training)
   function predict(T, a) { return T + P.K_OUT * (P.T_OUT - T) + P.HEAT * a; }
   // the real building
-  function plant(T, a, g, win, nz) {
-    return T + P.K_OUT * (P.T_OUT - T) + P.HEAT * g * a - (win ? P.K_WIN * (T - P.T_OUT) : 0) + nz;
+  function plant(T, a, g, win, nz, leak) {
+    return T + P.K_OUT * (P.T_OUT - T) + P.HEAT * (g * a + (leak || 0)) - (win ? P.K_WIN * (T - P.T_OUT) : 0) + nz;
   }
 
   function newLearner() {
@@ -221,24 +261,27 @@ var DarpanSim = (function () {
 
   function create(seed) {
     return {
-      t: 0, r: rng(seed || 11), weak: false, win: false,
+      t: 0, r: rng(seed || 11), weak: false, win: false, stuck: false,
       frozen: { T: P.T_SET, a: policy(P.T_SET) },
       darpan: newLearner(),
       trace: []
     };
   }
 
-  function stepLearner(L, g, win, nz) {
+  // adapter: a tiny function of the base action, da = w0 * a_base + w1 (2 numbers here; 142 in the paper)
+  function adapterDa(ad, ab) { return ad.w[0] * ab + ad.w[1]; }
+
+  function stepLearner(L, g, win, nz, leak) {
     var ab = policy(L.T);                                  // frozen controller's action
-    var th = L.sel >= 0 ? L.lib[L.sel].th : 0;
-    var a = clip(ab * (1 + th), 0, 1);                     // + adapter
-    var T1 = plant(L.T, a, g, win, nz);
+    var da = L.sel >= 0 ? adapterDa(L.lib[L.sel], ab) : 0;
+    var a = clip(ab + da, 0, 1);                           // + adapter correction
+    var T1 = plant(L.T, a, g, win, nz, leak);
     var r = T1 - predict(L.T, ab);                         // residual vs. the frozen predictor (paper: e = x' - F(x, a_base))
     // counterfactual split: the part of r that runs through the heater vs. everything else
-    var cAct = P.HEAT * (g * a - ab);
+    var cAct = P.HEAT * (g * a + leak - ab);
     var cExt = r - cAct;
     var p = Math.abs(cAct) / (Math.abs(cAct) + Math.abs(cExt) + 0.01);
-    L.T = T1; L.a = a; L.p = p; L.keep = p > P.C_FILTER ? 1 : 0;
+    L.T = T1; L.a = a; L.ab = ab; L.da = a - ab; L.p = p; L.keep = p > P.C_FILTER ? 1 : 0;
     if (!L.keep) {                                         // not the heater's fault: ignore it
       if (L.status === 'noticing') L.status = L.sel >= 0 ? 'using' : 'quiet';
       L.pending = 0;
@@ -251,9 +294,11 @@ var DarpanSim = (function () {
     L.z = z;
     var ev = null;
 
-    // the active adapter now pushes the wrong way (heater repaired): switch it off
-    if (L.sel >= 0 && Math.sign(recent) !== Math.sign(L.lib[L.sel].z) && Math.abs(recent) > P.Z_MIN) {
-      L.sel = -1; L.hist = []; L.pending = 0; L.status = 'quiet'; L.lastEvent = 'off';
+    // the active adapter now pushes the wrong way (fault gone): switch it off
+    var against = L.sel >= 0 && Math.sign(recent) !== Math.sign(L.lib[L.sel].z) && Math.abs(recent) > P.Z_MIN;
+    L.opp = against && Math.abs(recent) > 2 * P.Z_MIN ? (L.opp || 0) + 1 : 0;
+    if (L.opp >= 2) {
+      L.sel = -1; L.hist = []; L.pending = 0; L.opp = 0; L.status = 'quiet'; L.lastEvent = 'off';
       return 'off';
     }
     if (Math.abs(z) < P.Z_MIN) {
@@ -265,18 +310,24 @@ var DarpanSim = (function () {
       if (match >= 0) {
         if (L.sel !== match) { L.sel = match; L.lib[match].uses += 1; ev = 'reuse'; }
         L.pending = 0; L.status = 'using';
-      } else if (L.sel < 0) {
-        L.pending += 1; L.status = 'noticing';
+      } else if (L.sel < 0 && L.lib.length < P.M_MAX) {
+        L.pending += 1; L.status = 'noticing'; L.pendingSign = Math.sign(z);
         if (L.pending >= P.K_CREATE) {
-          L.lib.push({ z: z, th: 0, uses: 1 });
+          L.lib.push({ z: z, w: [0, 0], uses: 1, steps: 0 });
           L.sel = L.lib.length - 1; L.pending = 0; ev = 'create'; L.status = 'using';
         }
       }
     }
     // train the active adapter on the kept residual: make the room respond the way F expects
-    if (L.sel >= 0 && ab > 0.02) {
+    var againstNow = L.sel >= 0 && Math.sign(r) !== Math.sign(L.lib[L.sel].z) && Math.abs(r) > 2 * P.Z_MIN;
+    if (L.sel >= 0 && !againstNow && !(against && Math.abs(recent) > 2 * P.Z_MIN)) {                          // never train an adapter on a pattern that isn't its own
       var ad = L.lib[L.sel];
-      ad.th = clip(ad.th - P.ETA * r / (P.HEAT * ab), -0.9, P.TH_MAX);
+      var phi = [ab, 1];
+      var nn = P.HEAT * (phi[0] * phi[0] + phi[1] * phi[1]) + 1e-6;
+      ad.w[0] -= P.ETA * r * phi[0] / nn;
+      ad.w[1] -= P.ETA * r * phi[1] / nn;
+      ad.steps += 1;
+      ad.da = adapterDa(ad, ab);
     }
     if (ev) L.lastEvent = ev;
     return ev;
@@ -284,13 +335,15 @@ var DarpanSim = (function () {
 
   function step(s) {
     var g = s.weak ? P.G_WEAK : 1;
+    var leak = s.stuck ? P.LEAK : 0;
     var nz = P.NOISE * gauss(s.r);
     var af = policy(s.frozen.T);
-    s.frozen.T = plant(s.frozen.T, af, g, s.win, nz);
+    s.frozen.T = plant(s.frozen.T, af, g, s.win, nz, leak);
     s.frozen.a = af;
-    var evD = stepLearner(s.darpan, g, s.win, nz);
+    var evD = stepLearner(s.darpan, g, s.win, nz, leak);
+    s.darpan.lib.forEach(function (ad) { ad.age = (ad.age || 0) + 1; });
     s.t += 1;
-    s.trace.push({ t: s.t, f: s.frozen.T, d: s.darpan.T, weak: s.weak, win: s.win, evD: evD });
+    s.trace.push({ t: s.t, f: s.frozen.T, d: s.darpan.T, weak: s.weak, win: s.win, stuck: s.stuck, evD: evD });
     if (s.trace.length > 2000) s.trace.shift();
     return s;
   }
@@ -310,11 +363,11 @@ var DarpanSim = (function () {
   var el = {
     tF: $('tF'), tD: $('tD'), pF: $('pF'), pD: $('pD'), hF: $('hF'), hD: $('hD'), hFv: $('hFv'), hDv: $('hDv'),
     st: $('st'), stText: $('stText'), prog: $('prog'), progBar: $('progBar'),
-    bHeat: $('bHeat'), bWin: $('bWin'), bReset: $('bReset'), canvas: $('chart')
+    bHeat: $('bHeat'), bValve: $('bValve'), bWin: $('bWin'), slots: $('slots'), bReset: $('bReset'), canvas: $('chart')
   };
 
   function reset() {
-    s = DarpanSim.create(11);
+    s = DarpanSim.create(11); flashUntil = {}; libKey = '';
     for (var i = 0; i < WINDOW; i++) DarpanSim.step(s);   // start with a calm 12 hours on the chart
     msg = null; syncButtons(); render();
   }
@@ -322,6 +375,8 @@ var DarpanSim = (function () {
   function syncButtons() {
     el.bHeat.classList.toggle('on', s.weak);
     el.bHeat.innerHTML = s.weak ? 'Repair the heater<small>back to full power</small>' : 'Wear out the heater<small>it now gives half the heat</small>';
+    el.bValve.classList.toggle('on', s.stuck);
+    el.bValve.innerHTML = s.stuck ? 'Fix the valve<small>back to normal</small>' : 'Valve sticks open<small>heat leaks in even when off</small>';
     el.bWin.classList.toggle('on', s.win);
     el.bWin.innerHTML = s.win ? 'Close the window<small>back to normal</small>' : 'Open the window<small>cold air comes in</small>';
   }
@@ -344,11 +399,11 @@ var DarpanSim = (function () {
   function status() {
     var L = s.darpan;
     if (msg && s.t < msg.until) return say(msg.text, false, null);
-    if (L.status === 'noticing') return say('The heater is giving less heat than expected. Learning an adapter…', true, L.pending / P.K_CREATE);
+    if (L.status === 'noticing') return say(L.pendingSign > 0 ? 'The heater is putting in more heat than expected. Learning a new adapter…' : 'The heater is giving less heat than expected. Learning a new adapter…', true, L.pending / P.K_CREATE);
     if (s.win && !L.keep) return say('Cold air from the window. That isn’t the heater’s fault, so DARPAN doesn’t learn from it.', true, null);
     if (L.sel >= 0) {
-      var boost = 1 + L.lib[L.sel].th;
-      return say('Adapter #' + (L.sel + 1) + ' is on: heater command ×' + boost.toFixed(1) + '. The controller itself hasn’t changed.', false, null);
+      var d = Math.round(L.lib[L.sel].da * 100);
+      return say('Adapter #' + (L.sel + 1) + ' is on: it ' + (d >= 0 ? 'adds ' : 'cuts ') + Math.abs(d) + '% heater power. The controller itself hasn’t changed.', false, null);
     }
     if (L.lib.length) return say('Nothing to fix. ' + L.lib.length + ' saved adapter' + (L.lib.length > 1 ? 's' : '') + ', ready if the problem comes back.', false, null);
     return say('Nothing to fix. The controller works as trained.', false, null);
@@ -356,9 +411,46 @@ var DarpanSim = (function () {
 
   function onEvent(ev) {
     var L = s.darpan;
-    if (ev === 'create') msg = { text: 'Learned adapter #' + L.lib.length + ' from the heater error. Using it now.', until: s.t + 14 };
+    if (ev === 'create') msg = { text: 'Learned adapter #' + L.lib.length + ' for this new problem. Using it now.', until: s.t + 14 };
+    if (ev === 'reuse') flashUntil[L.sel] = s.t + 9;
     if (ev === 'reuse') msg = { text: 'Seen this before. Reusing adapter #' + (L.sel + 1) + ', no relearning.', until: s.t + 22 };
-    if (ev === 'off') msg = { text: 'The heater works again, so DARPAN switches the adapter off.', until: s.t + 18 };
+    if (ev === 'off') msg = { text: 'The heater works normally again, so DARPAN switches the adapter off.', until: s.t + 18 };
+  }
+
+  // ---------- adapter library ----------
+  var flashUntil = {}, libKey = '';
+  function renderLib() {
+    var L = s.darpan, html = '', n = P.M_MAX;
+    for (var i = 0; i < n; i++) {
+      var ad = L.lib[i];
+      if (ad) {
+        var on = L.sel === i, d = Math.round(ad.da * 100);
+        var learning = on && (ad.age || 0) < 36;
+        html += '<div class="slot ad' + (on ? ' on' : '') + (flashUntil[i] > s.t ? ' flash' : '') + '" data-i="' + i + '">' +
+          '<div class="top">#' + (i + 1) + '<span class="tag">' + (learning ? 'learning' : on ? 'on' : 'saved') + '</span></div>' +
+          '<div class="what">' + (ad.z < 0 ? 'room colder than expected' : 'room warmer than expected') + '</div>' +
+          '<div class="corr">' + (d >= 0 ? '+' : '−') + Math.abs(d) + '% heater</div></div>';
+      } else if (i === L.lib.length && L.status === 'noticing') {
+        html += '<div class="slot forming"><b>New adapter</b>watching the heater error<div class="fbar"><i style="width:' + Math.round(100 * L.pending / P.K_CREATE) + '%"></i></div></div>';
+      } else {
+        html += '<div class="slot empty">empty slot</div>';
+      }
+    }
+    // rebuild only the parts that changed so the pop-in animation plays once
+    var key = L.lib.length + '|' + L.sel + '|' + (L.status === 'noticing') + '|' + Object.keys(flashUntil).filter(function (k) { return flashUntil[k] > s.t; }).join(',');
+    if (key !== libKey) { el.slots.innerHTML = html; libKey = key; return; }
+    // same structure: update the numbers and progress in place
+    var cards = el.slots.children;
+    for (var j = 0; j < cards.length; j++) {
+      var c = cards[j], a = L.lib[j];
+      if (a && c.classList.contains('ad')) {
+        var dd = Math.round(a.da * 100);
+        c.querySelector('.corr').textContent = (dd >= 0 ? '+' : '−') + Math.abs(dd) + '% heater';
+        c.querySelector('.tag').textContent = (L.sel === j && (a.age || 0) < 36) ? 'learning' : (L.sel === j ? 'on' : 'saved');
+      } else if (c.classList.contains('forming')) {
+        c.querySelector('.fbar i').style.width = Math.round(100 * L.pending / P.K_CREATE) + '%';
+      }
+    }
   }
 
   // ---------- chart ----------
@@ -389,13 +481,15 @@ var DarpanSim = (function () {
         if (on && start < 0) start = i;
         if (!on && start >= 0) {
           ctx.fillStyle = color; ctx.fillRect(x(start), T, x(i - 1) - x(start) + 1, ph);
-          ctx.fillStyle = '#6b6153'; ctx.fillText(label, Math.min(x(start) + 6, L + pw - ctx.measureText(label).width - 4), T + 14);
+          var tw = ctx.measureText(label).width, wspan = x(i - 1) - x(start);
+          if (wspan > tw + 12 || i === tr.length) { ctx.fillStyle = '#6b6153'; ctx.fillText(label, Math.min(x(start) + 6, L + pw - tw - 4), T + 14); }
           start = -1;
         }
       }
     };
     shade('weak', 'rgba(185, 87, 58, 0.10)', 'heater worn');
     shade('win', 'rgba(63, 111, 158, 0.12)', 'window open');
+    shade('stuck', 'rgba(216, 163, 63, 0.16)', 'valve stuck');
 
     // target band
     ctx.fillStyle = 'rgba(92, 107, 48, 0.13)';
@@ -438,6 +532,7 @@ var DarpanSim = (function () {
     el.hFv.textContent = Math.round(s.frozen.a * 100) + '%';
     el.hDv.textContent = Math.round(s.darpan.a * 100) + '%';
     status();
+    renderLib();
     draw();
   }
 
@@ -458,12 +553,14 @@ var DarpanSim = (function () {
 
   el.bHeat.addEventListener('click', function () { s.weak = !s.weak; msg = null; syncButtons(); render(); });
   el.bWin.addEventListener('click', function () { s.win = !s.win; msg = null; syncButtons(); render(); });
+  el.bValve.addEventListener('click', function () { s.stuck = !s.stuck; msg = null; syncButtons(); render(); });
   el.bReset.addEventListener('click', reset);
   document.addEventListener('keydown', function (e) {
     if (e.target && e.target.tagName === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) return;
     var k = e.key.toLowerCase();
     if (k === 'h') el.bHeat.click();
     else if (k === 'w') el.bWin.click();
+    else if (k === 'v') el.bValve.click();
     else if (k === 'r') reset();
     else if (k === ' ') { paused = !paused; e.preventDefault(); }
   });
