@@ -1,5 +1,5 @@
 // Offline copy of the DARPAN poster demo: always try the network first, fall back to the saved copy.
-var CACHE = 'darpan-demo-v2';
+var CACHE = 'darpan-demo-v7';
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(['./', './index.html']); }));
   self.skipWaiting();
