@@ -256,13 +256,9 @@
   </section>
 
   <section class="controls">
-    <div class="group"><span class="glabel">Heater problems · <b>DARPAN learns</b></span><div class="gb">
+    <div class="group"><span class="glabel">Try a heater problem</span><div class="gb">
       <button class="btn" id="bHeat" type="button">Wear out the heater<small>it now gives half the heat</small></button>
       <button class="btn" id="bValve" type="button">Valve sticks open<small>heat leaks in even when off</small></button>
-    </div></div>
-    <div class="group"><span class="glabel">Not the heater · <b>DARPAN ignores</b></span><div class="gb">
-      <button class="btn" id="bWin" type="button">Open the window<small>cold air comes in</small></button>
-      <button class="btn" id="bSnap" type="button">Cold snap<small>outside drops 12 °C</small></button>
     </div></div>
     <button class="btn ghost" id="bReset" type="button">Reset</button>
   </section>
@@ -439,7 +435,7 @@ var DarpanSim = (function () {
   var el = {
     tF: $('tF'), tD: $('tD'), pF: $('pF'), pD: $('pD'), hF: $('hF'), hD: $('hD'), hFv: $('hFv'), hDv: $('hDv'),
     st: $('st'), stText: $('stText'), prog: $('prog'), progBar: $('progBar'),
-    bHeat: $('bHeat'), bValve: $('bValve'), bWin: $('bWin'), bSnap: $('bSnap'), slots: $('slots'),
+    bHeat: $('bHeat'), bValve: $('bValve'), slots: $('slots'),
     svgF: $('svgF'), svgD: $('svgD'), stF: $('stF'), stFText: $('stFText'), outT: $('outT'),
     sbF: $('sbF'), sbD: $('sbD'), sF: $('sF'), sD: $('sD'), sSave: $('sSave'), bReset: $('bReset'), canvas: $('chart')
   };
@@ -457,10 +453,7 @@ var DarpanSim = (function () {
     el.bHeat.innerHTML = s.weak ? 'Repair the heater<small>back to full power</small>' : 'Wear out the heater<small>it now gives half the heat</small>';
     el.bValve.classList.toggle('on', s.stuck);
     el.bValve.innerHTML = s.stuck ? 'Fix the valve<small>back to normal</small>' : 'Valve sticks open<small>heat leaks in even when off</small>';
-    el.bSnap.classList.toggle('on', s.snap);
-    el.bSnap.innerHTML = s.snap ? 'End the cold snap<small>back to −2 °C outside</small>' : 'Cold snap<small>outside drops 12 °C</small>';
-    el.bWin.classList.toggle('on', s.win);
-    el.bWin.innerHTML = s.win ? 'Close the window<small>back to normal</small>' : 'Open the window<small>cold air comes in</small>';
+
   }
 
   function comfort(T, tEl, pEl) {
@@ -690,17 +683,13 @@ var DarpanSim = (function () {
   }
 
   el.bHeat.addEventListener('click', function () { s.weak = !s.weak; msg = null; syncButtons(); render(); });
-  el.bWin.addEventListener('click', function () { s.win = !s.win; msg = null; syncButtons(); render(); });
-  el.bSnap.addEventListener('click', function () { s.snap = !s.snap; msg = null; syncButtons(); render(); });
   el.bValve.addEventListener('click', function () { s.stuck = !s.stuck; msg = null; syncButtons(); render(); });
   el.bReset.addEventListener('click', reset);
   document.addEventListener('keydown', function (e) {
     if (e.target && e.target.tagName === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) return;
     var k = e.key.toLowerCase();
     if (k === 'h') el.bHeat.click();
-    else if (k === 'w') el.bWin.click();
     else if (k === 'v') el.bValve.click();
-    else if (k === 'c') el.bSnap.click();
     else if (k === 'r') reset();
     else if (k === ' ') { paused = !paused; e.preventDefault(); }
   });
