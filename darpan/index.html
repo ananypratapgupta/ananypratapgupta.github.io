@@ -34,7 +34,14 @@
   .title span { font-weight: 500; color: var(--muted); font-size: 1rem; margin-left: 10px; }
   .title .skt { font-family: "Kohinoor Devanagari", "Devanagari Sangam MN", "Noto Sans Devanagari", "Nirmala UI", "Mangal", sans-serif;
     font-weight: 700; color: var(--olive); font-size: 1.35rem; margin-left: 8px; }
+  .title .zh { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    font-weight: 700; color: var(--olive); font-size: 1.2rem; margin-left: 8px; }
+  .zhs { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
   .full { font-size: .86rem; color: var(--ink-2); margin-top: 2px; }
+  .full .rom { font-style: normal; }
+  .who { white-space: nowrap; }
+  .tblock { min-width: 0; }
+  @media (max-width: 1100px) { .full .rom { display: none; } }
   .full b { color: var(--olive); font-weight: 800; }
   .full span { font-family: "Kohinoor Devanagari", "Devanagari Sangam MN", "Noto Sans Devanagari", "Nirmala UI", "Mangal", sans-serif; }
   .who { color: var(--muted); font-size: .95rem; }
@@ -198,8 +205,8 @@
 <div class="app">
   <header>
     <div class="tblock">
-      <div class="title">DARPAN <span class="skt" lang="sa">दर्पण</span><span>NeurIPS 2026 · poster #A607</span></div>
-      <div class="full"><b>D</b>rift-<b>A</b>ware <b>R</b>esidual <b>P</b>olicy <b>A</b>dapter <b>N</b>etwork · <span lang="sa">दर्पण</span> (darpaṇa) means “mirror” in Sanskrit</div>
+      <div class="title">DARPAN <span class="skt" lang="sa">दर्पण</span><span class="zh" lang="zh-Hans">镜子</span><span>NeurIPS 2026 · poster #A607</span></div>
+      <div class="full"><b>D</b>rift-<b>A</b>ware <b>R</b>esidual <b>P</b>olicy <b>A</b>dapter <b>N</b>etwork · <span lang="sa">दर्पण</span> <i class="rom">(darpaṇa) </i>is Sanskrit for “mirror”, <span class="zhs" lang="zh-Hans">镜子</span> <i class="rom">(jìngzi) </i>in Chinese</div>
     </div>
     <div class="hright">
       <div class="who">Anany Pratap Gupta, Ye Zhou, Qi Li<br>University of Oklahoma</div>
