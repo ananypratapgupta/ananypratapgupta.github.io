@@ -153,6 +153,7 @@ button { font: inherit; color: inherit; }
   transition: transform .15s var(--ease), box-shadow .15s var(--ease);
 }
 .poster-banner b { font-weight: 700; }
+.poster-banner .sep { font-style: normal; }
 .poster-banner .nw { white-space: nowrap; }
 .poster-banner:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
 .pb-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--terracotta); flex: none; animation: pb-pulse 2s infinite; }
@@ -846,4 +847,96 @@ button { font: inherit; color: inherit; }
   .news-list li { grid-template-columns: auto 1fr; gap: 4px 10px; padding: 14px 16px; }
   .news-list li p { grid-column: 1 / -1; }
   .path { grid-template-columns: 1fr; }
+}
+
+/* ---------- CONNECT (phone-first) ---------- */
+:root { --li: #0a66c2; --li-dark: #084e96; }
+.li-ico { width: 1.15em; height: 1.15em; flex: none; }
+.id-li {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font-weight: 600; color: var(--li);
+  text-decoration: none;
+}
+.id-li:hover { text-decoration: underline; }
+.m-connect, .m-sticky { display: none; }
+
+@media (max-width: 760px) {
+  /* Tighter, phone-sized hero */
+  .hero { padding: 20px 0 44px; }
+  .blob { opacity: .55; }
+  .hero-grid { gap: 28px; }
+  .hello { display: none; }
+  .hero h1 { font-size: 2.35rem; margin-top: 4px; }
+  .lede { font-size: 1rem; margin-top: 12px; }
+  .lede + .lede { display: none; }
+  .venue-row { margin-top: 14px; }
+  .hero-actions { gap: 10px; margin-top: 18px; }
+  .hero-actions .btn { flex: 1 1 auto; justify-content: center; padding: 11px 14px; font-size: .95rem; }
+  .id-card picture, .id-card .id-photo { display: none; }
+  .id-card { padding: 20px 18px; }
+  .poster-banner { display: flex; border-radius: 18px; font-size: .76rem; margin-bottom: 16px; padding: 10px 16px; }
+  .poster-banner .sep { display: none; }
+  .poster-banner .pb-text > b, .poster-banner .pb-text > .nw { display: block; }
+
+  /* The connect card: first thing a QR visitor sees */
+  .m-connect {
+    display: block; margin: 0 0 18px; padding: 16px 16px 14px; border: var(--border); border-radius: 22px;
+    background: var(--paper); box-shadow: var(--shadow);
+  }
+  .mc-top { display: flex; align-items: center; gap: 14px; }
+  .mc-photo {
+    width: 76px; height: 76px; border-radius: 50%; object-fit: cover; flex: none;
+    border: var(--border); box-shadow: 3px 3px 0 var(--mustard);
+  }
+  .mc-hi { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 1.22rem; line-height: 1.15; }
+  .mc-qr { display: none; }
+  body.from-qr .mc-qr { display: inline; }
+  body.from-qr .mc-default { display: none; }
+  .mc-sub { margin: 5px 0 0; font-size: .88rem; color: var(--ink-2); line-height: 1.3; }
+  .mc-linkedin {
+    display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px;
+    min-height: 56px; padding: 14px 18px; border: var(--border); border-radius: 16px;
+    background: var(--li); color: #fff; text-decoration: none; font-weight: 700; font-size: 1.1rem;
+    box-shadow: 4px 4px 0 var(--ink); position: relative; overflow: hidden;
+    transition: transform .15s var(--ease), box-shadow .15s var(--ease), background .15s;
+  }
+  .mc-linkedin .li-ico { width: 22px; height: 22px; }
+  .mc-linkedin:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); background: var(--li-dark); }
+  .mc-arrow { transition: transform .2s var(--ease); }
+  .mc-linkedin::after {
+    content: ""; position: absolute; inset: 0; transform: translateX(-120%);
+    background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .28) 50%, transparent 70%);
+    animation: li-shine 3.2s 1s infinite;
+  }
+  @keyframes li-shine { 0%, 55% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
+  .mc-note { margin: 8px 0 0; text-align: center; font-size: .78rem; color: var(--ink-2); }
+  .mc-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .mc-links a {
+    display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 4px;
+    border: 2px solid var(--ink); border-radius: 12px; background: var(--cream);
+    font-size: .82rem; font-weight: 600; text-decoration: none; color: var(--ink); white-space: nowrap;
+  }
+  .mc-links a:active { background: var(--mustard); }
+
+  /* Sticky LinkedIn bar once the card scrolls off screen */
+  .m-sticky {
+    display: flex; gap: 10px; position: fixed; left: 12px; right: 12px; z-index: 60;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    transform: translateY(calc(100% + 30px)); transition: transform .3s var(--ease);
+  }
+  .m-sticky.show { transform: none; }
+  .ms-li {
+    flex: 1; display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 52px;
+    border: var(--border); border-radius: 16px; background: var(--li); color: #fff; font-weight: 700;
+    text-decoration: none; box-shadow: 3px 3px 0 var(--ink);
+  }
+  .ms-cv {
+    display: grid; place-items: center; width: 56px; border: var(--border); border-radius: 16px;
+    background: var(--paper); color: var(--ink); font-family: var(--font-mono); font-weight: 700;
+    text-decoration: none; box-shadow: 3px 3px 0 var(--ink);
+  }
+  body { padding-bottom: 84px; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .mc-linkedin::after { animation: none; }
+  .m-sticky { transition: none; }
 }

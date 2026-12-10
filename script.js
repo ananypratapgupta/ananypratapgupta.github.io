@@ -167,4 +167,17 @@
 
   const year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
+
+  /* ---------- 6. STICKY LINKEDIN BAR (phones) ---------- */
+  const sticky = document.querySelector('.m-sticky');
+  const mainCta = document.querySelector('.mc-linkedin');
+  if (sticky && mainCta && 'IntersectionObserver' in window) {
+    const links = sticky.querySelectorAll('a');
+    new IntersectionObserver(([e]) => {
+      const show = !e.isIntersecting && e.boundingClientRect.top < 0;
+      sticky.classList.toggle('show', show);
+      sticky.setAttribute('aria-hidden', String(!show));
+      links.forEach((a) => (show ? a.removeAttribute('tabindex') : a.setAttribute('tabindex', '-1')));
+    }).observe(mainCta);
+  }
 })();
